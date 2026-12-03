@@ -2915,6 +2915,12 @@
         <p class="search-empty" id="searchEmptyMenu" hidden>Uy, eso no lo encuentro, mi amor. Prueba con otra palabra. ♥</p>
       </div>
       <div class="game-menu">
+        <button class="game-menu-card cat-card" type="button" id="menuCardNuevo" data-open-game="screenMenuNuevo">
+          <span class="game-menu-icon" aria-hidden="true">✨</span>
+          <span class="game-menu-title">¡Nuevo! <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Todo lo nuevecito de tu página, juntito en un solo lugar, mi amor: la cartita de «Cuando caiga», los juegos nuevos y las carpetas nuevas. Este apartadito es solo por una semana: el 10 de diciembre se despide, así que aprovéchalo.</span>
+          <span class="game-menu-play">Ver lo nuevo ♥</span>
+        </button>
         <button class="game-menu-card cat-card" type="button" data-open-game="screenMenuJuegos">
           <span class="game-menu-icon" aria-hidden="true">♥</span>
           <span class="game-menu-title">Recreación</span>
@@ -2950,6 +2956,111 @@
           <span class="game-menu-title">Mapa de la página</span>
           <span class="game-menu-desc">Todo lo que hay en tu paginita, mi amor, juntito y ordenado por carpetas: toca cualquier renglón de la lista y te llevo directo.</span>
           <span class="game-menu-play">Ver todo ♥</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Apartado temporal: ¡Nuevo! (solo una semana: se va el 10 de diciembre de 2026, igual que las pastillitas) -->
+    <div class="game-card hub-card submenu-screen" id="screenMenuNuevo">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">¡Nuevo! ✨ <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Todo lo que acaba de llegar a tu página, mi vida, juntito aquí arriba para que no se te pase nada: una cartita nueva, veinte juegos nuevos y dos carpetitas nuevas. Este apartadito dura solo una semana, hasta el 10 de diciembre; después cada cosa se queda en su carpeta de siempre, pero esta vitrina se despide. ¡A explorar, mi amor!</p>
+      <div class="game-menu menu-grid">
+        <button class="game-menu-card" type="button" data-open-game="screenCaiga">
+          <span class="game-menu-icon" aria-hidden="true">♥</span>
+          <span class="game-menu-title">Cuando caiga <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Una cartita guardada para cuando yo tropiece y necesite pedirte perdón de corazón, mi amor.</span>
+          <span class="game-menu-play">Leer ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenMenuNormales">
+          <span class="game-menu-icon" aria-hidden="true">🎲</span>
+          <span class="game-menu-title">Juegos normales <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">La carpetita nueva con jueguitos de todos los días, mi amor: un corredor, un pastel, tacos, café y más sorpresas.</span>
+          <span class="game-menu-play">Entrar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenMenuAdvientoJuegos">
+          <span class="game-menu-icon" aria-hidden="true">🎄</span>
+          <span class="game-menu-title">Juegos de Navidad - Adviento <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">La carpetita nueva con un mini-jueguito por cada puerta del calendario, mi amor: del 1 al 24 de diciembre, para jugarlos cuando quieras.</span>
+          <span class="game-menu-play">Entrar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenRimasAmor">
+          <span class="game-menu-icon" aria-hidden="true">✒</span>
+          <span class="game-menu-title">Rimas de amor <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Completa el versito con la palabra que rime, mi amor: rimas hechas solo para ti.</span>
+          <span class="game-menu-play">Rimar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenCompletaFrase">
+          <span class="game-menu-icon" aria-hidden="true">…</span>
+          <span class="game-menu-title">Completa la frase <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Frases mías con una palabra que falta: adivina cuál es la que yo diría, mi vida.</span>
+          <span class="game-menu-play">Completar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenCazaBesos">
+          <span class="game-menu-icon" aria-hidden="true">💋</span>
+          <span class="game-menu-title">Caza de besos <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Besitos que caen del cielo por 30 segundos: ¡atrapa todos los que puedas!</span>
+          <span class="game-menu-play">Atrapar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenAbecedarioAmor">
+          <span class="game-menu-icon" aria-hidden="true">A–Z</span>
+          <span class="game-menu-title">Abecedario de amor <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Te doy una letrita y tú eliges la palabra de amor que empieza con ella.</span>
+          <span class="game-menu-play">Jugar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenQuienMas">
+          <span class="game-menu-icon" aria-hidden="true">⚖</span>
+          <span class="game-menu-title">¿Quién de los dos…? <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">¿Quién es más romántico, quién ronca, quién cocina mejor? Tú decides, mi amor.</span>
+          <span class="game-menu-play">Decidir ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenDadoAmor">
+          <span class="game-menu-icon" aria-hidden="true">⚄</span>
+          <span class="game-menu-title">El dado del amor <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Lanza el dado y te toca un reto romántico para cumplir juntitos, mi vida.</span>
+          <span class="game-menu-play">Lanzar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenCancionPalabra">
+          <span class="game-menu-icon" aria-hidden="true">♪</span>
+          <span class="game-menu-title">Nuestra canción, palabra por palabra <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Nuestras dos canciones con una palabra que falta: ¿te las sabes de memoria, mi amor?</span>
+          <span class="game-menu-play">Cantar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenTriviaDyC">
+          <span class="game-menu-icon" aria-hidden="true">📖</span>
+          <span class="game-menu-title">Trivia de Doctrina y Convenios <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Preguntitas de las revelaciones de los últimos días, mi amor: José Smith, la restauración y los convenios.</span>
+          <span class="game-menu-play">Jugar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenEscrituraRelampago">
+          <span class="game-menu-icon" aria-hidden="true">⚡</span>
+          <span class="game-menu-title">Escritura relámpago <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Lees la escritura 10 segundos, se esconde, y eliges cómo termina. ¡Memoria de discípulo!</span>
+          <span class="game-menu-play">Memorizar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenAdivinaPersonaje">
+          <span class="game-menu-icon" aria-hidden="true">❓</span>
+          <span class="game-menu-title">Adivina el personaje de las Escrituras <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Te doy pistas de alguien de las Escrituras, mi amor: entre menos pistas, más puntos.</span>
+          <span class="game-menu-play">Adivinar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenQuienLoDijo">
+          <span class="game-menu-icon" aria-hidden="true">🗣</span>
+          <span class="game-menu-title">¿Quién lo dijo? <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Una frase de un profeta o apóstol, mi vida: ¿sabes quién la dijo? Con su fuente.</span>
+          <span class="game-menu-play">Adivinar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenOrdenaEscritura">
+          <span class="game-menu-icon" aria-hidden="true">🧩</span>
+          <span class="game-menu-title">Ordena la escritura <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Las palabras de una escritura revueltas, mi amor: tócalas en el orden correcto.</span>
+          <span class="game-menu-play">Ordenar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenDecisiones">
+          <span class="game-menu-icon" aria-hidden="true">🧭</span>
+          <span class="game-menu-title">Decisiones de discípulo <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Situaciones de todos los días, mi amor: elige la respuesta de un verdadero discípulo de Cristo.</span>
+          <span class="game-menu-play">Decidir ♥</span>
         </button>
       </div>
     </div>
@@ -7119,7 +7230,7 @@
   // ===== Juegos para Naomi =====
   // --- Navegación: cada juego vive en su propia pantalla ---
   var gamesSection = document.getElementById('juegos');
-  var gameCardIds = ['screenMenu', 'screenMenuJuegos', 'screenMenuHistoria', 'screenMenuDetallitos', 'screenMenuNavidad', 'screenMenuSueltos', 'screenMapa', 'screenGames', 'screenCatch', 'screenQuiz', 'screenMemo', 'screenWheel', 'screenChest', 'screenPuzzle', 'screenWords', 'screenCapsule', 'screenTreasure', 'screenFaith', 'screenAdvent', 'screenArbolito', 'screenCartitaNavidad', 'screenTriviaNavidad', 'screenDeseosAnio', 'screenNacimiento', 'screenEscriturasNavidad', 'screenDetallitos', 'screenIdiomas', 'screenPensamiento', 'screenCitas', 'screenPacto', 'screenAdivina', 'screenDiario', 'screenCancion', 'screenSuenos', 'screenOracion', 'screenArbol', 'screenVerdadReto', 'screenCartita', 'screenRetoSemana', 'screenCuento', 'screenBingo', 'screenConversemos', 'screenDiaPerfecto', 'screenRazones', 'screenAhorcado', 'screenAniversario', 'screenQueAmo', 'screenCupones', 'screenBuenasNoches', 'screenPoema', 'screenEnojada', 'screenCaiga', 'screenTriste', 'screenExtranes', 'screenDormir', 'screenHistoria', 'screenEnamora', 'screenArbolFamiliar', 'screenConoces', 'screenPlaylist', 'screenSegundaMilla', 'screenPrimerBaile', 'screenArbolDeseos', 'screenKaraoke', 'screenMenuDomingo', 'screenTriviaMormon', 'screenAdivinaProfeta', 'screenEstudioFamiliar', 'screenAdivinaHimno', 'screenRetoGratitud', 'screenGuerrera', 'screenJardin', 'screenRespira', 'screenHistoriaInv', 'screenMimicas', 'screenRimasAmor', 'screenCompletaFrase', 'screenCazaBesos', 'screenAbecedarioAmor', 'screenQuienMas', 'screenDadoAmor', 'screenCancionPalabra', 'screenTriviaDyC', 'screenEscrituraRelampago', 'screenAdivinaPersonaje', 'screenQuienLoDijo', 'screenOrdenaEscritura', 'screenDecisiones', 'screenMenuNormales', 'screenDinoAmor', 'screenPastel', 'screenTacosCafe', 'screenBebidaPerfecta', 'screenMemoriaSabores', 'screenAtrapaEstrella', 'screenRompeRapido', 'screenMenuAdvientoJuegos', 'screenAdvMini01', 'screenAdvMini02', 'screenAdvMini03', 'screenAdvMini04', 'screenAdvMini05', 'screenAdvMini06', 'screenAdvMini07', 'screenAdvMini08', 'screenAdvMini09', 'screenAdvMini10', 'screenAdvMini11', 'screenAdvMini12', 'screenAdvMini13', 'screenAdvMini14', 'screenAdvMini15', 'screenAdvMini16', 'screenAdvMini17', 'screenAdvMini18', 'screenAdvMini19', 'screenAdvMini20', 'screenAdvMini21', 'screenAdvMini22', 'screenAdvMini23', 'screenAdvMini24'];
+  var gameCardIds = ['screenMenu', 'screenMenuNuevo', 'screenMenuJuegos', 'screenMenuHistoria', 'screenMenuDetallitos', 'screenMenuNavidad', 'screenMenuSueltos', 'screenMapa', 'screenGames', 'screenCatch', 'screenQuiz', 'screenMemo', 'screenWheel', 'screenChest', 'screenPuzzle', 'screenWords', 'screenCapsule', 'screenTreasure', 'screenFaith', 'screenAdvent', 'screenArbolito', 'screenCartitaNavidad', 'screenTriviaNavidad', 'screenDeseosAnio', 'screenNacimiento', 'screenEscriturasNavidad', 'screenDetallitos', 'screenIdiomas', 'screenPensamiento', 'screenCitas', 'screenPacto', 'screenAdivina', 'screenDiario', 'screenCancion', 'screenSuenos', 'screenOracion', 'screenArbol', 'screenVerdadReto', 'screenCartita', 'screenRetoSemana', 'screenCuento', 'screenBingo', 'screenConversemos', 'screenDiaPerfecto', 'screenRazones', 'screenAhorcado', 'screenAniversario', 'screenQueAmo', 'screenCupones', 'screenBuenasNoches', 'screenPoema', 'screenEnojada', 'screenCaiga', 'screenTriste', 'screenExtranes', 'screenDormir', 'screenHistoria', 'screenEnamora', 'screenArbolFamiliar', 'screenConoces', 'screenPlaylist', 'screenSegundaMilla', 'screenPrimerBaile', 'screenArbolDeseos', 'screenKaraoke', 'screenMenuDomingo', 'screenTriviaMormon', 'screenAdivinaProfeta', 'screenEstudioFamiliar', 'screenAdivinaHimno', 'screenRetoGratitud', 'screenGuerrera', 'screenJardin', 'screenRespira', 'screenHistoriaInv', 'screenMimicas', 'screenRimasAmor', 'screenCompletaFrase', 'screenCazaBesos', 'screenAbecedarioAmor', 'screenQuienMas', 'screenDadoAmor', 'screenCancionPalabra', 'screenTriviaDyC', 'screenEscrituraRelampago', 'screenAdivinaPersonaje', 'screenQuienLoDijo', 'screenOrdenaEscritura', 'screenDecisiones', 'screenMenuNormales', 'screenDinoAmor', 'screenPastel', 'screenTacosCafe', 'screenBebidaPerfecta', 'screenMemoriaSabores', 'screenAtrapaEstrella', 'screenRompeRapido', 'screenMenuAdvientoJuegos', 'screenAdvMini01', 'screenAdvMini02', 'screenAdvMini03', 'screenAdvMini04', 'screenAdvMini05', 'screenAdvMini06', 'screenAdvMini07', 'screenAdvMini08', 'screenAdvMini09', 'screenAdvMini10', 'screenAdvMini11', 'screenAdvMini12', 'screenAdvMini13', 'screenAdvMini14', 'screenAdvMini15', 'screenAdvMini16', 'screenAdvMini17', 'screenAdvMini18', 'screenAdvMini19', 'screenAdvMini20', 'screenAdvMini21', 'screenAdvMini22', 'screenAdvMini23', 'screenAdvMini24'];
   // --- Regreso paso a paso: cada pantalla vuelve a su apartado, cada apartado
   // --- vuelve al menú de secciones y el menú vuelve a la página principal ---
   var NAV_PARENT = {
@@ -7164,6 +7275,7 @@
     screenMenuDetallitos: 'screenMenu', screenMenuNavidad: 'screenMenu',
     screenMenuSueltos: 'screenMenu',
     screenMapa: 'screenMenu',
+    screenMenuNuevo: 'screenMenu',
     screenRimasAmor: 'screenGames', screenCompletaFrase: 'screenGames',
     screenCazaBesos: 'screenGames', screenAbecedarioAmor: 'screenGames',
     screenQuienMas: 'screenGames', screenDadoAmor: 'screenGames',
@@ -13338,10 +13450,19 @@ advMiniMarkAllHub();
   }
 
   // Cartelito ¡NUEVO! en toda la página: se oculta solo después del 10 de diciembre de 2026.
+  // El apartado «¡Nuevo!» del menú dura la misma semana: pasada esa fecha su tarjeta
+  // y su pantalla desaparecen por completo (cada cosa sigue en su carpeta de siempre).
   if(new Date() > new Date(2026, 11, 10, 23, 59, 59)){
     var badgeNuevoStyle = document.createElement('style');
-    badgeNuevoStyle.textContent = '.badge-nuevo{display:none!important}';
+    badgeNuevoStyle.textContent = '.badge-nuevo{display:none!important}#menuCardNuevo,#screenMenuNuevo{display:none!important}';
     document.head.appendChild(badgeNuevoStyle);
+    // Si la posición guardada dejó abierto el apartado «¡Nuevo!», se muestra el menú en su lugar
+    var snExpired = document.getElementById('screenMenuNuevo');
+    if(snExpired && snExpired.classList.contains('active')){
+      snExpired.classList.remove('active');
+      var smExpired = document.getElementById('screenMenu');
+      if(smExpired) smExpired.classList.add('active');
+    }
   }
 
   // ===== Para el futuro (dentro de la cápsula): candados de las cartas de 1 y 5 años =====

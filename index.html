@@ -982,6 +982,151 @@
   .sorry-photo img{ display:block; width:100%; border-radius:var(--radius-md); border:3px solid var(--gold) }
   .sorry-photo figcaption{ font-family:"Cormorant Garamond",serif; font-size:1.25rem; line-height:1.5; margin-top:12px }
 
+  /* Cuando caiga (screenCaiga) — solo estilos nuevos y mínimos.
+     Todo lo demás reutiliza clases existentes: game-card, game-title, game-desc,
+     diary-label, diary-input, game-start-btn, prayer-card y game-final.
+     La regla de fecha que oculta .badge-nuevo después del 10 de diciembre de 2026
+     la pone el coordinador centralmente; aquí solo va el aspecto de la pastillita. */
+
+  /* Pastillita ¡NUEVO! (también se usa en la tarjeta del submenú) */
+  .badge-nuevo{
+    display:inline-block; vertical-align:middle; margin-left:6px;
+    font-size:.68rem; font-weight:700; letter-spacing:.08em;
+    background:var(--gold); color:#241419;
+    border-radius:999px; padding:2px 9px; line-height:1.5;
+  }
+
+  /* Juegos nuevos dic-03 (tanda de 20 juegos): solo estilos nuevos.
+     La pastillita .badge-nuevo ya está definida arriba (regla central). */
+  /* juegos.css — estilos nuevos y mínimos para los 20 juegos de la tanda dic-03.
+     Reutiliza las clases existentes (game-card, game-menu-card, quiz-*, game-hud,
+     game-start-btn, game-next-btn, game-final). Solo lo que no existe aún. */
+
+  /* Área de caída (Caza de besos / Atrapa la estrella) */
+  .nj-fall{ position:relative; height:300px; overflow:hidden; border:2px solid var(--rose-light,#e8a7b8);
+    border-radius:16px; background:linear-gradient(180deg,#fff5f7,#ffe9ef); touch-action:none; }
+  .nj-fall-item{ position:absolute; cursor:pointer; user-select:none; line-height:1;
+    animation:njFall linear forwards; }
+  @keyframes njFall{ from{ transform:translateY(-50px) } to{ transform:translateY(320px) } }
+  .nj-fall-item:active{ transform:scale(1.25); }
+
+  /* Corredor (dinosaurio) */
+  .nj-track{ position:relative; height:150px; overflow:hidden; border:2px solid var(--rose-light,#e8a7b8);
+    border-radius:16px; background:linear-gradient(180deg,#dff3ff 0 70%,#fff 70%); cursor:pointer; touch-action:none; }
+  .nj-track .nj-ground{ position:absolute; left:0; right:0; bottom:0; height:22px;
+    background:repeating-linear-gradient(90deg,#e8c9a0 0 24px,#dfc49a 24px 48px); }
+  .nj-player{ position:absolute; left:36px; bottom:22px; font-size:44px; line-height:1; transition:bottom .12s; }
+  .nj-ob{ position:absolute; bottom:22px; font-size:34px; line-height:1; }
+  .nj-hint{ font-size:.9rem; color:var(--ink-soft,#7a5a63); text-align:center; margin-top:8px; }
+
+  /* Pastel */
+  .nj-cake{ text-align:center; font-size:64px; line-height:1.15; padding:10px 0 2px; }
+  .nj-cake .nj-candle{ font-size:40px; display:block; }
+  .nj-opts{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0; }
+  .nj-opt{ border:2px solid var(--rose-light,#e8a7b8); background:#fff; border-radius:999px;
+    padding:8px 14px; font-size:.95rem; cursor:pointer; }
+  .nj-opt[aria-pressed="true"]{ background:var(--rose-pale,#fdeef2); border-color:var(--rose-deep,#c2185b); font-weight:700; }
+  .nj-opt-label{ font-weight:700; margin:14px 0 0; text-align:center; }
+
+  /* Restaurante (tacos y café) */
+  .nj-customer{ border:2px solid var(--rose-light,#e8a7b8); border-radius:16px; padding:12px;
+    margin:12px 0; background:#fff; text-align:center; }
+  .nj-customer .nj-face{ font-size:44px; }
+  .nj-customer .nj-order{ font-size:1.15rem; font-weight:700; margin:6px 0 2px; }
+  .nj-serve{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+  .nj-serve button{ border:2px solid var(--rose-light,#e8a7b8); background:#fff; border-radius:12px;
+    padding:10px 4px; font-size:1.5rem; cursor:pointer; }
+  .nj-serve button span{ display:block; font-size:.72rem; font-weight:600; }
+  .nj-serve button:hover{ border-color:var(--rose-deep,#c2185b); }
+
+  /* Bebida perfecta */
+  .nj-drink{ text-align:center; font-size:72px; line-height:1; margin:8px 0; }
+  .nj-clues{ background:var(--rose-pale,#fdeef2); border-radius:12px; padding:10px 14px;
+    margin:10px 0; text-align:left; font-size:.95rem; }
+  .nj-clues li{ margin:4px 0; }
+
+  /* Memoria de sabores */
+  .nj-mem{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:12px; }
+  .nj-mem button{ aspect-ratio:1; font-size:1.9rem; border:2px solid var(--rose-light,#e8a7b8);
+    border-radius:12px; background:#fff; cursor:pointer; }
+  .nj-mem button.nj-flip{ background:var(--rose-pale,#fdeef2); }
+  .nj-mem button.nj-done{ background:#e8f5e9; border-color:#81c784; cursor:default; }
+
+  /* Rompecabezas rápido (deslizante 3x3) */
+  .nj-slide{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; max-width:300px; margin:12px auto 0; }
+  .nj-slide button{ aspect-ratio:1; font-size:2.2rem; border:2px solid var(--rose-light,#e8a7b8);
+    border-radius:12px; background:#fff; cursor:pointer; }
+  .nj-slide button.nj-empty{ background:transparent; border-style:dashed; cursor:default; }
+
+  /* Ordena la escritura: fichas de palabras */
+  .nj-chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:12px 0; }
+  .nj-chip{ border:2px solid var(--rose-light,#e8a7b8); background:#fff; border-radius:999px;
+    padding:8px 14px; font-size:1rem; cursor:pointer; }
+  .nj-chip:disabled{ opacity:.45; cursor:default; }
+  .nj-built{ min-height:3em; background:var(--rose-pale,#fdeef2); border-radius:12px;
+    padding:12px; font-size:1.1rem; text-align:center; }
+
+  /* Dado del amor */
+  .nj-dice{ font-size:84px; text-align:center; line-height:1; margin:10px 0; }
+  .nj-big{ font-size:1.25rem; font-weight:700; text-align:center; margin:10px 0; }
+
+  /* Utilidades compartidas de los juegos nuevos */
+  .nj-row{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+  .nj-msg{ min-height:1.6em; margin:12px 0 4px; font-weight:700; color:var(--rose-deep,#c2185b); text-align:center; }
+  .nj-center{ text-align:center; }
+
+  /* Palabras delicadas bajo el título: perdón, gracia, misericordia */
+  .caiga-words{
+    font-family:"Cormorant Garamond",serif; font-size:1.15rem; letter-spacing:.22em;
+    color:var(--gold); text-align:center; margin:2px 0 0;
+  }
+
+  /* Corazones suaves flotando: pocos (3), lentos y con brillo dorado suave */
+  .caiga-floats{ position:relative; height:26px; margin:6px auto 0; max-width:220px; }
+  .caiga-float{
+    position:absolute; bottom:0; color:var(--rose-deep); font-size:1rem; line-height:1;
+    text-shadow:0 0 9px rgba(243,168,187,.35), 0 0 14px color-mix(in srgb, var(--gold) 35%, transparent);
+    animation:caigaFloat 5s ease-in-out infinite; opacity:.55;
+  }
+  .caiga-float:nth-child(1){ left:18%; animation-delay:0s }
+  .caiga-float:nth-child(2){ left:47%; font-size:1.25rem; animation-delay:1.6s }
+  .caiga-float:nth-child(3){ left:74%; animation-delay:3.1s }
+  @keyframes caigaFloat{
+    0%,100%{ transform:translateY(0); opacity:.35 }
+    50%{ transform:translateY(-12px); opacity:.75 }
+  }
+
+  /* Puerta: pregunta, campo y botón */
+  .caiga-gate{ max-width:560px; margin:18px auto 0; }
+  .caiga-gate .diary-input{ width:100%; }
+  .caiga-gate .game-start-btn{ margin-top:12px; }
+  .caiga-msg{
+    font-family:"Cormorant Garamond",serif; font-size:1.2rem; line-height:1.6;
+    color:var(--rose-deep); margin:14px 0 0;
+  }
+  .caiga-msg[hidden]{ display:none }
+
+  /* Carta desbloqueada: borde dorado suave sobre la prayer-card existente */
+  .caiga-carta{ border:2px solid color-mix(in srgb, var(--gold) 55%, transparent); }
+  .caiga-firma{
+    font-family:"Playfair Display",serif !important; font-weight:700;
+    color:var(--rose-deep); text-align:right;
+  }
+  #caigaCarta[hidden], #caigaGate[hidden]{ display:none }
+
+  /* Video de perdón: botón que esconde/muestra; el video nunca se reproduce solo */
+  .caiga-video-wrap{ margin-top:26px; text-align:center; }
+  .caiga-video-box{ max-width:520px; margin:16px auto 0; }
+  .caiga-video-box[hidden]{ display:none }
+  .caiga-video{
+    display:block; width:100%; border-radius:var(--radius-md);
+    border:3px solid var(--gold); background:#000;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .caiga-float{ animation:none; opacity:.5 }
+  }
+
   /* Calendario de Adviento — pantalla de Navidad */
   .advent-card{
     max-width:820px; overflow:hidden;
@@ -1116,6 +1261,115 @@
     .adv-snow{ display:none }
     .adv-spark{ display:none }
   }
+
+  /* ===== Adviento enriquecido (tanda dic-03): decoración extra del calendario ===== */
+/* ============================================================================
+   A) DECORACIÓN DEL CALENDARIO DE ADVIENTO — solo ADITIVO
+   Pegar dentro del <style> principal, justo DESPUÉS de la línea 1118
+   (cierre del bloque "@media (prefers-reduced-motion: reduce)" del Adviento,
+   antes del comentario "/* Actividades de Navidad: arbolito... *​/").
+   Reutiliza las animaciones ya existentes: advTwinkle y advSnowFall.
+   Paleta: verde / rojo / dorado. Nada de esto toca el contenido de las
+   puertas, los rompecabezas, la carta, las fotos ni las canciones.
+   ========================================================================== */
+
+/* Segunda guirnalda de luces, bajo la primera (reutiliza advTwinkle) */
+.adv-lights-2{ margin:10px 0 2px }
+.adv-lights-2 span{
+  width:9px; height:9px; border-radius:50%; flex:0 0 auto;
+  animation:advTwinkle 1.7s ease-in-out infinite alternate;
+}
+.adv-lights-2 span:nth-child(4n+1){ background:#FFD166; box-shadow:0 0 9px 3px rgba(255,209,102,.7) }
+.adv-lights-2 span:nth-child(4n+2){ background:#FF7A9C; box-shadow:0 0 9px 3px rgba(255,122,156,.65); margin-top:7px }
+.adv-lights-2 span:nth-child(4n+3){ background:#8FE3A8; box-shadow:0 0 9px 3px rgba(143,227,168,.65) }
+.adv-lights-2 span:nth-child(4n){ background:#F6B0C2; box-shadow:0 0 9px 3px rgba(246,176,194,.65); margin-top:7px }
+.adv-lights-2 span:nth-child(odd){ animation-delay:.8s }
+
+/* Guirnalda colgante con adornos (texto, sin imágenes) */
+.adv-garland{
+  margin:12px 0 0; text-align:center; font-size:1.25rem; letter-spacing:.35em;
+  padding:8px 4px; border-top:1px dashed rgba(255,233,184,.55);
+  border-bottom:1px dashed rgba(255,233,184,.55);
+  animation:advFloat 6s ease-in-out infinite alternate;
+}
+.adv-garland-note{
+  margin:10px auto 0; max-width:560px; text-align:center;
+  color:#FFE9B8; font-size:.95rem; font-weight:700;
+}
+
+/* Nieve extra: 6 copos grandes y lentos (reutiliza advSnowFall) */
+.adv-snow2{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:1 }
+.adv-snow2 span{
+  position:absolute; top:-30px; color:#FFFFFF; line-height:1; user-select:none;
+  animation-name:advSnowFall; animation-timing-function:linear; animation-iteration-count:infinite;
+}
+.adv-snow2 span:nth-child(1){ left:8%;  font-size:20px; opacity:.7; animation-duration:20s; animation-delay:-4s }
+.adv-snow2 span:nth-child(2){ left:24%; font-size:15px; opacity:.55; animation-duration:16s; animation-delay:-11s }
+.adv-snow2 span:nth-child(3){ left:41%; font-size:23px; opacity:.65; animation-duration:22s; animation-delay:-7s }
+.adv-snow2 span:nth-child(4){ left:58%; font-size:16px; opacity:.5; animation-duration:17s; animation-delay:-14s }
+.adv-snow2 span:nth-child(5){ left:76%; font-size:21px; opacity:.7; animation-duration:21s; animation-delay:-2s }
+.adv-snow2 span:nth-child(6){ left:91%; font-size:15px; opacity:.55; animation-duration:15s; animation-delay:-9s }
+
+/* Adornitos de esquina dentro del calendario (van dentro de .adv-content) */
+.adv-corner{
+  position:absolute; z-index:1; pointer-events:none;
+  font-size:1.7rem; line-height:1; opacity:.9;
+  animation:advFloat 5s ease-in-out infinite alternate;
+}
+.adv-corner-tr{ top:8px; right:12px }
+.adv-corner-bl{ bottom:8px; left:12px; animation-delay:1.4s }
+@keyframes advFloat{ from{ transform:translateY(0) rotate(-3deg) } to{ transform:translateY(-7px) rotate(4deg) } }
+
+/* Marco dorado suave en la sorpresa del día (la .adv-reveal ya existe) */
+.advent-card .adv-reveal{ border-top:3px solid var(--gold) }
+
+/* Botón "¡Juega!" dentro de la puerta abierta (se inyecta en advRenderReveal) */
+.adv-play-btn{ margin-top:18px }
+
+
+@media (prefers-reduced-motion: reduce){
+  .adv-lights-2 span, .adv-corner, .adv-garland{ animation:none }
+  .adv-snow2{ display:none }
+}
+
+  /* ===== Mini-juegos de Adviento: estilos ===== */
+.adv-mini-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:420px; margin:14px auto 0 }
+.adv-mini-cell{
+  aspect-ratio:1; border-radius:14px; border:1.5px solid var(--line);
+  background:var(--bg-soft); font-size:2rem; cursor:pointer; min-height:64px;
+}
+.adv-mini-cell.is-target{ background:var(--gold-soft); border-color:var(--gold) }
+.adv-mini-cell.is-correct{ background:var(--gold-soft); border-color:var(--gold) }
+.adv-mini-cell.is-wrong{ opacity:.45 }
+.adv-mini-cell:disabled{ cursor:default }
+.adv-mini-memo{ grid-template-columns:repeat(4,1fr) }
+.adv-mini-card{
+  aspect-ratio:3/3.4; border-radius:12px; border:1.5px solid var(--line);
+  background:var(--bg-soft); font-size:2rem; cursor:pointer; min-height:64px;
+}
+.adv-mini-card.is-flipped{ background:var(--surface-warm); border-color:var(--gold) }
+.adv-mini-card:disabled{ cursor:default; opacity:1 }
+.adv-mini-letters{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px }
+.adv-mini-letter{
+  min-width:48px; min-height:48px; padding:10px 12px; border-radius:12px;
+  border:1.5px solid var(--line); background:var(--bg-soft);
+  font-family:"Quicksand",sans-serif; font-weight:700; font-size:1.15rem;
+  color:var(--ink); cursor:pointer;
+}
+.adv-mini-letter.is-correct{ background:var(--gold-soft); border-color:var(--gold) }
+.adv-mini-letter:disabled{ cursor:default; opacity:.55 }
+.adv-mini-slots{
+  display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:16px;
+  font-family:"Playfair Display",serif; font-size:1.6rem; font-weight:800;
+}
+.adv-mini-slots span{ border-bottom:3px solid var(--gold); min-width:1.3em; text-align:center }
+.adv-mini-end{
+  margin-top:18px; padding:18px 16px 20px; border:2px dashed var(--gold);
+  border-radius:14px; background:var(--surface-warm); text-align:center;
+}
+.adv-mini-end p{ margin:0 auto 10px; max-width:520px }
+.game-menu-card.is-done{ border-color:var(--gold) }
+.game-menu-card.is-done .game-menu-play{ color:var(--gold) }
 
   /* Actividades de Navidad: arbolito, nacimiento y escrituras */
   .tree-tools{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:14px }
@@ -2729,6 +2983,68 @@
           <span class="game-menu-desc">Juegos y actividades tranquilos para nuestros domingos en familia, mi amor: con las Escrituras, con gratitud y con mucha fe.</span>
           <span class="game-menu-play">Entrar ♥</span>
         </button>
+        <button class="game-menu-card" type="button" data-open-game="screenMenuNormales">
+          <span class="game-menu-icon" aria-hidden="true">🎲</span>
+          <span class="game-menu-title">Juegos normales <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Jueguitos de todos los días, mi amor: un corredor, un pastel, tacos, café y más sorpresas.</span>
+          <span class="game-menu-play">Entrar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenMenuAdvientoJuegos">
+          <span class="game-menu-icon" aria-hidden="true">🎄</span>
+          <span class="game-menu-title">Juegos de Navidad - Adviento</span>
+          <span class="game-menu-desc">Un mini-jueguito por cada puerta del calendario, mi amor: del 1 al 24 de diciembre, para jugarlos cuando quieras. <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-play">Entrar ♥</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="game-card hub-card submenu-screen" id="screenMenuNormales">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Juegos normales</h3>
+      <p class="game-desc">Jueguitos sencillos para cualquier rato, mi amor: corre, cocina, sirve y atrapa. ¡Todos tuyos!</p>
+      <div class="game-menu menu-grid">
+        <button class="game-menu-card" type="button" data-open-game="screenDinoAmor">
+          <span class="game-menu-icon" aria-hidden="true">🦌</span>
+          <span class="game-menu-title">El reno enamorado <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Corre y salta los regalos y los pinos: ¡un corredor navideño solo para ti!</span>
+          <span class="game-menu-play">Correr ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenPastel">
+          <span class="game-menu-icon" aria-hidden="true">🎂</span>
+          <span class="game-menu-title">Decora nuestro pastel <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Elige la base, el betún, las decoraciones y la vela: ¡arma el pastel más bonito!</span>
+          <span class="game-menu-play">Decorar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenTacosCafe">
+          <span class="game-menu-icon" aria-hidden="true">🌮</span>
+          <span class="game-menu-title">Tacos y café: atiende el local <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Sirve tacos y cafés a tus clientes antes de que se impacienten, mi amor. ¡A trabajar!</span>
+          <span class="game-menu-play">Servir ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenBebidaPerfecta">
+          <span class="game-menu-icon" aria-hidden="true">🥤</span>
+          <span class="game-menu-title">La bebida perfecta para Naomi <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Combina ingredientes hasta dar con la bebida que más le gusta a Naomi. ¡Con pistas!</span>
+          <span class="game-menu-play">Preparar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenMemoriaSabores">
+          <span class="game-menu-icon" aria-hidden="true">🍓</span>
+          <span class="game-menu-title">Memoria de sabores <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Voltea las tarjetitas y encuentra las parejitas de sabores, mi vida.</span>
+          <span class="game-menu-play">Recordar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenAtrapaEstrella">
+          <span class="game-menu-icon" aria-hidden="true">⭐</span>
+          <span class="game-menu-title">Atrapa la estrella <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Estrellitas que caen del cielo por 30 segundos: ¡atrapa todas las que puedas!</span>
+          <span class="game-menu-play">Atrapar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenRompeRapido">
+          <span class="game-menu-icon" aria-hidden="true">🧩</span>
+          <span class="game-menu-title">Rompecabezas rápido <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Un cuadrito navideño revuelto: desliza las piezas y ármalo contra el reloj.</span>
+          <span class="game-menu-play">Armar ♥</span>
+        </button>
       </div>
     </div>
 
@@ -2875,6 +3191,12 @@
           <span class="game-menu-desc">Un mensajito que te dejé guardado para esos días, mi amor: ábrelo cuando estés enojada conmigo.</span>
           <span class="game-menu-play">Leer ♥</span>
         </button>
+        <button class="game-menu-card" type="button" data-open-game="screenCaiga">
+          <span class="game-menu-icon" aria-hidden="true">♥</span>
+          <span class="game-menu-title">Cuando caiga <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Una cartita guardada para cuando yo tropiece y necesite pedirte perdón de corazón, mi amor.</span>
+          <span class="game-menu-play">Leer ♥</span>
+        </button>
         <button class="game-menu-card" type="button" data-open-game="screenTriste">
           <span class="game-menu-icon" aria-hidden="true">🌦</span>
           <span class="game-menu-title">Cuando estés triste</span>
@@ -2935,6 +3257,13 @@
         <button class="map-entry sub" type="button" data-open-game="screenGuerrera"><span><span class="map-entry-name">Naomi, la guerrera del amor</span><span class="map-entry-desc">El juego de aventura: vence a los enemigos del amor nivel por nivel y rescata a Hagot de la torre.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenHistoriaInv"><span><span class="map-entry-name">Nuestra historia inventada</span><span class="map-entry-desc">Un cuento que inventamos entre los dos, frase a frase y por turnos, guardado en el dispositivo.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenMimicas"><span><span class="map-entry-name">Mímicas para dos</span><span class="map-entry-desc">Uno actúa una palabra sin hablar y el otro la adivina contra el reloj, con marcador de la partida.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenRimasAmor"><span><span class="map-entry-name">Rimas de amor</span><span class="map-entry-desc">Completa el versito con la palabra que rime.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenCompletaFrase"><span><span class="map-entry-name">Completa la frase</span><span class="map-entry-desc">Frases mías con una palabra que falta.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenCazaBesos"><span><span class="map-entry-name">Caza de besos</span><span class="map-entry-desc">Besitos que caen por 30 segundos: atrápalos todos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAbecedarioAmor"><span><span class="map-entry-name">Abecedario de amor</span><span class="map-entry-desc">Una letrita y una palabra de amor que empiece con ella.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenQuienMas"><span><span class="map-entry-name">¿Quién de los dos…?</span><span class="map-entry-desc">¿Quién es más romántico, quién ronca, quién cocina mejor?</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenDadoAmor"><span><span class="map-entry-name">El dado del amor</span><span class="map-entry-desc">Lanza el dado y te toca un reto romántico.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenCancionPalabra"><span><span class="map-entry-name">Nuestra canción, palabra por palabra</span><span class="map-entry-desc">Nuestras dos canciones con una palabra que falta.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenMemo"><span><span class="map-entry-name">Memorama</span><span class="map-entry-desc">Encuentra las parejitas de nuestras fotos y dibujitos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenWheel"><span><span class="map-entry-name">Rueda de sorpresas</span><span class="map-entry-desc">Gira la rueda y gana un premio romántico para reclamar conmigo.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenChest"><span><span class="map-entry-name">Cofre de promesas</span><span class="map-entry-desc">Cofrecitos cerrados con promesas mías para ti.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
@@ -2944,12 +3273,51 @@
         <button class="map-entry" type="button" data-open-game="screenPlaylist"><span><span class="map-entry-name">Mi lista de canciones para ti</span><span class="map-entry-desc">La playlist «Cumpleaños Naomi» que armé para ti en Apple Music.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry" type="button" data-open-game="screenKaraoke"><span><span class="map-entry-name">Nuestro karaoke</span><span class="map-entry-desc">Nuestras dos canciones con su video, para cantarlas juntitos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry" type="button" data-open-game="screenMenuDomingo"><span><span class="map-entry-name">Recreación domingo</span><span class="map-entry-desc">La carpeta de juegos y actividades tranquilos para nuestros domingos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry" type="button" data-open-game="screenMenuNormales"><span><span class="map-entry-name">Juegos normales</span><span class="map-entry-desc">Jueguitos de todos los días: un corredor, un pastel, tacos, café y más sorpresas.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry" type="button" data-open-game="screenMenuAdvientoJuegos"><span><span class="map-entry-name">Juegos de Navidad - Adviento</span><span class="map-entry-desc">Un mini-juego por cada puerta del calendario, del 1 al 24 de diciembre.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini01"><span><span class="map-entry-name">Día 1 · ¿Qué es el Adviento?</span><span class="map-entry-desc">Una preguntita para empezar diciembre.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini02"><span><span class="map-entry-name">Día 2 · Memorama navideño</span><span class="map-entry-desc">Encuentra las 4 parejitas.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini03"><span><span class="map-entry-name">Día 3 · Encuentra la estrella</span><span class="map-entry-desc">Hay una estrellita escondida entre las luces.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini04"><span><span class="map-entry-name">Día 4 · Arma la palabra: Belén</span><span class="map-entry-desc">Ordena las letritas en su lugar.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini05"><span><span class="map-entry-name">Día 5 · Adivina el villancico</span><span class="map-entry-desc">Unos emojis te dicen cuál es.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini06"><span><span class="map-entry-name">Día 6 · El sueño de José</span><span class="map-entry-desc">¿Qué le dijo el ángel en su sueño?</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini07"><span><span class="map-entry-name">Día 7 · Atrapa los copos</span><span class="map-entry-desc">8 copitos en 15 segundos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini08"><span><span class="map-entry-name">Día 8 · Completa la escritura</span><span class="map-entry-desc">Los magos vieron la estrella y…</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini09"><span><span class="map-entry-name">Día 9 · ¿Quién se coló en el pesebre?</span><span class="map-entry-desc">Alguien no pertenece ahí.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini10"><span><span class="map-entry-name">Día 10 · Las buenas nuevas</span><span class="map-entry-desc">¿Qué anunció el ángel a los pastores?</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini11"><span><span class="map-entry-name">Día 11 · Memorama de la primera Navidad</span><span class="map-entry-desc">4 parejitas del nacimiento.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini12"><span><span class="map-entry-name">Día 12 · Arma la palabra: Navidad</span><span class="map-entry-desc">Ordena las letritas en su lugar.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini13"><span><span class="map-entry-name">Día 13 · Adivina el villancico</span><span class="map-entry-desc">Los peces te dan la pista.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini14"><span><span class="map-entry-name">Día 14 · Encuentra al Niño Jesús</span><span class="map-entry-desc">Está escondido entre ángeles y pastores.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini15"><span><span class="map-entry-name">Día 15 · ¡El cumpleaños de Naomi!</span><span class="map-entry-desc">El día más bonito del año.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini16"><span><span class="map-entry-name">Día 16 · Atrapa las campanitas</span><span class="map-entry-desc">8 campanitas en 15 segundos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini17"><span><span class="map-entry-name">Día 17 · Completa la escritura</span><span class="map-entry-desc">Lo que el ángel le dijo a María.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini18"><span><span class="map-entry-name">Día 18 · ¿Cuál no es villancico?</span><span class="map-entry-desc">Tres sí son… uno se coló.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini19"><span><span class="map-entry-name">Día 19 · Adivina el villancico</span><span class="map-entry-desc">Un burrito te da la pista.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini20"><span><span class="map-entry-name">Día 20 · Herodes se turbó</span><span class="map-entry-desc">¿Qué hizo el rey al oír a los magos?</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini21"><span><span class="map-entry-name">Día 21 · Memorama de lucecitas</span><span class="map-entry-desc">4 parejitas que brillan.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini22"><span><span class="map-entry-name">Día 22 · Arma la palabra: Pastores</span><span class="map-entry-desc">Ordena las letritas en su lugar.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini23"><span><span class="map-entry-name">Día 23 · Encuentra al ángel</span><span class="map-entry-desc">Hay un ángel escondido entre las luces.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdvMini24"><span><span class="map-entry-name">Día 24 · ¡Nochebuena!</span><span class="map-entry-desc">Hoy se completa todo en tu calendario.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenDinoAmor"><span><span class="map-entry-name">El reno enamorado</span><span class="map-entry-desc">Corre y salta los regalos y los pinos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenPastel"><span><span class="map-entry-name">Decora nuestro pastel</span><span class="map-entry-desc">Elige base, betún, decoraciones y vela.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenTacosCafe"><span><span class="map-entry-name">Tacos y café: atiende el local</span><span class="map-entry-desc">Sirve tacos y cafés a tus clientes.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenBebidaPerfecta"><span><span class="map-entry-name">La bebida perfecta para Naomi</span><span class="map-entry-desc">Combina ingredientes hasta dar con su favorita.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenMemoriaSabores"><span><span class="map-entry-name">Memoria de sabores</span><span class="map-entry-desc">Encuentra las 8 parejitas de sabores.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAtrapaEstrella"><span><span class="map-entry-name">Atrapa la estrella</span><span class="map-entry-desc">Estrellitas que caen por 30 segundos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenRompeRapido"><span><span class="map-entry-name">Rompecabezas rápido</span><span class="map-entry-desc">Un cuadrito navideño revuelto, contra el reloj.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenSegundaMilla"><span><span class="map-entry-name">La Segunda Milla: Trivia de la Biblia</span><span class="map-entry-desc">Dados y preguntas de toda la Biblia: acierta y avanza millas hasta la meta.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenTriviaMormon"><span><span class="map-entry-name">Trivia del Libro de Mormón</span><span class="map-entry-desc">Diez preguntitas de las historias del Libro de Mormón.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenAdivinaProfeta"><span><span class="map-entry-name">Adivina el profeta o apóstol</span><span class="map-entry-desc">Pistas de un profeta o apóstol de esta dispensación para adivinar quién es.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenEstudioFamiliar"><span><span class="map-entry-name">Estudio de las Escrituras en familia</span><span class="map-entry-desc">Un pasaje para leer juntitos cada domingo, con preguntitas para platicar.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenAdivinaHimno"><span><span class="map-entry-name">Adivina el himno</span><span class="map-entry-desc">Una pista o una línea de un himno, y tú adivinas cuál es.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenRetoGratitud"><span><span class="map-entry-name">Reto de gratitud dominical</span><span class="map-entry-desc">Un retito de gratitud para cada domingo, para agradecer juntos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenTriviaDyC"><span><span class="map-entry-name">Trivia de Doctrina y Convenios</span><span class="map-entry-desc">Preguntitas de las revelaciones de los últimos días.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenEscrituraRelampago"><span><span class="map-entry-name">Escritura relámpago</span><span class="map-entry-desc">Lees la escritura 10 segundos y eliges cómo termina.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAdivinaPersonaje"><span><span class="map-entry-name">Adivina el personaje de las Escrituras</span><span class="map-entry-desc">Pistas de alguien de las Escrituras.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenQuienLoDijo"><span><span class="map-entry-name">¿Quién lo dijo?</span><span class="map-entry-desc">Una frase de un profeta o apóstol: ¿quién la dijo?</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenOrdenaEscritura"><span><span class="map-entry-name">Ordena la escritura</span><span class="map-entry-desc">Las palabras revueltas: tócalas en orden.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenDecisiones"><span><span class="map-entry-name">Decisiones de discípulo</span><span class="map-entry-desc">Situaciones de todos los días, con su principio.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
       </div>
 
       <h4 class="menu-group-title">Nuestra historia y familia</h4>
@@ -3007,6 +3375,7 @@
       <h4 class="menu-group-title">Apartados sueltos</h4>
       <div class="map-list">
         <button class="map-entry" type="button" data-open-game="screenEnojada"><span><span class="map-entry-name">Cuando estés enojada</span><span class="map-entry-desc">Un mensajito guardado para cuando estés enojada conmigo.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry" type="button" data-open-game="screenCaiga"><span><span class="map-entry-name">Cuando caiga</span><span class="map-entry-desc">Una carta guardada para cuando yo tropiece.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry" type="button" data-open-game="screenTriste"><span><span class="map-entry-name">Cuando estés triste</span><span class="map-entry-desc">Una cartita de consuelo para los días grises.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry" type="button" data-open-game="screenExtranes"><span><span class="map-entry-name">Cuando me extrañes</span><span class="map-entry-desc">Un mensaje para cuando no esté cerquita de ti.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry" type="button" data-open-game="screenDormir"><span><span class="map-entry-name">Cuando no puedas dormir</span><span class="map-entry-desc">Una oración por ti y una cancioncita bajita para arrullarte.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
@@ -3091,6 +3460,48 @@
           <span class="game-menu-title">Mímicas para dos</span>
           <span class="game-menu-desc">Uno actúa una palabrita sin hablar y el otro la adivina contra el reloj: con temporizador, marcador y botones grandotes para jugar en persona.</span>
           <span class="game-menu-play">Actuar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenRimasAmor">
+          <span class="game-menu-icon" aria-hidden="true">✒</span>
+          <span class="game-menu-title">Rimas de amor <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Completa el versito con la palabra que rime, mi amor: rimas hechas solo para ti.</span>
+          <span class="game-menu-play">Rimar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenCompletaFrase">
+          <span class="game-menu-icon" aria-hidden="true">…</span>
+          <span class="game-menu-title">Completa la frase <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Frases mías con una palabra que falta: adivina cuál es la que yo diría, mi vida.</span>
+          <span class="game-menu-play">Completar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenCazaBesos">
+          <span class="game-menu-icon" aria-hidden="true">💋</span>
+          <span class="game-menu-title">Caza de besos <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Besitos que caen del cielo por 30 segundos: ¡atrapa todos los que puedas!</span>
+          <span class="game-menu-play">Atrapar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenAbecedarioAmor">
+          <span class="game-menu-icon" aria-hidden="true">A–Z</span>
+          <span class="game-menu-title">Abecedario de amor <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Te doy una letrita y tú eliges la palabra de amor que empieza con ella.</span>
+          <span class="game-menu-play">Jugar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenQuienMas">
+          <span class="game-menu-icon" aria-hidden="true">⚖</span>
+          <span class="game-menu-title">¿Quién de los dos…? <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">¿Quién es más romántico, quién ronca, quién cocina mejor? Tú decides, mi amor.</span>
+          <span class="game-menu-play">Decidir ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenDadoAmor">
+          <span class="game-menu-icon" aria-hidden="true">⚄</span>
+          <span class="game-menu-title">El dado del amor <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Lanza el dado y te toca un reto romántico para cumplir juntitos, mi vida.</span>
+          <span class="game-menu-play">Lanzar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenCancionPalabra">
+          <span class="game-menu-icon" aria-hidden="true">♪</span>
+          <span class="game-menu-title">Nuestra canción, palabra por palabra <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Nuestras dos canciones con una palabra que falta: ¿te las sabes de memoria, mi amor?</span>
+          <span class="game-menu-play">Cantar ♥</span>
         </button>
       </div>
     </div>
@@ -3596,9 +4007,15 @@
     <!-- Navidad: Calendario de Adviento -->
     <div class="game-card advent-card" id="screenAdvent">
       <div class="adv-snow" id="advSnow" aria-hidden="true"></div>
+      <div class="adv-snow2" aria-hidden="true"><span>❄</span><span>•</span><span>❄</span><span>•</span><span>❄</span><span>•</span></div>
       <div class="adv-content">
         <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
         <div class="adv-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="adv-lights adv-lights-2" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="adv-garland" aria-hidden="true">🎄 ✨ ❄ 🔔 🎄 ✨ ❄ 🔔 🎄</p>
+        <p class="adv-garland-note">Cada puerta trae ahora su mini-juego navideño, mi amor <span class="badge-nuevo">¡NUEVO!</span></p>
+        <span class="adv-corner adv-corner-tr" aria-hidden="true">🎄</span>
+        <span class="adv-corner adv-corner-bl" aria-hidden="true">❄</span>
         <h3 class="game-title">Calendario de Adviento 🎄</h3>
         <p class="game-desc">¡Llegó la Navidad, mi amor! Te hice este calendario con 24 puertecitas, una para cada día del 1 al 24 de diciembre. Cada una se abre cuando llega su día y guarda una sorpresita distinta, creada solo para este calendario. Y cada puertecita que abras revela además una pieza de nuestros dos rompecabezas navideños. ❄</p>
         <span class="adv-year" id="advYear"></span>
@@ -3699,6 +4116,306 @@
         </figure>
       </div>
     </div>
+
+<!-- Subcarpeta: Juegos de Navidad - Adviento (hub, padre: screenMenuJuegos) -->
+<div class="game-card hub-card submenu-screen" id="screenMenuAdvientoJuegos">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Juegos de Navidad - Adviento 🎄 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">Un mini-jueguito por cada puerta del calendario, mi amor: del 1 al 24 de diciembre, para jugarlos cuando quieras, aunque su puerta todavía no se haya abierto. ¡Los 24 ya están listos para ti! ♥</p>
+  <div class="game-menu menu-grid">
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini01">
+      <span class="game-menu-icon" aria-hidden="true">📖</span>
+      <span class="game-menu-title">Día 1 · ¿Qué es el Adviento?</span>
+      <span class="game-menu-desc">Una preguntita para empezar diciembre.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini02">
+      <span class="game-menu-icon" aria-hidden="true">🃏</span>
+      <span class="game-menu-title">Día 2 · Memorama navideño</span>
+      <span class="game-menu-desc">Encuentra las 4 parejitas.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini03">
+      <span class="game-menu-icon" aria-hidden="true">⭐</span>
+      <span class="game-menu-title">Día 3 · Encuentra la estrella</span>
+      <span class="game-menu-desc">Hay una estrellita escondida entre las luces.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini04">
+      <span class="game-menu-icon" aria-hidden="true">🔤</span>
+      <span class="game-menu-title">Día 4 · Arma la palabra: Belén</span>
+      <span class="game-menu-desc">Ordena las letritas en su lugar.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini05">
+      <span class="game-menu-icon" aria-hidden="true">🎵</span>
+      <span class="game-menu-title">Día 5 · Adivina el villancico</span>
+      <span class="game-menu-desc">Unos emojis te dicen cuál es.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini06">
+      <span class="game-menu-icon" aria-hidden="true">💭</span>
+      <span class="game-menu-title">Día 6 · El sueño de José</span>
+      <span class="game-menu-desc">¿Qué le dijo el ángel en su sueño?</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini07">
+      <span class="game-menu-icon" aria-hidden="true">❄</span>
+      <span class="game-menu-title">Día 7 · Atrapa los copos</span>
+      <span class="game-menu-desc">8 copitos en 15 segundos. ¡Corre!</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini08">
+      <span class="game-menu-icon" aria-hidden="true">📖</span>
+      <span class="game-menu-title">Día 8 · Completa la escritura</span>
+      <span class="game-menu-desc">Los magos vieron la estrella y…</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini09">
+      <span class="game-menu-icon" aria-hidden="true">🐾</span>
+      <span class="game-menu-title">Día 9 · ¿Quién se coló en el pesebre?</span>
+      <span class="game-menu-desc">Alguien no pertenece ahí.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini10">
+      <span class="game-menu-icon" aria-hidden="true">📣</span>
+      <span class="game-menu-title">Día 10 · Las buenas nuevas</span>
+      <span class="game-menu-desc">¿Qué anunció el ángel a los pastores?</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini11">
+      <span class="game-menu-icon" aria-hidden="true">🃏</span>
+      <span class="game-menu-title">Día 11 · Memorama de la primera Navidad</span>
+      <span class="game-menu-desc">4 parejitas del nacimiento.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini12">
+      <span class="game-menu-icon" aria-hidden="true">🔤</span>
+      <span class="game-menu-title">Día 12 · Arma la palabra: Navidad</span>
+      <span class="game-menu-desc">Ordena las letritas en su lugar.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini13">
+      <span class="game-menu-icon" aria-hidden="true">🎵</span>
+      <span class="game-menu-title">Día 13 · Adivina el villancico</span>
+      <span class="game-menu-desc">Los peces te dan la pista.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini14">
+      <span class="game-menu-icon" aria-hidden="true">👶</span>
+      <span class="game-menu-title">Día 14 · Encuentra al Niño Jesús</span>
+      <span class="game-menu-desc">Está escondido entre ángeles y pastores.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini15">
+      <span class="game-menu-icon" aria-hidden="true">🎂</span>
+      <span class="game-menu-title">Día 15 · ¡El cumpleaños de Naomi!</span>
+      <span class="game-menu-desc">El día más bonito del año.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini16">
+      <span class="game-menu-icon" aria-hidden="true">🔔</span>
+      <span class="game-menu-title">Día 16 · Atrapa las campanitas</span>
+      <span class="game-menu-desc">8 campanitas en 15 segundos. ¡Corre!</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini17">
+      <span class="game-menu-icon" aria-hidden="true">📖</span>
+      <span class="game-menu-title">Día 17 · Completa la escritura</span>
+      <span class="game-menu-desc">Lo que el ángel le dijo a María.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini18">
+      <span class="game-menu-icon" aria-hidden="true">🎵</span>
+      <span class="game-menu-title">Día 18 · ¿Cuál no es villancico?</span>
+      <span class="game-menu-desc">Tres sí son… uno se coló.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini19">
+      <span class="game-menu-icon" aria-hidden="true">🎵</span>
+      <span class="game-menu-title">Día 19 · Adivina el villancico</span>
+      <span class="game-menu-desc">Un burrito te da la pista.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini20">
+      <span class="game-menu-icon" aria-hidden="true">👑</span>
+      <span class="game-menu-title">Día 20 · Herodes se turbó</span>
+      <span class="game-menu-desc">¿Qué hizo el rey al oír a los magos?</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini21">
+      <span class="game-menu-icon" aria-hidden="true">🃏</span>
+      <span class="game-menu-title">Día 21 · Memorama de lucecitas</span>
+      <span class="game-menu-desc">4 parejitas que brillan.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini22">
+      <span class="game-menu-icon" aria-hidden="true">🔤</span>
+      <span class="game-menu-title">Día 22 · Arma la palabra: Pastores</span>
+      <span class="game-menu-desc">Ordena las letritas en su lugar.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini23">
+      <span class="game-menu-icon" aria-hidden="true">👼</span>
+      <span class="game-menu-title">Día 23 · Encuentra al ángel</span>
+      <span class="game-menu-desc">Hay un ángel escondido entre las luces.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+    <button class="game-menu-card" type="button" data-open-game="screenAdvMini24">
+      <span class="game-menu-icon" aria-hidden="true">🎄</span>
+      <span class="game-menu-title">Día 24 · ¡Nochebuena!</span>
+      <span class="game-menu-desc">Hoy se completa todo en tu calendario.</span>
+      <span class="game-menu-play">¡Juega! ♥</span>
+    </button>
+  </div>
+</div>
+
+<!-- Los 24 mini-juegos (padre: screenMenuAdvientoJuegos desde el hub;
+     padre: screenAdvent cuando se abren con el botón "¡Juega!" de su puerta) -->
+<div class="game-card" id="screenAdvMini01">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 1 · ¿Qué es el Adviento? 📖 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">El primer mini-juego de tu calendario, mi amor. Una preguntita para empezar diciembre con el corazón bien puesto. ♥</p>
+  <div class="adv-mini-body" data-mini="1"></div>
+</div>
+<div class="game-card" id="screenAdvMini02">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 2 · Memorama navideño 🃏 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">Toca las cartitas y encuentra las 4 parejitas navideñas, mi amor. ¿Te acuerdas dónde quedó cada una? ♥</p>
+  <div class="adv-mini-body" data-mini="2"></div>
+</div>
+<div class="game-card" id="screenAdvMini03">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 3 · Encuentra la estrella ⭐ <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">Entre tantas lucecitas de Navidad hay una estrellita escondida, como la que guio a los magos hasta Belén. ¿La ves, mi amor? ♥</p>
+  <div class="adv-mini-body" data-mini="3"></div>
+</div>
+<div class="game-card" id="screenAdvMini04">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 4 · Arma la palabra: Belén 🔤 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">Las letritas están revueltas, mi amor. Tócalas en orden y arma la palabra. ♥</p>
+  <div class="adv-mini-body" data-mini="4"></div>
+</div>
+<div class="game-card" id="screenAdvMini05">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 5 · Adivina el villancico 🎵 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">Unos emojis te cantan el villancico sin palabras, mi amor. ¿Cuál es? ♥</p>
+  <div class="adv-mini-body" data-mini="5"></div>
+</div>
+<div class="game-card" id="screenAdvMini06">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 6 · El sueño de José 💭 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">José estaba preocupado, y Dios le habló en un sueño, mi amor. ¿Te acuerdas qué le dijo el ángel? ♥</p>
+  <div class="adv-mini-body" data-mini="6"></div>
+</div>
+<div class="game-card" id="screenAdvMini07">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 7 · Atrapa los copos ❄ <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">¡Está nevando, mi amor! Atrapa 8 copitos en 15 segundos antes de que se derritan. ♥</p>
+  <div class="adv-mini-body" data-mini="7"></div>
+</div>
+<div class="game-card" id="screenAdvMini08">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 8 · Completa la escritura 📖 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">Los magos por fin vieron la estrella, mi amor… y su corazón se llenó de algo hermoso. Completa la frase. ♥</p>
+  <div class="adv-mini-body" data-mini="8"></div>
+</div>
+<div class="game-card" id="screenAdvMini09">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 9 · ¿Quién se coló en el pesebre? 🐾 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">En el pesebre están todos en su lugar, mi amor… menos uno, que se coló de otra historia. ¿Quién es? ♥</p>
+  <div class="adv-mini-body" data-mini="9"></div>
+</div>
+<div class="game-card" id="screenAdvMini10">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 10 · Las buenas nuevas 📣 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">Aquella noche, en el campo, el cielo se llenó de luz y un ángel habló a los pastores, mi amor. ¿Qué les anunció? ♥</p>
+  <div class="adv-mini-body" data-mini="10"></div>
+</div>
+<div class="game-card" id="screenAdvMini11">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 11 · Memorama de la primera Navidad 🃏 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">Las figuritas del nacimiento se escondieron en las cartitas, mi amor. Encuentra las 4 parejitas. ♥</p>
+  <div class="adv-mini-body" data-mini="11"></div>
+</div>
+<div class="game-card" id="screenAdvMini12">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 12 · Arma la palabra: Navidad 🔤 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">La palabra más bonita de diciembre está revuelta, mi amor. Toca las letritas en orden. ♥</p>
+  <div class="adv-mini-body" data-mini="12"></div>
+</div>
+<div class="game-card" id="screenAdvMini13">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 13 · Adivina el villancico 🎵 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">Unos pecesitos te cantan este villancico, mi amor. ¿Cuál es? ♥</p>
+  <div class="adv-mini-body" data-mini="13"></div>
+</div>
+<div class="game-card" id="screenAdvMini14">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 14 · Encuentra al Niño Jesús 👶 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">Entre ángeles, pastorcitos y regalitos está escondido el Niño Jesús, mi amor. Búscalo con el corazón. ♥</p>
+  <div class="adv-mini-body" data-mini="14"></div>
+</div>
+<div class="game-card" id="screenAdvMini15">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 15 · ¡El cumpleaños de Naomi! 🎂 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">¡Hoy es tu día, mi reina! Este mini-juego es solo para celebrar que llegaste a este mundo, mi amor. ♥</p>
+  <div class="adv-mini-body" data-mini="15"></div>
+</div>
+<div class="game-card" id="screenAdvMini16">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 16 · Atrapa las campanitas 🔔 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">¡Suenan las campanas de Navidad, mi amor! Atrapa 8 campanitas en 15 segundos. ♥</p>
+  <div class="adv-mini-body" data-mini="16"></div>
+</div>
+<div class="game-card" id="screenAdvMini17">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 17 · Completa la escritura 📖 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">El ángel le habló a María con palabras que cambiaron el mundo, mi amor. Completa lo que le dijo. ♥</p>
+  <div class="adv-mini-body" data-mini="17"></div>
+</div>
+<div class="game-card" id="screenAdvMini18">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 18 · ¿Cuál no es villancico? 🎵 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">Tres de estos sí se cantan en Navidad, mi amor… y uno se coló de otra fiesta. ¿Cuál es? ♥</p>
+  <div class="adv-mini-body" data-mini="18"></div>
+</div>
+<div class="game-card" id="screenAdvMini19">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 19 · Adivina el villancico 🎵 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">¡Hoy es nuestra boda, mi amor! Y un burrito va camino de Belén cantando… ¿qué villancico es? ♥</p>
+  <div class="adv-mini-body" data-mini="19"></div>
+</div>
+<div class="game-card" id="screenAdvMini20">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 20 · Herodes se turbó 👑 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">Los magos llegaron a Jerusalén preguntando por el Rey que había nacido, mi amor. ¿Qué hizo Herodes al oírlos? ♥</p>
+  <div class="adv-mini-body" data-mini="20"></div>
+</div>
+<div class="game-card" id="screenAdvMini21">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 21 · Memorama de lucecitas 🃏 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">Las lucecitas del árbol se escondieron en parejitas, mi amor. Encuentra las 4. ♥</p>
+  <div class="adv-mini-body" data-mini="21"></div>
+</div>
+<div class="game-card" id="screenAdvMini22">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 22 · Arma la palabra: Pastores 🔤 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">Los primeros en escuchar la gran noticia, mi amor. Arma su nombre con las letritas en orden. ♥</p>
+  <div class="adv-mini-body" data-mini="22"></div>
+</div>
+<div class="game-card" id="screenAdvMini23">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 23 · Encuentra al ángel 👼 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">Hay un ángel escondido entre las luces de Navidad, mi amor, cuidando tu Nochebuena. ¿Lo ves? ♥</p>
+  <div class="adv-mini-body" data-mini="23"></div>
+</div>
+<div class="game-card" id="screenAdvMini24">
+  <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+  <h3 class="game-title">Día 24 · ¡Nochebuena! 🎄 <span class="badge-nuevo">¡NUEVO!</span></h3>
+  <p class="game-desc">¡Llegó la Nochebuena, mi amor, nuestra primera como esposos! Último mini-juego del calendario. ♥</p>
+  <div class="adv-mini-body" data-mini="24"></div>
+</div>
 
     <!-- Navidad: Nuestro arbolito -->
     <div class="game-card" id="screenArbolito">
@@ -4701,6 +5418,49 @@
       </div>
     </div>
 
+    <!-- Cuando caiga -->
+    <div class="game-card" id="screenCaiga">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Cuando caiga <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="caiga-words" aria-hidden="true">perdón · gracia · misericordia</p>
+      <div class="caiga-floats" aria-hidden="true"><span class="caiga-float">♥</span><span class="caiga-float">♥</span><span class="caiga-float">♥</span></div>
+      <p class="game-desc">Mi amor, esta cartita la escribí para un día en el que yo tropiece y necesite pedirte perdón de corazón, con toda la honestidad de mi alma. No está abierta para cualquiera que pase por aquí: solo se abre cuando tú me cuentas, con tus palabras, qué pasó. Aquí no hay juicios, mi amor, solo amor. ♥</p>
+
+      <div class="caiga-gate" id="caigaGate">
+        <label class="diary-label" for="caigaQuePaso">¿Qué pasó?</label>
+        <textarea class="diary-input" id="caigaQuePaso" rows="3" placeholder="Cuéntame con tus palabras qué pasó, mi amor…"></textarea>
+        <button class="game-start-btn" id="caigaAbrirBtn" type="button">Abrir ♥</button>
+        <p class="caiga-msg" id="caigaGateMsg" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <div id="caigaCarta" hidden>
+        <div class="prayer-card caiga-carta">
+          <p>Mi querida Naomi:</p>
+          <p>Hoy me siento con el corazón abierto y un poco vulnerable, pero con la necesidad profunda y sincera de escribirte estas líneas. Quiero hablarte desde lo más honesto de mi alma, sin máscaras ni excusas. Tú eres el amor de mi vida, mi compañera, la persona con la que quiero caminar y construir un hogar lleno de paz, y precisamente porque te amo tanto y valoro lo que tenemos, quiero que sepas exactamente lo que hay en mi corazón.</p>
+          <p>Como bien sabes, yo lucho con una debilidad: a veces caigo en ver pornografía. Es una batalla real, algo que me duele, me pesa y con lo que he tenido que lidiar. A veces parece que voy avanzando y que tengo el control, y de pronto llega un momento de cansancio, soledad o tentación en el que tropiezo. No quiero justificarlo jamás, porque sé que va en contra de los convenios, de los principios que compartimos y de la pureza que quiero ofrecerte. Sé que puede lastimar, entristecer o poner una sombra donde solo debería haber luz y confianza.</p>
+          <p>Pero hoy quiero decirte algo con toda la claridad de mi ser: aunque caiga en eso, mi amor por ti sigue intacto, firme y real. Que yo tenga este tropiezo no significa que te ame menos, ni que mis sentimientos hacia ti cambien, ni que tú dejes de ocupar el primer lugar en mi vida. Mi cariño, mi respeto, mi admiración y mi deseo de hacerte feliz siguen exactamente ahí, incluso cuando me siento avergonzado o frustrado por haber fallado.</p>
+          <p>Por eso te pido perdón de todo corazón. Te pido perdón por cada vez que esta debilidad ha afectado nuestra paz o ha hecho que te sientas mal o insegura. Tú no mereces cargar con el peso de mis errores ni dudar ni un instante de lo que siento por ti. Mereces un amor sincero, leal, paciente y entregado, y quiero trabajar cada día para estar a la altura de ese amor.</p>
+          <p>En La Iglesia de Jesucristo de los Santos de los Últimos Días hemos aprendido cosas maravillosas sobre el amor, la gracia, la misericordia y la expiación de Jesucristo. Cuando uno comete un error, a veces siente la tentación de esconderse o de creer que ya no hay esperanza, pero las Escrituras nos recuerdan que el amor de Dios es constante y que Su misericordia es infinita. Como dice en 2 Nefi 26:33: "él invita a todos ellos a que vengan a él y participen de su bondad; y a nadie de los que a él vienen desecha, sean blancos o negros, esclavos o libres, varones o mujeres; y se acuerda de los paganos; y todos son iguales ante Dios, tanto los judíos como los gentiles". Nadie está más allá del alcance de Su amor y Su ayuda.</p>
+          <p>También me consuela y me impulsa mucho lo que enseña Moroni 7:45–47 sobre la caridad, que es el amor puro de Cristo: "Y la caridad es sufrida, y es benigna, y no tiene envidia, y no se envanece, no busca lo suyo, no se irrita fácilmente, no piensa el mal, no se regocija en la iniquidad, sino que se regocija en la verdad; todo lo sufre, todo lo cree, todo lo espera, todo lo soporta. La caridad nunca deja de ser...". Sé que la caridad es un don por el que debemos rogar con toda la energía de nuestro corazón, y quiero pedirle al Señor que me ayude a amar con esa pureza, paciencia y fidelidad.</p>
+          <p>Y cuando pienso en mis caídas y en el deseo sincero de cambiar, recuerdo Mosíah 4:26: "Y quisiera que recordaseis que yo digo que siempre debéis retener la remisión de vuestros pecados; y quisiera que día tras día os acordaseis de la grandeza de Dios, y de vuestra propia nada y de su longanimidad y misericordia para con vosotros". Recordar la longanimidad y la misericordia de Dios me ayuda a no rendirme, a ser humilde y a seguir intentando hacer lo correcto cada día, sin quedarme atrapado en la desesperanza.</p>
+          <p>Por eso hoy quiero decirte con toda sinceridad que haré siempre lo mejor de mí. No te prometo perfección instantánea, porque sería deshonesto, pero sí te prometo esfuerzo constante, humildad, transparencia y el compromiso diario de acudir al Señor, poner límites, cuidar mi mente y mi corazón y luchar contra esta debilidad. Si tropiezo, no quiero quedarme tirado; quiero levantarme con fe, pedir perdón, buscar la ayuda de Dios y seguir adelante con el firme propósito de mejorar.</p>
+          <p>Gracias por tu paciencia, por tu ternura y por el amor que me das. Que el Señor nos bendiga, nos fortalezca, nos llene de Su misericordia y nos ayude a caminar juntos con fe, amor y esperanza.</p>
+          <p>Te amo con todo lo que soy, hoy y siempre.</p>
+          <p class="caiga-firma">Con todo mi amor,</p>
+          <p class="caiga-firma">Hagot</p>
+        </div>
+
+        <div class="caiga-video-wrap">
+          <button class="game-start-btn" id="caigaVideoBtn" type="button" hidden>Ver el video ♥</button>
+          <div class="caiga-video-box" id="caigaVideoBox" hidden>
+            <video class="caiga-video" id="caigaVideo" controls playsinline preload="metadata"></video>
+            <p class="game-desc">El mismo video de perdón que te dejé cuando estás enojada, mi amor: míralo cuando quieras, sin prisa. No se reproduce solo. ♥</p>
+          </div>
+        </div>
+        <p class="game-final">Gracias por leerme hasta aquí, mi amor. Aquí estoy, y aquí sigo: levantándome contigo, de la mano y con fe. Te amo. ♥</p>
+      </div>
+    </div>
+
     <!-- Cuando estés triste -->
     <div class="game-card" id="screenTriste">
       <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
@@ -5073,6 +5833,42 @@
           <span class="game-menu-title">Reto de gratitud dominical</span>
           <span class="game-menu-desc">Un retito de gratitud para cada domingo, mi amor: algo sencillo para agradecer juntos y contar nuestras bendiciones.</span>
           <span class="game-menu-play">Aceptar el reto ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenTriviaDyC">
+          <span class="game-menu-icon" aria-hidden="true">📖</span>
+          <span class="game-menu-title">Trivia de Doctrina y Convenios <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Preguntitas de las revelaciones de los últimos días, mi amor: José Smith, la restauración y los convenios.</span>
+          <span class="game-menu-play">Jugar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenEscrituraRelampago">
+          <span class="game-menu-icon" aria-hidden="true">⚡</span>
+          <span class="game-menu-title">Escritura relámpago <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Lees la escritura 10 segundos, se esconde, y eliges cómo termina. ¡Memoria de discípulo!</span>
+          <span class="game-menu-play">Memorizar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenAdivinaPersonaje">
+          <span class="game-menu-icon" aria-hidden="true">❓</span>
+          <span class="game-menu-title">Adivina el personaje de las Escrituras <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Te doy pistas de alguien de las Escrituras, mi amor: entre menos pistas, más puntos.</span>
+          <span class="game-menu-play">Adivinar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenQuienLoDijo">
+          <span class="game-menu-icon" aria-hidden="true">🗣</span>
+          <span class="game-menu-title">¿Quién lo dijo? <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Una frase de un profeta o apóstol, mi vida: ¿sabes quién la dijo? Con su fuente.</span>
+          <span class="game-menu-play">Adivinar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenOrdenaEscritura">
+          <span class="game-menu-icon" aria-hidden="true">🧩</span>
+          <span class="game-menu-title">Ordena la escritura <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Las palabras de una escritura revueltas, mi amor: tócalas en el orden correcto.</span>
+          <span class="game-menu-play">Ordenar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenDecisiones">
+          <span class="game-menu-icon" aria-hidden="true">🧭</span>
+          <span class="game-menu-title">Decisiones de discípulo <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Situaciones de todos los días, mi amor: elige la respuesta de un verdadero discípulo de Cristo.</span>
+          <span class="game-menu-play">Decidir ♥</span>
         </button>
       </div>
     </div>
@@ -5475,6 +6271,407 @@
       </div>
       <div class="rsp-final" id="rspFinal" hidden>
         <p class="game-final" id="rspFinalText"></p>
+      </div>
+    </div>
+
+    <!-- Rimas de amor -->
+    <div class="game-card" id="screenRimasAmor">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Rimas de amor <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Te escribí unos versitos, mi amor, pero me falta la última palabra: elige la que rime y suene más bonita. Son seis rimas, todas para ti.</p>
+      <div id="raStartWrap"><button class="game-start-btn" id="raStartBtn" type="button">♥ ¡A rimar, mi vida!</button></div>
+      <div id="raBody" hidden>
+        <div class="quiz-meta"><span id="raProgress"></span><span>Aciertos: <strong id="raScore">0</strong></span></div>
+        <p class="quiz-q" id="raQuestion"></p>
+        <div class="quiz-options" id="raOptions"></div>
+        <p class="quiz-feedback" id="raFeedback" role="status"></p>
+        <button class="game-next-btn" id="raNextBtn" type="button" hidden>Siguiente rima ♥</button>
+      </div>
+      <div id="raEnd" hidden>
+        <p class="game-final" id="raFinalMsg"></p>
+        <button class="game-start-btn" id="raRestartBtn" type="button">Rimar otra vez ♥</button>
+      </div>
+    </div>
+
+    <!-- Completa la frase -->
+    <div class="game-card" id="screenCompletaFrase">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Completa la frase <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Frases que yo diría de ti, mi vida, con una palabra escondida. ¿Me conoces lo suficiente para saber cuál falta?</p>
+      <div id="cfStartWrap"><button class="game-start-btn" id="cfStartBtn" type="button">♥ ¡A completar!</button></div>
+      <div id="cfBody" hidden>
+        <div class="quiz-meta"><span id="cfProgress"></span><span>Aciertos: <strong id="cfScore">0</strong></span></div>
+        <p class="quiz-q" id="cfQuestion"></p>
+        <div class="quiz-options" id="cfOptions"></div>
+        <p class="quiz-feedback" id="cfFeedback" role="status"></p>
+        <button class="game-next-btn" id="cfNextBtn" type="button" hidden>Siguiente frase ♥</button>
+      </div>
+      <div id="cfEnd" hidden>
+        <p class="game-final" id="cfFinalMsg"></p>
+        <button class="game-start-btn" id="cfRestartBtn" type="button">Jugar otra vez ♥</button>
+      </div>
+    </div>
+
+    <!-- Caza de besos -->
+    <div class="game-card" id="screenCazaBesos">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Caza de besos <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Van a llover besitos por 30 segundos, mi amor. Tócalos antes de que caigan: cada beso vale 1 punto, y el beso dorado vale 5. ¡Todos son para ti!</p>
+      <div class="game-hud" aria-label="Marcador de Caza de besos">
+        <span class="hud-item">Puntos<strong id="cbScore">0</strong></span>
+        <span class="hud-item">Besos<strong id="cbCount">0</strong></span>
+        <span class="hud-item">Tiempo<strong id="cbTime">30</strong></span>
+      </div>
+      <div class="nj-fall" id="cbArea">
+        <div class="catch-overlay" id="cbStartOverlay">
+          <button class="game-start-btn" id="cbStartBtn" type="button">💋 ¡A cazar besos!</button>
+          <p>Tienes 30 segundos. ¡Atrapa todos los besos que puedas!</p>
+        </div>
+        <div class="catch-overlay" id="cbEndOverlay" hidden>
+          <p class="catch-final" id="cbFinalMsg"></p>
+          <button class="game-start-btn" id="cbAgainBtn" type="button">Cazar otra vez ♥</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Abecedario de amor -->
+    <div class="game-card" id="screenAbecedarioAmor">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Abecedario de amor <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Te doy una letrita, mi vida, y tú eliges la palabra de amor que empieza con ella. Ocho letritas, ocho palabras nuestras.</p>
+      <div id="aaStartWrap"><button class="game-start-btn" id="aaStartBtn" type="button">♥ ¡A jugar con las letras!</button></div>
+      <div id="aaBody" hidden>
+        <div class="quiz-meta"><span id="aaProgress"></span><span>Aciertos: <strong id="aaScore">0</strong></span></div>
+        <p class="quiz-q" id="aaQuestion"></p>
+        <div class="quiz-options" id="aaOptions"></div>
+        <p class="quiz-feedback" id="aaFeedback" role="status"></p>
+        <button class="game-next-btn" id="aaNextBtn" type="button" hidden>Siguiente letra ♥</button>
+      </div>
+      <div id="aaEnd" hidden>
+        <p class="game-final" id="aaFinalMsg"></p>
+        <button class="game-start-btn" id="aaRestartBtn" type="button">Jugar otra vez ♥</button>
+      </div>
+    </div>
+
+    <!-- ¿Quién de los dos…? -->
+    <div class="game-card" id="screenQuienMas">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">¿Quién de los dos…? <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Aquí no hay respuestas malas, mi amor: solo tu verdad y la mía. Elige quién de los dos es más… y al final te digo qué dice eso de nosotros.</p>
+      <div id="qmStartWrap"><button class="game-start-btn" id="qmStartBtn" type="button">♥ ¡A decidir!</button></div>
+      <div id="qmBody" hidden>
+        <div class="quiz-meta"><span id="qmProgress"></span><span>Respondidas: <strong id="qmScore">0</strong></span></div>
+        <p class="quiz-q" id="qmQuestion"></p>
+        <div class="quiz-options" id="qmOptions"></div>
+        <p class="quiz-feedback" id="qmFeedback" role="status"></p>
+        <button class="game-next-btn" id="qmNextBtn" type="button" hidden>Siguiente ♥</button>
+      </div>
+      <div id="qmEnd" hidden>
+        <p class="game-final" id="qmFinalMsg"></p>
+        <button class="game-start-btn" id="qmRestartBtn" type="button">Jugar otra vez ♥</button>
+      </div>
+    </div>
+
+    <!-- El dado del amor -->
+    <div class="game-card" id="screenDadoAmor">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">El dado del amor <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Lanza el dado, mi vida, y te toca un reto romántico para cumplir juntitos. Cuando lo cumplan, márcalo: cada reto cumplido suma un corazoncito.</p>
+      <div class="game-hud" aria-label="Marcador del dado del amor">
+        <span class="hud-item">Retos cumplidos<strong id="daDone">0</strong></span>
+        <span class="hud-item">Lanzamientos<strong id="daRolls">0</strong></span>
+      </div>
+      <div class="nj-dice" id="daDice" aria-hidden="true">⚄</div>
+      <p class="nj-big" id="daChallenge">Toca «Lanzar el dado» y que la suerte nos sorprenda, mi amor.</p>
+      <p class="nj-msg" id="daMsg" role="status"></p>
+      <div class="nj-row">
+        <button class="game-start-btn" id="daRollBtn" type="button">⚄ Lanzar el dado</button>
+        <button class="game-next-btn" id="daDoneBtn" type="button" hidden>♥ ¡Lo cumplimos!</button>
+      </div>
+    </div>
+
+    <!-- Nuestra canción, palabra por palabra -->
+    <div class="game-card" id="screenCancionPalabra">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Nuestra canción, palabra por palabra <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Nuestras dos canciones, mi amor —la de cómo inició nuestra historia y la de cómo empezará nuestra eternidad— con una palabrita que falta. ¿Te las sabes de memoria?</p>
+      <div id="cpStartWrap"><button class="game-start-btn" id="cpStartBtn" type="button">♪ ¡A cantar!</button></div>
+      <div id="cpBody" hidden>
+        <div class="quiz-meta"><span id="cpProgress"></span><span>Aciertos: <strong id="cpScore">0</strong></span></div>
+        <p class="quiz-q" id="cpQuestion"></p>
+        <div class="quiz-options" id="cpOptions"></div>
+        <p class="quiz-feedback" id="cpFeedback" role="status"></p>
+        <button class="game-next-btn" id="cpNextBtn" type="button" hidden>Siguiente ♥</button>
+      </div>
+      <div id="cpEnd" hidden>
+        <p class="game-final" id="cpFinalMsg"></p>
+        <button class="game-start-btn" id="cpRestartBtn" type="button">Cantar otra vez ♥</button>
+      </div>
+    </div>
+
+    <!-- Trivia de Doctrina y Convenios -->
+    <div class="game-card" id="screenTriviaDyC">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Trivia de Doctrina y Convenios <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Ocho preguntitas de las revelaciones de los últimos días, mi amor, para nuestro domingo: la restauración, los convenios y la obra del Señor.</p>
+      <div id="dcStartWrap"><button class="game-start-btn" id="dcStartBtn" type="button">📖 ¡Empezar!</button></div>
+      <div id="dcBody" hidden>
+        <div class="quiz-meta"><span id="dcProgress"></span><span>Aciertos: <strong id="dcScore">0</strong></span></div>
+        <p class="quiz-q" id="dcQuestion"></p>
+        <div class="quiz-options" id="dcOptions"></div>
+        <p class="quiz-feedback" id="dcFeedback" role="status"></p>
+        <button class="game-next-btn" id="dcNextBtn" type="button" hidden>Siguiente pregunta ♥</button>
+      </div>
+      <div id="dcEnd" hidden>
+        <p class="game-final" id="dcFinalMsg"></p>
+        <button class="game-start-btn" id="dcRestartBtn" type="button">Jugar otra vez ♥</button>
+      </div>
+    </div>
+
+    <!-- Escritura relámpago -->
+    <div class="game-card" id="screenEscrituraRelampago">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Escritura relámpago <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Te muestro una escritura por 10 segundos, mi amor; luego se esconde y eliges cómo termina. Seis escrituras para guardar en el corazón.</p>
+      <div id="erStartWrap"><button class="game-start-btn" id="erStartBtn" type="button">⚡ ¡Empezar!</button></div>
+      <div id="erBody" hidden>
+        <div class="quiz-meta"><span id="erProgress"></span><span>Aciertos: <strong id="erScore">0</strong></span></div>
+        <div class="scr-panel"><p class="scr-text" id="erVerse"></p><p class="scr-ref" id="erRef" style="margin:10px 0 0"></p></div>
+        <p class="nj-msg" id="erTimer" role="timer"></p>
+        <p class="quiz-q" id="erQuestion" hidden></p>
+        <div class="quiz-options" id="erOptions"></div>
+        <p class="quiz-feedback" id="erFeedback" role="status"></p>
+        <button class="game-next-btn" id="erNextBtn" type="button" hidden>Siguiente escritura ♥</button>
+      </div>
+      <div id="erEnd" hidden>
+        <p class="game-final" id="erFinalMsg"></p>
+        <button class="game-start-btn" id="erRestartBtn" type="button">Jugar otra vez ♥</button>
+      </div>
+    </div>
+
+    <!-- Adivina el personaje de las Escrituras -->
+    <div class="game-card" id="screenAdivinaPersonaje">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Adivina el personaje de las Escrituras <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Te doy pistas de alguien de las Escrituras, mi amor: entre menos pistas necesites, más puntos ganas. Son cinco rondas.</p>
+      <div id="ap2StartWrap"><button class="game-start-btn" id="ap2StartBtn" type="button">❓ ¡Empezar!</button></div>
+      <div id="ap2Body" hidden>
+        <div class="quiz-meta"><span id="ap2Progress"></span><span>Puntos: <strong id="ap2Score">0</strong></span></div>
+        <div class="prof-clues" id="ap2Clues"></div>
+        <div style="text-align:center"><button class="music-stop" type="button" id="ap2ClueBtn">Dame otra pista</button></div>
+        <div class="quiz-options" id="ap2Options"></div>
+        <p class="quiz-feedback" id="ap2Feedback" role="status"></p>
+        <button class="game-next-btn" id="ap2NextBtn" type="button" hidden>Siguiente personaje ♥</button>
+      </div>
+      <div id="ap2End" hidden>
+        <p class="game-final" id="ap2FinalMsg"></p>
+        <button class="game-start-btn" id="ap2RestartBtn" type="button">Jugar otra vez ♥</button>
+      </div>
+    </div>
+
+    <!-- ¿Quién lo dijo? -->
+    <div class="game-card" id="screenQuienLoDijo">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">¿Quién lo dijo? <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Una frase de un profeta o apóstol de nuestros días, mi vida: ¿sabes quién la dijo? Te muestro su fuente al final de cada ronda.</p>
+      <div id="qdStartWrap"><button class="game-start-btn" id="qdStartBtn" type="button">🗣 ¡Empezar!</button></div>
+      <div id="qdBody" hidden>
+        <div class="quiz-meta"><span id="qdProgress"></span><span>Aciertos: <strong id="qdScore">0</strong></span></div>
+        <p class="quiz-q" id="qdQuestion"></p>
+        <div class="quiz-options" id="qdOptions"></div>
+        <p class="quiz-feedback" id="qdFeedback" role="status"></p>
+        <button class="game-next-btn" id="qdNextBtn" type="button" hidden>Siguiente frase ♥</button>
+      </div>
+      <div id="qdEnd" hidden>
+        <p class="game-final" id="qdFinalMsg"></p>
+        <button class="game-start-btn" id="qdRestartBtn" type="button">Jugar otra vez ♥</button>
+      </div>
+    </div>
+
+    <!-- Ordena la escritura -->
+    <div class="game-card" id="screenOrdenaEscritura">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Ordena la escritura <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Las palabras de una escritura están revueltas, mi amor: tócalas en el orden correcto y la escritura se arma solita. Cuatro escrituras.</p>
+      <div class="game-hud" aria-label="Marcador de Ordena la escritura">
+        <span class="hud-item">Escritura<strong id="oeRound">1</strong></span>
+        <span class="hud-item">Completas<strong id="oeDone">0</strong></span>
+        <span class="hud-item">Errores<strong id="oeErr">0</strong></span>
+      </div>
+      <p class="nj-big" id="oeRef"></p>
+      <div class="nj-built" id="oeBuilt">Toca las palabras en orden…</div>
+      <div class="nj-chips" id="oeChips"></div>
+      <p class="nj-msg" id="oeMsg" role="status"></p>
+      <div class="nj-row">
+        <button class="game-start-btn" id="oeStartBtn" type="button">🧩 ¡A ordenar!</button>
+        <button class="game-next-btn" id="oeNextBtn" type="button" hidden>Siguiente escritura ♥</button>
+      </div>
+      <div id="oeEnd" hidden>
+        <p class="game-final" id="oeFinalMsg"></p>
+        <button class="game-start-btn" id="oeRestartBtn" type="button">Jugar otra vez ♥</button>
+      </div>
+    </div>
+
+    <!-- Decisiones de discípulo -->
+    <div class="game-card" id="screenDecisiones">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Decisiones de discípulo <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Situaciones de todos los días, mi amor: elige la respuesta de un verdadero discípulo de Jesucristo. Cada respuesta trae su principio y su escritura.</p>
+      <div id="ddStartWrap"><button class="game-start-btn" id="ddStartBtn" type="button">🧭 ¡Empezar!</button></div>
+      <div id="ddBody" hidden>
+        <div class="quiz-meta"><span id="ddProgress"></span><span>Aciertos: <strong id="ddScore">0</strong></span></div>
+        <p class="quiz-q" id="ddQuestion"></p>
+        <div class="quiz-options" id="ddOptions"></div>
+        <p class="quiz-feedback" id="ddFeedback" role="status"></p>
+        <button class="game-next-btn" id="ddNextBtn" type="button" hidden>Siguiente situación ♥</button>
+      </div>
+      <div id="ddEnd" hidden>
+        <p class="game-final" id="ddFinalMsg"></p>
+        <button class="game-start-btn" id="ddRestartBtn" type="button">Jugar otra vez ♥</button>
+      </div>
+    </div>
+
+    <!-- El reno enamorado (corredor estilo dinosaurio) -->
+    <div class="game-card" id="screenDinoAmor">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">El reno enamorado <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Nuestro renito corre por el bosque navideño, mi amor. Toca la pantalla o pulsa Espacio para saltar los regalos y los pinos: cada salto suma, y tu récord se guarda en este dispositivo.</p>
+      <div class="game-hud" aria-label="Marcador del reno enamorado">
+        <span class="hud-item">Puntos<strong id="dnScore">0</strong></span>
+        <span class="hud-item">Récord<strong id="dnBest">0</strong></span>
+        <span class="hud-item">Velocidad<strong id="dnSpeed">1</strong></span>
+      </div>
+      <div class="nj-track" id="dnTrack" role="button" tabindex="0" aria-label="Toca para saltar">
+        <div class="nj-player" id="dnPlayer">🦌</div>
+        <div class="nj-ground"></div>
+      </div>
+      <p class="nj-hint">Toca el cuadrito o pulsa Espacio para saltar. ¡Cuidado con los regalos! 🎁</p>
+      <p class="nj-msg" id="dnMsg" role="status"></p>
+      <div class="nj-row">
+        <button class="game-start-btn" id="dnStartBtn" type="button">🦌 ¡A correr!</button>
+      </div>
+    </div>
+
+    <!-- Decora nuestro pastel -->
+    <div class="game-card" id="screenPastel">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Decora nuestro pastel <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Arma nuestro pastel, mi vida: elige la base, el betún, las decoraciones y la vela. Cuando te guste, toca «¡Listo!» y te muestro tu obra maestra.</p>
+      <div class="nj-cake" id="paCake" aria-label="Tu pastel"></div>
+      <p class="nj-opt-label">Base del pastel</p>
+      <div class="nj-opts" id="paBase" role="group" aria-label="Base del pastel"></div>
+      <p class="nj-opt-label">Betún</p>
+      <div class="nj-opts" id="paFrost" role="group" aria-label="Betún"></div>
+      <p class="nj-opt-label">Decoración</p>
+      <div class="nj-opts" id="paTop" role="group" aria-label="Decoración"></div>
+      <p class="nj-opt-label">Vela</p>
+      <div class="nj-opts" id="paCandle" role="group" aria-label="Vela"></div>
+      <p class="nj-msg" id="paMsg" role="status"></p>
+      <div class="nj-row">
+        <button class="game-start-btn" id="paDoneBtn" type="button">🎂 ¡Listo, mi pastel!</button>
+      </div>
+    </div>
+
+    <!-- Tacos y café: atiende el local -->
+    <div class="game-card" id="screenTacosCafe">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Tacos y café: atiende el local <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">¡Llegaron clientes, mi amor! Cada uno pide un taco o un café: toca lo correcto para servirlo. Tienes 60 segundos; cada 5 clientes bien servidos subes de nivel.</p>
+      <div class="game-hud" aria-label="Marcador de Tacos y café">
+        <span class="hud-item">Puntos<strong id="tcScore">0</strong></span>
+        <span class="hud-item">Nivel<strong id="tcLevel">1</strong></span>
+        <span class="hud-item">Tiempo<strong id="tcTime">60</strong></span>
+      </div>
+      <div class="nj-customer" id="tcCustomer">
+        <div class="nj-face" id="tcFace">🙂</div>
+        <p class="nj-order" id="tcOrder">Toca «¡A trabajar!» para abrir el local, mi amor.</p>
+        <p class="nj-msg" id="tcMsg" role="status"></p>
+      </div>
+      <div class="nj-serve" id="tcServe">
+        <button type="button" data-tc="taco pastor">🌮<span>Taco al pastor</span></button>
+        <button type="button" data-tc="taco suadero">🌮<span>Taco de suadero</span></button>
+        <button type="button" data-tc="taco nopales">🌮<span>Taco de nopales</span></button>
+        <button type="button" data-tc="latte">☕<span>Latte</span></button>
+        <button type="button" data-tc="capuchino">☕<span>Capuchino</span></button>
+        <button type="button" data-tc="chocolate">🍫<span>Chocolate caliente</span></button>
+      </div>
+      <div class="nj-row">
+        <button class="game-start-btn" id="tcStartBtn" type="button">🌮 ¡A trabajar!</button>
+      </div>
+    </div>
+
+    <!-- La bebida perfecta para Naomi -->
+    <div class="game-card" id="screenBebidaPerfecta">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">La bebida perfecta para Naomi <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Naomi tiene una bebida favorita secreta, mi amor: elige base, sabor y extra, y descúbrela. Cada intento te da una pista nueva. ¡Tienes 5 intentos!</p>
+      <div class="nj-drink" id="bpDrink" aria-hidden="true">🥤</div>
+      <p class="nj-opt-label">Base</p>
+      <div class="nj-opts" id="bpBase" role="group" aria-label="Base de la bebida"></div>
+      <p class="nj-opt-label">Sabor</p>
+      <div class="nj-opts" id="bpFlavor" role="group" aria-label="Sabor de la bebida"></div>
+      <p class="nj-opt-label">Extra</p>
+      <div class="nj-opts" id="bpExtra" role="group" aria-label="Extra de la bebida"></div>
+      <ul class="nj-clues" id="bpClues"><li>🕵️ Pista 1: A Naomi le gustan las bebidas dulces y fresquitas.</li></ul>
+      <p class="nj-msg" id="bpMsg" role="status"></p>
+      <div class="nj-row">
+        <button class="game-start-btn" id="bpTryBtn" type="button">🥤 ¡Probar esta bebida!</button>
+        <button class="game-next-btn" id="bpAgainBtn" type="button" hidden>Otra vez ♥</button>
+      </div>
+    </div>
+
+    <!-- Memoria de sabores -->
+    <div class="game-card" id="screenMemoriaSabores">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Memoria de sabores <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Ocho parejitas de sabores escondidas, mi vida: voltea dos tarjetitas a la vez y encuentra las iguales. ¡Mientras menos intentos, mejor!</p>
+      <div class="game-hud" aria-label="Marcador de Memoria de sabores">
+        <span class="hud-item">Parejas<strong id="msPairs">0/8</strong></span>
+        <span class="hud-item">Intentos<strong id="msTries">0</strong></span>
+      </div>
+      <div class="nj-mem" id="msGrid"></div>
+      <p class="nj-msg" id="msMsg" role="status"></p>
+      <div class="nj-row">
+        <button class="game-start-btn" id="msStartBtn" type="button">🍓 ¡A memorizar!</button>
+      </div>
+    </div>
+
+    <!-- Atrapa la estrella -->
+    <div class="game-card" id="screenAtrapaEstrella">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Atrapa la estrella <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Van a caer estrellitas por 30 segundos, mi amor. Tócalas antes de que lleguen al suelo: cada estrella vale 1 punto, y la estrella dorada vale 5. ¡Brilla conmigo!</p>
+      <div class="game-hud" aria-label="Marcador de Atrapa la estrella">
+        <span class="hud-item">Puntos<strong id="aeScore">0</strong></span>
+        <span class="hud-item">Estrellas<strong id="aeCount">0</strong></span>
+        <span class="hud-item">Tiempo<strong id="aeTime">30</strong></span>
+      </div>
+      <div class="nj-fall" id="aeArea">
+        <div class="catch-overlay" id="aeStartOverlay">
+          <button class="game-start-btn" id="aeStartBtn" type="button">⭐ ¡A atrapar estrellas!</button>
+          <p>Tienes 30 segundos. ¡Atrapa todas las que puedas!</p>
+        </div>
+        <div class="catch-overlay" id="aeEndOverlay" hidden>
+          <p class="catch-final" id="aeFinalMsg"></p>
+          <button class="game-start-btn" id="aeAgainBtn" type="button">Otra vez ♥</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rompecabezas rápido -->
+    <div class="game-card" id="screenRompeRapido">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Rompecabezas rápido <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Un cuadrito navideño revuelto, mi amor: toca una pieza junto al hueco para deslizarla y armar el dibujo. ¿Lo logras antes de que se acabe el tiempo?</p>
+      <div class="game-hud" aria-label="Marcador de Rompecabezas rápido">
+        <span class="hud-item">Movimientos<strong id="rrMoves">0</strong></span>
+        <span class="hud-item">Tiempo<strong id="rrTime">90</strong></span>
+      </div>
+      <p class="nj-center" id="rrTarget" style="font-weight:700">Arma este dibujo: 🎄🎁❤️<br>🎁⭐🎄<br>❤️🎄🎁</p>
+      <div class="nj-slide" id="rrGrid"></div>
+      <p class="nj-msg" id="rrMsg" role="status"></p>
+      <div class="nj-row">
+        <button class="game-start-btn" id="rrStartBtn" type="button">🧩 ¡A armar!</button>
       </div>
     </div>
 
@@ -5922,7 +7119,7 @@
   // ===== Juegos para Naomi =====
   // --- Navegación: cada juego vive en su propia pantalla ---
   var gamesSection = document.getElementById('juegos');
-  var gameCardIds = ['screenMenu', 'screenMenuJuegos', 'screenMenuHistoria', 'screenMenuDetallitos', 'screenMenuNavidad', 'screenMenuSueltos', 'screenMapa', 'screenGames', 'screenCatch', 'screenQuiz', 'screenMemo', 'screenWheel', 'screenChest', 'screenPuzzle', 'screenWords', 'screenCapsule', 'screenTreasure', 'screenFaith', 'screenAdvent', 'screenArbolito', 'screenCartitaNavidad', 'screenTriviaNavidad', 'screenDeseosAnio', 'screenNacimiento', 'screenEscriturasNavidad', 'screenDetallitos', 'screenIdiomas', 'screenPensamiento', 'screenCitas', 'screenPacto', 'screenAdivina', 'screenDiario', 'screenCancion', 'screenSuenos', 'screenOracion', 'screenArbol', 'screenVerdadReto', 'screenCartita', 'screenRetoSemana', 'screenCuento', 'screenBingo', 'screenConversemos', 'screenDiaPerfecto', 'screenRazones', 'screenAhorcado', 'screenAniversario', 'screenQueAmo', 'screenCupones', 'screenBuenasNoches', 'screenPoema', 'screenEnojada', 'screenTriste', 'screenExtranes', 'screenDormir', 'screenHistoria', 'screenEnamora', 'screenArbolFamiliar', 'screenConoces', 'screenPlaylist', 'screenSegundaMilla', 'screenPrimerBaile', 'screenArbolDeseos', 'screenKaraoke', 'screenMenuDomingo', 'screenTriviaMormon', 'screenAdivinaProfeta', 'screenEstudioFamiliar', 'screenAdivinaHimno', 'screenRetoGratitud', 'screenGuerrera', 'screenJardin', 'screenRespira', 'screenHistoriaInv', 'screenMimicas'];
+  var gameCardIds = ['screenMenu', 'screenMenuJuegos', 'screenMenuHistoria', 'screenMenuDetallitos', 'screenMenuNavidad', 'screenMenuSueltos', 'screenMapa', 'screenGames', 'screenCatch', 'screenQuiz', 'screenMemo', 'screenWheel', 'screenChest', 'screenPuzzle', 'screenWords', 'screenCapsule', 'screenTreasure', 'screenFaith', 'screenAdvent', 'screenArbolito', 'screenCartitaNavidad', 'screenTriviaNavidad', 'screenDeseosAnio', 'screenNacimiento', 'screenEscriturasNavidad', 'screenDetallitos', 'screenIdiomas', 'screenPensamiento', 'screenCitas', 'screenPacto', 'screenAdivina', 'screenDiario', 'screenCancion', 'screenSuenos', 'screenOracion', 'screenArbol', 'screenVerdadReto', 'screenCartita', 'screenRetoSemana', 'screenCuento', 'screenBingo', 'screenConversemos', 'screenDiaPerfecto', 'screenRazones', 'screenAhorcado', 'screenAniversario', 'screenQueAmo', 'screenCupones', 'screenBuenasNoches', 'screenPoema', 'screenEnojada', 'screenCaiga', 'screenTriste', 'screenExtranes', 'screenDormir', 'screenHistoria', 'screenEnamora', 'screenArbolFamiliar', 'screenConoces', 'screenPlaylist', 'screenSegundaMilla', 'screenPrimerBaile', 'screenArbolDeseos', 'screenKaraoke', 'screenMenuDomingo', 'screenTriviaMormon', 'screenAdivinaProfeta', 'screenEstudioFamiliar', 'screenAdivinaHimno', 'screenRetoGratitud', 'screenGuerrera', 'screenJardin', 'screenRespira', 'screenHistoriaInv', 'screenMimicas', 'screenRimasAmor', 'screenCompletaFrase', 'screenCazaBesos', 'screenAbecedarioAmor', 'screenQuienMas', 'screenDadoAmor', 'screenCancionPalabra', 'screenTriviaDyC', 'screenEscrituraRelampago', 'screenAdivinaPersonaje', 'screenQuienLoDijo', 'screenOrdenaEscritura', 'screenDecisiones', 'screenMenuNormales', 'screenDinoAmor', 'screenPastel', 'screenTacosCafe', 'screenBebidaPerfecta', 'screenMemoriaSabores', 'screenAtrapaEstrella', 'screenRompeRapido', 'screenMenuAdvientoJuegos', 'screenAdvMini01', 'screenAdvMini02', 'screenAdvMini03', 'screenAdvMini04', 'screenAdvMini05', 'screenAdvMini06', 'screenAdvMini07', 'screenAdvMini08', 'screenAdvMini09', 'screenAdvMini10', 'screenAdvMini11', 'screenAdvMini12', 'screenAdvMini13', 'screenAdvMini14', 'screenAdvMini15', 'screenAdvMini16', 'screenAdvMini17', 'screenAdvMini18', 'screenAdvMini19', 'screenAdvMini20', 'screenAdvMini21', 'screenAdvMini22', 'screenAdvMini23', 'screenAdvMini24'];
   // --- Regreso paso a paso: cada pantalla vuelve a su apartado, cada apartado
   // --- vuelve al menú de secciones y el menú vuelve a la página principal ---
   var NAV_PARENT = {
@@ -5958,6 +7155,7 @@
     screenTriviaNavidad: 'screenMenuNavidad', screenDeseosAnio: 'screenMenuNavidad',
     screenNacimiento: 'screenMenuNavidad', screenEscriturasNavidad: 'screenMenuNavidad',
     screenEnojada: 'screenMenuSueltos',
+    screenCaiga: 'screenMenuSueltos',
     screenTriste: 'screenMenuSueltos', screenExtranes: 'screenMenuSueltos',
     screenDormir: 'screenMenuSueltos', screenRespira: 'screenMenuSueltos',
     screenPlaylist: 'screenMenuJuegos', screenKaraoke: 'screenMenuJuegos',
@@ -5966,6 +7164,31 @@
     screenMenuDetallitos: 'screenMenu', screenMenuNavidad: 'screenMenu',
     screenMenuSueltos: 'screenMenu',
     screenMapa: 'screenMenu',
+    screenRimasAmor: 'screenGames', screenCompletaFrase: 'screenGames',
+    screenCazaBesos: 'screenGames', screenAbecedarioAmor: 'screenGames',
+    screenQuienMas: 'screenGames', screenDadoAmor: 'screenGames',
+    screenCancionPalabra: 'screenGames',
+    screenTriviaDyC: 'screenMenuDomingo', screenEscrituraRelampago: 'screenMenuDomingo',
+    screenAdivinaPersonaje: 'screenMenuDomingo', screenQuienLoDijo: 'screenMenuDomingo',
+    screenOrdenaEscritura: 'screenMenuDomingo', screenDecisiones: 'screenMenuDomingo',
+    screenMenuNormales: 'screenMenuJuegos',
+    screenMenuAdvientoJuegos: 'screenMenuJuegos',
+    screenAdvMini01: 'screenMenuAdvientoJuegos', screenAdvMini02: 'screenMenuAdvientoJuegos',
+    screenAdvMini03: 'screenMenuAdvientoJuegos', screenAdvMini04: 'screenMenuAdvientoJuegos',
+    screenAdvMini05: 'screenMenuAdvientoJuegos', screenAdvMini06: 'screenMenuAdvientoJuegos',
+    screenAdvMini07: 'screenMenuAdvientoJuegos', screenAdvMini08: 'screenMenuAdvientoJuegos',
+    screenAdvMini09: 'screenMenuAdvientoJuegos', screenAdvMini10: 'screenMenuAdvientoJuegos',
+    screenAdvMini11: 'screenMenuAdvientoJuegos', screenAdvMini12: 'screenMenuAdvientoJuegos',
+    screenAdvMini13: 'screenMenuAdvientoJuegos', screenAdvMini14: 'screenMenuAdvientoJuegos',
+    screenAdvMini15: 'screenMenuAdvientoJuegos', screenAdvMini16: 'screenMenuAdvientoJuegos',
+    screenAdvMini17: 'screenMenuAdvientoJuegos', screenAdvMini18: 'screenMenuAdvientoJuegos',
+    screenAdvMini19: 'screenMenuAdvientoJuegos', screenAdvMini20: 'screenMenuAdvientoJuegos',
+    screenAdvMini21: 'screenMenuAdvientoJuegos', screenAdvMini22: 'screenMenuAdvientoJuegos',
+    screenAdvMini23: 'screenMenuAdvientoJuegos', screenAdvMini24: 'screenMenuAdvientoJuegos',
+    screenDinoAmor: 'screenMenuNormales', screenPastel: 'screenMenuNormales',
+    screenTacosCafe: 'screenMenuNormales', screenBebidaPerfecta: 'screenMenuNormales',
+    screenMemoriaSabores: 'screenMenuNormales', screenAtrapaEstrella: 'screenMenuNormales',
+    screenRompeRapido: 'screenMenuNormales',
     screenMenu: null
   };
   var currentScreen = null; // pantalla visible, o null = página principal
@@ -7661,6 +8884,7 @@
       });
     }
     html += '<p class="adv-piece-note">' + advPieceNote(day) + '</p>';
+    html += '<button class="game-start-btn adv-play-btn" type="button" data-adv-mini="' + day + '">¡Juega el mini-juego del día ' + day + '! 🎄 <span class="badge-nuevo">¡NUEVO!</span></button>';
     advReveal.innerHTML = html;
     var ansBtn = document.getElementById('advAnswerBtn');
     if(ansBtn) ansBtn.addEventListener('click', function(){
@@ -7877,6 +9101,483 @@
       showPlacesFallback();
     }
   }
+
+/* ============================================================================
+   B) MINI-JUEGOS DE ADVIENTO — motor genérico + 24 juegos
+   PEGAR dentro del PRIMER IIFE del <script> principal (el que empieza en la
+   línea 5585 y contiene gameCardIds, NAV_PARENT, openGame y el código del
+   Adviento), justo ANTES de su cierre "})();" de la línea 7880.
+   NO pegar al final del script (línea 12642): ahí hay OTRO IIFE distinto
+   (el de la búsqueda) donde openGame y NAV_PARENT NO existen.
+   El botón "¡Juega!" de cada puerta se engancha con UNA línea en
+   advRenderReveal (ver MANIFEST.md, sección B): el botón lleva
+   data-adv-mini="<día>" y este archivo lo escucha por delegación, así que
+   sobrevive a cada innerHTML de #advReveal sin tocar la lógica de bloqueo.
+   ========================================================================== */
+
+/* --- Datos: 24 juegos. Los tipos 'quiz', 'emoji', 'complete' y 'odd' usan
+   el mismo render de opciones (advMiniChoice); 'memo', 'find', 'catch' y
+   'order' tienen su propio render. Ninguna pregunta repite las 10 de la
+   Trivia del nacimiento de Jesús (NAVQ, líneas 9929-9940). --- */
+var ADV_MINI = [
+  { d: 1, type: 'quiz', q: '¿Qué significa la palabra «Adviento»?',
+    opts: ['La llegada o venida de alguien muy esperado', 'El último día del año', 'Una posada con tamales'], a: 0,
+    fb: 'Adviento viene de «adventus»: venida. Son las semanas en que preparamos el corazón para la venida de Jesús… y para nuestra boda, mi amor.',
+    win: '¡Muy bien, mi amor! Empezaste diciembre con el corazón bien puesto. Te ganaste tu primera estrellita dorada. ⭐' },
+  { d: 2, type: 'memo', q: 'Toca las cartitas y encuentra las 4 parejitas navideñas.', pairs: ['🎄', '⭐', '🔔', '❄'],
+    win: '¡Las 4 parejitas! Tienes una memoria de oro, mi amor. ⭐' },
+  { d: 3, type: 'find', q: 'Entre tantas lucecitas hay una estrellita escondida. Tócala, mi amor.',
+    grid: ['🎄', '🔔', '🕯️', '⭐', '🎁', '🦌', '⛄', '🎄', '🔔'], a: 3,
+    win: '¡La encontraste! Igual que los magos encontraron al Niño siguiendo su estrella. ⭐' },
+  { d: 4, type: 'order', q: 'Toca las letritas en orden para armar la palabra.', word: 'BELÉN',
+    hint: 'La ciudad donde nació Jesús, mi amor.',
+    win: '¡BELÉN! La ciudad chiquita donde empezó todo lo grande. ⭐' },
+  { d: 5, type: 'emoji', q: '🌙 ⭐ 👶 🕯️ — ¿Qué villancico es?',
+    opts: ['Noche de Paz', 'Feliz Navidad', 'El Burrito Sabanero'], a: 0,
+    fb: '«Noche de paz, noche de amor…» La noche en que nació Jesús, todo era calma y luz.',
+    win: '¡Lo adivinaste cantando! Esa noche de paz ahora también es nuestra. ⭐' },
+  { d: 6, type: 'quiz', q: 'El ángel se le apareció a José en un sueño. ¿Qué le dijo?',
+    opts: ['«No temas recibir a María, tu mujer»', '«Huye esta misma noche a Egipto»', '«Ponle por nombre Juan»'], a: 0,
+    fb: '«No temas recibir a María, tu mujer, porque lo que en ella es engendrado, del Espíritu Santo es» (Mateo 1:20).',
+    win: '¡Así es! José confió, y por su fe nació la familia más hermosa. ⭐' },
+  { d: 7, type: 'catch', q: '¡Atrapa 8 copitos en 15 segundos!', target: '❄', secs: 15, need: 8,
+    win: '¡Los atrapaste todos! Ni la nieve se te escapa, mi amor. ⭐' },
+  { d: 8, type: 'complete', q: 'Completa lo que sintieron los magos al ver la estrella:',
+    verse: '«Y al ver la estrella, se regocijaron con muy grande ___» (Mateo 2:10)',
+    opts: ['gozo', 'miedo', 'sueño'], a: 0,
+    fb: '«Se regocijaron con muy grande gozo». Así me siento yo cada vez que te veo, mi amor.',
+    win: '¡Exacto! Ese gozo es el mismo que siento yo contigo. ⭐' },
+  { d: 9, type: 'odd', q: 'En el pesebre están María, José, el Niño, el burrito y la ovejita… ¿quién se coló y no pertenece ahí?',
+    opts: ['El burrito', 'La ovejita', 'El reno Rodolfo', 'El ángel'], a: 2,
+    fb: '¡El reno! Rodolfo es del trineo de Santa, no del pesebre de Belén. Aunque seguro Jesús lo habría querido mucho.',
+    win: '¡Lo descubriste! Ni un reno se te cuela, mi amor. ⭐' },
+  { d: 10, type: 'quiz', q: '¿Qué anunció el ángel a los pastores aquella noche?',
+    opts: ['«Os ha nacido hoy un Salvador»', '«Ha llegado el invierno»', '«Vayan a Jerusalén»'], a: 0,
+    fb: '«No temáis, porque he aquí os doy nuevas de gran gozo… Os ha nacido hoy, en la ciudad de David, un Salvador, que es Cristo el Señor» (Lucas 2:10-11).',
+    win: '¡Buenas nuevas de gran gozo! Y la mejor noticia de mi vida eres tú. ⭐' },
+  { d: 11, type: 'memo', q: 'Encuentra las 4 parejitas del nacimiento.', pairs: ['👼', '🕯️', '🎁', '🦌'],
+    win: '¡Las 4 parejitas del nacimiento! Tu memoria brilla como la estrella. ⭐' },
+  { d: 12, type: 'order', q: 'Toca las letritas en orden para armar la palabra.', word: 'NAVIDAD',
+    hint: 'La fiesta que estamos celebrando juntitos, mi amor.',
+    win: '¡NAVIDAD! Y la mejor Navidad de todas es esta, contigo. ⭐' },
+  { d: 13, type: 'emoji', q: '🐟 🐟 🌊 🎄 ✨ — ¿Qué villancico es?',
+    opts: ['Los peces en el río', 'La Tamalada', 'Campana sobre campana'], a: 0,
+    fb: '«Pero mira cómo beben los peces en el río…» ¡Y cómo cantamos nosotros en Navidad!',
+    win: '¡Lo adivinaste! Ya casi te escucho cantándolo, mi amor. ⭐' },
+  { d: 14, type: 'find', q: 'Entre ángeles, pastorcitos y regalitos está escondido el Niño Jesús. Tócalo, mi amor.',
+    grid: ['👼', '⭐', '🐑', '🎄', '👶', '🔔', '🕯️', '🦌', '🎁'], a: 4,
+    win: '¡Ahí estaba, en el centro de todo! Como en nuestro corazón, mi amor. ⭐' },
+  { d: 15, type: 'quiz', q: '¡Hoy es un día especial! ¿Qué día cumple años mi reina Naomi?',
+    opts: ['El 15 de diciembre', 'El 19 de diciembre', 'El 24 de diciembre'], a: 0,
+    fb: '¡El 15 de diciembre! El día más bonito del año, porque llegaste tú a este mundo.',
+    win: '¡Feliz cumpleaños, mi amor! Que Dios te regale un año tan hermoso como tú. 🎂♥' },
+  { d: 16, type: 'catch', q: '¡Atrapa 8 campanitas en 15 segundos!', target: '🔔', secs: 15, need: 8,
+    win: '¡Las atrapaste todas! Suenan las campanas: ¡es Navidad, mi amor! ⭐' },
+  { d: 17, type: 'complete', q: 'Completa lo que el ángel le dijo a María:',
+    verse: '«El Santo Ser que nacerá de ti será llamado Hijo de ___» (Lucas 1:35)',
+    opts: ['Dios', 'David', 'Israel'], a: 0,
+    fb: '«El Espíritu Santo vendrá sobre ti… por lo cual también el Santo Ser que nacerá será llamado Hijo de Dios» (Lucas 1:35).',
+    win: '¡Exacto! María dijo que sí, y así llegó la salvación al mundo. ⭐' },
+  { d: 18, type: 'odd', q: 'Tres de estos sí se cantan en Navidad… ¿cuál no es un villancico?',
+    opts: ['Noche de Paz', 'El Burrito Sabanero', 'La Bikina', 'Feliz Navidad'], a: 2,
+    fb: '«La Bikina» es una canción mexicana hermosísima, pero no es villancico. Aunque contigo, hasta esa suena a Navidad.',
+    win: '¡Lo descubriste! Tienes el oído bien afinado, mi amor. ⭐' },
+  { d: 19, type: 'emoji', q: '🐴 🌵 🎄 🎶 — ¿Qué villancico es?',
+    opts: ['El Burrito Sabanero', 'Los peces en el río', 'Campana sobre campana'], a: 0,
+    fb: '«Con mi burrito sabanero voy camino de Belén…» ¡Y yo voy camino a ti, mi amor!',
+    win: '¡Lo adivinaste! Y hoy, 19 de diciembre, ¡nos casamos! ¡Nuestro para siempre empieza hoy! 💍♥' },
+  { d: 20, type: 'quiz', q: 'Cuando los magos llegaron a Jerusalén preguntando por el Rey que había nacido, ¿qué hizo Herodes?',
+    opts: ['Se turbó, y toda Jerusalén con él', 'Les regaló oro', 'Los invitó a cenar'], a: 0,
+    fb: '«Oyendo esto, el rey Herodes se turbó, y toda Jerusalén con él» (Mateo 2:3). Pero ningún rey pudo detener el plan de Dios.',
+    win: '¡Así es! Y el plan de Dios se cumplió: Jesús nació para salvarnos. ⭐' },
+  { d: 21, type: 'memo', q: 'Encuentra las 4 parejitas que brillan.', pairs: ['🌟', '🕯️', '🔔', '🎁'],
+    win: '¡Las 4 parejitas de lucecitas! Brillas más que todas ellas, mi amor. ⭐' },
+  { d: 22, type: 'order', q: 'Toca las letritas en orden para armar la palabra.', word: 'PASTORES',
+    hint: 'Los primeros que escucharon la gran noticia, cuidando sus rebaños de noche.',
+    win: '¡PASTORES! Los más sencillos fueron los primeros en saberlo. ⭐' },
+  { d: 23, type: 'find', q: 'Hay un ángel escondido entre las luces de Navidad. Tócalo, mi amor.',
+    grid: ['⭐', '🎄', '🔔', '🕯️', '🦌', '🎁', '👼', '❄', '🌟'], a: 6,
+    win: '¡Lo encontraste! Los ángeles cantan esta noche, y yo canto contigo. ⭐' },
+  { d: 24, type: 'quiz', q: '¡Nochebuena! Hoy se completa todo… ¿qué se termina de armar hoy en tu calendario?',
+    opts: ['Tu carta secreta y los dos rompecabezas', 'Solo el arbolito', 'La lista del súper'], a: 0,
+    fb: 'Hoy lees tu carta completita y los dos rompecabezas quedan armados. Gracias por abrir cada puertecita conmigo, mi amor.',
+    win: '¡Feliz Navidad, mi amor! Nuestra primera Nochebuena de casados, y la primera de todas las que vienen. 🎄♥' }
+];
+
+/* --- Progreso guardado (palomita ✓ en el hub) --- */
+var ADV_MINI_DONE_KEY = 'naomi-adv-mini-v1';
+var advMiniDone = {};
+try { advMiniDone = JSON.parse(window.localStorage.getItem(ADV_MINI_DONE_KEY) || '{}') || {}; } catch(e){ advMiniDone = {}; }
+function advMiniSaveDone(){ try { window.localStorage.setItem(ADV_MINI_DONE_KEY, JSON.stringify(advMiniDone)); } catch(e){} }
+function advMiniMarkHub(day){
+  var btn = document.querySelector('#screenMenuAdvientoJuegos [data-open-game="screenAdvMini' + ('0' + day).slice(-2) + '"]');
+  if(!btn) return;
+  btn.classList.add('is-done');
+  var play = btn.querySelector('.game-menu-play');
+  if(play) play.textContent = '✓ ¡Jugado! ♥';
+}
+function advMiniMarkAllHub(){ for(var d = 1; d <= 24; d++){ if(advMiniDone[d]) advMiniMarkHub(d); } }
+
+/* --- Temporizadores del juego de atrapar: se paran al salir del juego --- */
+var advMiniTimers = [];
+function advMiniStopTimers(){
+  advMiniTimers.forEach(function(t){ clearInterval(t); clearTimeout(t); });
+  advMiniTimers = [];
+}
+
+/* --- Final común: palomita, mensaje y botón de jugar otra vez --- */
+function advMiniWin(def, box){
+  if(!advMiniDone[def.d]){ advMiniDone[def.d] = true; advMiniSaveDone(); advMiniMarkHub(def.d); }
+  Array.prototype.forEach.call(box.querySelectorAll('.quiz-opt, .adv-mini-cell, .adv-mini-letter, .adv-mini-card'), function(el){ el.disabled = true; });
+  if(box.querySelector('.adv-mini-end')) return;
+  var end = document.createElement('div');
+  end.className = 'adv-mini-end';
+  var big = document.createElement('p');
+  big.className = 'game-final';
+  big.textContent = '✓ ¡Lo lograste, mi amor! ⭐';
+  end.appendChild(big);
+  var msg = document.createElement('p');
+  msg.textContent = def.win;
+  end.appendChild(msg);
+  var again = document.createElement('button');
+  again.type = 'button';
+  again.className = 'game-next-btn';
+  again.textContent = 'Jugar otra vez ♥';
+  again.addEventListener('click', function(){ advMiniStart(def.d, true); });
+  end.appendChild(again);
+  box.appendChild(end);
+}
+
+/* --- Motor 1: pregunta con opciones (quiz / emoji / completa / cuál-no) --- */
+function advMiniChoice(def, box){
+  var q = document.createElement('p');
+  q.className = 'quiz-q';
+  q.textContent = def.q;
+  box.appendChild(q);
+  if(def.verse){
+    var v = document.createElement('p');
+    v.className = 'adv-verse';
+    v.textContent = def.verse;
+    box.appendChild(v);
+  }
+  var opts = document.createElement('div');
+  opts.className = 'quiz-options';
+  var fb = document.createElement('p');
+  fb.className = 'quiz-feedback';
+  fb.setAttribute('role', 'status');
+  def.opts.forEach(function(text, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'quiz-opt';
+    b.textContent = text;
+    b.addEventListener('click', function(){
+      if(b.disabled) return;
+      if(i === def.a){
+        b.classList.add('is-correct');
+        fb.textContent = '¡Así es, mi amor! ' + def.fb;
+        advMiniWin(def, box);
+      } else {
+        b.classList.add('is-wrong');
+        b.disabled = true;
+        fb.textContent = 'Esa no, mi vida… inténtalo otra vez, que tú puedes. ♥';
+      }
+    });
+    opts.appendChild(b);
+  });
+  box.appendChild(opts);
+  box.appendChild(fb);
+}
+
+/* --- Motor 2: memoria de 4 parejas --- */
+function advMiniMemo(def, box){
+  var q = document.createElement('p');
+  q.className = 'quiz-q';
+  q.textContent = def.q;
+  box.appendChild(q);
+  var meta = document.createElement('p');
+  meta.className = 'quiz-meta';
+  meta.innerHTML = 'Parejas encontradas: <strong>0 de 4</strong>';
+  box.appendChild(meta);
+  var grid = document.createElement('div');
+  grid.className = 'adv-mini-grid adv-mini-memo';
+  box.appendChild(grid);
+  var fb = document.createElement('p');
+  fb.className = 'quiz-feedback';
+  fb.setAttribute('role', 'status');
+  box.appendChild(fb);
+  var cards = [];
+  def.pairs.forEach(function(p){ cards.push(p); cards.push(p); });
+  for(var i = cards.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = cards[i]; cards[i] = cards[j]; cards[j] = t;
+  }
+  var open = [], matched = 0, lock = false;
+  cards.forEach(function(sym){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'adv-mini-card';
+    b.textContent = '❓';
+    b.addEventListener('click', function(){
+      if(lock || b.disabled || b.classList.contains('is-flipped')) return;
+      b.classList.add('is-flipped');
+      b.textContent = sym;
+      open.push(b);
+      if(open.length === 2){
+        if(open[0].textContent === open[1].textContent){
+          open[0].disabled = true;
+          open[1].disabled = true;
+          matched++;
+          meta.innerHTML = 'Parejas encontradas: <strong>' + matched + ' de 4</strong>';
+          if(matched === 4){ fb.textContent = '¡Las 4 parejitas!'; advMiniWin(def, box); }
+          else { fb.textContent = '¡Parejita! ♥'; }
+          open = [];
+        } else {
+          lock = true;
+          fb.textContent = 'Uy, esas no eran pareja…';
+          var a = open[0], c = open[1];
+          open = [];
+          var to = setTimeout(function(){
+            a.classList.remove('is-flipped'); a.textContent = '❓';
+            c.classList.remove('is-flipped'); c.textContent = '❓';
+            lock = false;
+          }, 750);
+          advMiniTimers.push(to);
+        }
+      }
+    });
+    grid.appendChild(b);
+  });
+}
+
+/* --- Motor 3: encuentra el objeto (rejilla 3×3) --- */
+function advMiniFind(def, box){
+  var q = document.createElement('p');
+  q.className = 'quiz-q';
+  q.textContent = def.q;
+  box.appendChild(q);
+  var grid = document.createElement('div');
+  grid.className = 'adv-mini-grid';
+  box.appendChild(grid);
+  var fb = document.createElement('p');
+  fb.className = 'quiz-feedback';
+  fb.setAttribute('role', 'status');
+  box.appendChild(fb);
+  def.grid.forEach(function(sym, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'adv-mini-cell';
+    b.textContent = sym;
+    b.addEventListener('click', function(){
+      if(b.disabled) return;
+      if(i === def.a){
+        b.classList.add('is-correct');
+        fb.textContent = '¡Lo encontraste, mi amor! ♥';
+        advMiniWin(def, box);
+      } else {
+        b.classList.add('is-wrong');
+        b.disabled = true;
+        fb.textContent = 'Ese no era, mi vida… sigue buscando. ♥';
+      }
+    });
+    grid.appendChild(b);
+  });
+}
+
+/* --- Motor 4: atrapa el copo / la campanita (15 s) --- */
+function advMiniCatch(def, box){
+  var q = document.createElement('p');
+  q.className = 'quiz-q';
+  q.textContent = def.q;
+  box.appendChild(q);
+  var meta = document.createElement('p');
+  meta.className = 'quiz-meta';
+  box.appendChild(meta);
+  var grid = document.createElement('div');
+  grid.className = 'adv-mini-grid';
+  box.appendChild(grid);
+  var fb = document.createElement('p');
+  fb.className = 'quiz-feedback';
+  fb.setAttribute('role', 'status');
+  box.appendChild(fb);
+  var score = 0, left = def.secs, cur = -1, over = false;
+  function metaTxt(){ meta.innerHTML = 'Tiempo: <strong>' + left + ' s</strong> · Atrapados: <strong>' + score + ' de ' + def.need + '</strong>'; }
+  metaTxt();
+  function place(){
+    if(over) return;
+    if(cur >= 0){
+      var o = grid.children[cur];
+      o.textContent = '·';
+      o.classList.remove('is-target');
+    }
+    cur = Math.floor(Math.random() * 9);
+    var c = grid.children[cur];
+    c.textContent = def.target;
+    c.classList.add('is-target');
+  }
+  function finish(won){
+    over = true;
+    advMiniStopTimers();
+    Array.prototype.forEach.call(grid.children, function(cell){
+      cell.disabled = true;
+      if(cell.classList.contains('is-target')){ cell.textContent = '·'; cell.classList.remove('is-target'); }
+    });
+    if(won){
+      fb.textContent = '¡Los atrapaste todos!';
+      advMiniWin(def, box);
+    } else {
+      fb.textContent = 'Se acabó el tiempo, mi amor: atrapaste ' + score + ' de ' + def.need + '. ¡Inténtalo otra vez, que tú puedes! ♥';
+      var again = document.createElement('button');
+      again.type = 'button';
+      again.className = 'game-next-btn';
+      again.textContent = 'Intentar otra vez ♥';
+      again.addEventListener('click', function(){ advMiniStart(def.d, true); });
+      box.appendChild(again);
+    }
+  }
+  for(var i = 0; i < 9; i++){
+    (function(){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'adv-mini-cell';
+      b.textContent = '·';
+      b.addEventListener('click', function(){
+        if(over || !b.classList.contains('is-target')) return;
+        score++;
+        metaTxt();
+        b.textContent = '✦';
+        b.classList.remove('is-target');
+        if(score >= def.need){ finish(true); return; }
+        place();
+      });
+      grid.appendChild(b);
+    })();
+  }
+  place();
+  advMiniTimers.push(setInterval(place, 800));
+  advMiniTimers.push(setInterval(function(){
+    left--;
+    metaTxt();
+    if(left <= 0) finish(false);
+  }, 1000));
+}
+
+/* --- Motor 5: ordena la palabra --- */
+function advMiniOrder(def, box){
+  var q = document.createElement('p');
+  q.className = 'quiz-q';
+  q.textContent = def.q;
+  box.appendChild(q);
+  if(def.hint){
+    var h = document.createElement('p');
+    h.className = 'game-desc';
+    h.textContent = 'Pista: ' + def.hint;
+    box.appendChild(h);
+  }
+  var slots = document.createElement('div');
+  slots.className = 'adv-mini-slots';
+  box.appendChild(slots);
+  var fb = document.createElement('p');
+  fb.className = 'quiz-feedback';
+  fb.setAttribute('role', 'status');
+  box.appendChild(fb);
+  var letters = document.createElement('div');
+  letters.className = 'adv-mini-letters';
+  box.appendChild(letters);
+  var word = def.word, built = '';
+  function drawSlots(){
+    slots.innerHTML = '';
+    for(var i = 0; i < word.length; i++){
+      var s = document.createElement('span');
+      s.textContent = i < built.length ? word[i] : ' ';
+      slots.appendChild(s);
+    }
+  }
+  drawSlots();
+  var chars = word.split('');
+  for(var i = chars.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = chars[i]; chars[i] = chars[j]; chars[j] = t;
+  }
+  chars.forEach(function(ch){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'adv-mini-letter';
+    b.textContent = ch;
+    b.addEventListener('click', function(){
+      if(b.disabled) return;
+      if(ch === word[built.length]){
+        built += ch;
+        b.disabled = true;
+        b.classList.add('is-correct');
+        drawSlots();
+        if(built === word){ fb.textContent = '¡La palabra completa!'; advMiniWin(def, box); }
+      } else {
+        fb.textContent = 'Esa letrita no va ahí todavía, mi amor…';
+      }
+    });
+    letters.appendChild(b);
+  });
+}
+
+/* --- Arranque perezoso: el juego se dibuja al abrir su pantalla --- */
+var advMiniStarted = {};
+function advMiniStart(day, replay){
+  var def = ADV_MINI[day - 1];
+  if(!def) return;
+  var screen = document.getElementById('screenAdvMini' + ('0' + day).slice(-2));
+  if(!screen) return;
+  var box = screen.querySelector('.adv-mini-body');
+  if(!box) return;
+  if(!replay && advMiniStarted[day] && def.type !== 'catch') return;
+  advMiniStopTimers();
+  advMiniStarted[day] = true;
+  box.innerHTML = '';
+  if(def.type === 'memo') advMiniMemo(def, box);
+  else if(def.type === 'find') advMiniFind(def, box);
+  else if(def.type === 'catch') advMiniCatch(def, box);
+  else if(def.type === 'order') advMiniOrder(def, box);
+  else advMiniChoice(def, box);
+}
+
+/* --- Enganche de navegación (delegación: sobrevive a los innerHTML de
+   #advReveal y no toca openGame/closeGame/NAV_PARENT más que para fijar el
+   padre correcto en el momento de abrir). ---
+   - Botón "¡Juega!" de la puerta (data-adv-mini="<día>"): padre screenAdvent.
+   - Tarjeta del hub (data-open-game="screenAdvMiniNN"): padre hub.
+   El mapa estático de NAV_PARENT (MANIFEST) ya trae el hub como padre por
+   defecto; aquí solo se corrige al abrir desde la puerta, y se vuelve a
+   fijar al hub al abrir desde el hub (por si antes se abrió desde la puerta).
+   Al salir (← Volver, swipe o abrir otra pantalla) se paran los
+   temporizadores del juego de atrapar. --- */
+document.addEventListener('click', function(ev){
+  var t = ev.target;
+  if(!t || !t.closest) return;
+  var playBtn = t.closest('[data-adv-mini]');
+  if(playBtn){
+    var day = parseInt(playBtn.getAttribute('data-adv-mini'), 10);
+    var id = 'screenAdvMini' + ('0' + day).slice(-2);
+    if(typeof NAV_PARENT !== 'undefined') NAV_PARENT[id] = 'screenAdvent';
+    advMiniStopTimers();
+    openGame(id);
+    advMiniStart(day);
+    return;
+  }
+  var openBtn = t.closest('[data-open-game]');
+  if(openBtn){
+    var target = openBtn.getAttribute('data-open-game');
+    if(target && target.indexOf('screenAdvMini') === 0){
+      if(typeof NAV_PARENT !== 'undefined') NAV_PARENT[target] = 'screenMenuAdvientoJuegos';
+      advMiniStopTimers();
+      var dd = parseInt(target.replace('screenAdvMini', ''), 10);
+      advMiniStart(dd);
+    } else {
+      advMiniStopTimers();
+    }
+    return;
+  }
+  if(t.closest('[data-close-game]')) advMiniStopTimers();
+});
+advMiniMarkAllHub();
 })();
 </script>
 <script>
@@ -10848,6 +12549,7 @@
     screenCupones: 'screenDetallitos', screenBuenasNoches: 'screenDetallitos',
     screenPoema: 'screenDetallitos',
     screenEnojada: 'screenEnojada', screenTriste: 'screenTriste',
+    screenCaiga: 'screenCaiga',
     screenExtranes: 'screenExtranes', screenDormir: 'screenDormir',
     screenHistoria: 'screenHistoria',
     screenEnamora: 'screenEnamora',
@@ -10855,6 +12557,19 @@
     screenConoces: 'screenGames',
     screenSegundaMilla: 'screenSegundaMilla',
     screenMenuDomingo: 'screenMenuDomingo',
+    screenMenuAdvientoJuegos: 'screenMenuJuegos',
+    screenAdvMini01: 'screenMenuAdvientoJuegos', screenAdvMini02: 'screenMenuAdvientoJuegos',
+    screenAdvMini03: 'screenMenuAdvientoJuegos', screenAdvMini04: 'screenMenuAdvientoJuegos',
+    screenAdvMini05: 'screenMenuAdvientoJuegos', screenAdvMini06: 'screenMenuAdvientoJuegos',
+    screenAdvMini07: 'screenMenuAdvientoJuegos', screenAdvMini08: 'screenMenuAdvientoJuegos',
+    screenAdvMini09: 'screenMenuAdvientoJuegos', screenAdvMini10: 'screenMenuAdvientoJuegos',
+    screenAdvMini11: 'screenMenuAdvientoJuegos', screenAdvMini12: 'screenMenuAdvientoJuegos',
+    screenAdvMini13: 'screenMenuAdvientoJuegos', screenAdvMini14: 'screenMenuAdvientoJuegos',
+    screenAdvMini15: 'screenMenuAdvientoJuegos', screenAdvMini16: 'screenMenuAdvientoJuegos',
+    screenAdvMini17: 'screenMenuAdvientoJuegos', screenAdvMini18: 'screenMenuAdvientoJuegos',
+    screenAdvMini19: 'screenMenuAdvientoJuegos', screenAdvMini20: 'screenMenuAdvientoJuegos',
+    screenAdvMini21: 'screenMenuAdvientoJuegos', screenAdvMini22: 'screenMenuAdvientoJuegos',
+    screenAdvMini23: 'screenMenuAdvientoJuegos', screenAdvMini24: 'screenMenuAdvientoJuegos',
     screenTriviaMormon: 'screenTriviaMormon',
     screenAdivinaProfeta: 'screenAdivinaProfeta',
     screenEstudioFamiliar: 'screenEstudioFamiliar',
@@ -10868,7 +12583,28 @@
     screenHistoriaInv: 'screenGames',
     screenMimicas: 'screenGames',
     screenJardin: 'screenDetallitos',
-    screenRespira: 'screenRespira'
+    screenRespira: 'screenRespira',
+    screenRimasAmor: 'screenGames',
+    screenCompletaFrase: 'screenGames',
+    screenCazaBesos: 'screenGames',
+    screenAbecedarioAmor: 'screenGames',
+    screenQuienMas: 'screenGames',
+    screenDadoAmor: 'screenGames',
+    screenCancionPalabra: 'screenGames',
+    screenTriviaDyC: 'screenTriviaDyC',
+    screenEscrituraRelampago: 'screenEscrituraRelampago',
+    screenAdivinaPersonaje: 'screenAdivinaPersonaje',
+    screenQuienLoDijo: 'screenQuienLoDijo',
+    screenOrdenaEscritura: 'screenOrdenaEscritura',
+    screenDecisiones: 'screenDecisiones',
+    screenMenuNormales: 'screenMenuNormales',
+    screenDinoAmor: 'screenMenuNormales',
+    screenPastel: 'screenMenuNormales',
+    screenTacosCafe: 'screenMenuNormales',
+    screenBebidaPerfecta: 'screenMenuNormales',
+    screenMemoriaSabores: 'screenMenuNormales',
+    screenAtrapaEstrella: 'screenMenuNormales',
+    screenRompeRapido: 'screenMenuNormales'
   };
   function updateNavCurrent(){
     var active = document.querySelector('.game-card.active');
@@ -11521,6 +13257,91 @@
     sorryHeartVideo.addEventListener('pause', sorryVideoStopped);
     sorryHeartVideo.addEventListener('ended', sorryVideoStopped);
     sorrySetLabel();
+  }
+
+  // ===== Cuando caiga (screenCaiga): carta sellada que se abre con lo que Naomi escriba =====
+  // La puerta no revela qué abre la carta: si no coincide, solo muestra un mensaje tierno.
+  // Una vez abierta, queda abierta en este dispositivo (localStorage), como los demás desbloqueos.
+  var CAIGA_KEY = 'cuando-caiga-desbloqueado';
+  var caigaGate = document.getElementById('caigaGate');
+  var caigaCarta = document.getElementById('caigaCarta');
+  var caigaInput = document.getElementById('caigaQuePaso');
+  var caigaAbrirBtn = document.getElementById('caigaAbrirBtn');
+  var caigaGateMsg = document.getElementById('caigaGateMsg');
+  function caigaNormalizar(t){
+    return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  }
+  function caigaMostrarCarta(){
+    if(caigaGate) caigaGate.hidden = true;
+    if(caigaCarta) caigaCarta.hidden = false;
+  }
+  function caigaYaDesbloqueado(){
+    try{ return window.localStorage.getItem(CAIGA_KEY) === 'si'; }catch(e){ return false; }
+  }
+  if(caigaYaDesbloqueado()){ caigaMostrarCarta(); }
+  if(caigaAbrirBtn && caigaInput){
+    caigaAbrirBtn.addEventListener('click', function(){
+      var texto = caigaNormalizar(caigaInput.value);
+      if(texto.indexOf('cayo') !== -1 && texto.indexOf('pornografia') !== -1){
+        try{ window.localStorage.setItem(CAIGA_KEY, 'si'); }catch(e){}
+        if(caigaGateMsg) caigaGateMsg.hidden = true;
+        caigaMostrarCarta();
+      } else if(caigaGateMsg){
+        caigaGateMsg.textContent = 'Gracias por escribirme, mi amor. Cuando quieras contarme qué pasó de verdad, aquí estoy, sin juicios. Te amo.';
+        caigaGateMsg.hidden = false;
+      }
+    });
+  }
+
+  // Video de perdón en "Cuando caiga": mismo patrón de sondeo que el video de
+  // "Cuando estés enojada" (mismo orden de candidatos, primero el nombre real
+  // con la ó descompuesta, luego la ó normal y luego el nombre simple).
+  // El video nunca se reproduce solo: solo se muestra con el botón y se
+  // reproduce cuando Naomi toca reproducir en sus controles.
+  var caigaVideoBtn = document.getElementById('caigaVideoBtn');
+  var caigaVideoBox = document.getElementById('caigaVideoBox');
+  var caigaVideo = document.getElementById('caigaVideo');
+  if(caigaVideoBtn && caigaVideoBox && caigaVideo){
+    var caigaVideoCandidates = ['imagenes/Perdo%CC%81n.mp4.MP4', 'imagenes/Perd%C3%B3n.mp4.MP4', 'imagenes/perdon.mp4'];
+    var caigaVideoReady = false;
+    var caigaVideoTry = function(i){
+      if(i >= caigaVideoCandidates.length) return; // sin video: el botón queda oculto
+      var caigaVideoProbe = document.createElement('video');
+      caigaVideoProbe.preload = 'metadata';
+      var caigaVideoOk = false;
+      caigaVideoProbe.addEventListener('loadedmetadata', function(){
+        if(caigaVideoOk) return;
+        caigaVideoOk = true;
+        caigaVideo.src = caigaVideoCandidates[i];
+        caigaVideoReady = true;
+        caigaVideoBtn.hidden = false;
+      });
+      caigaVideoProbe.addEventListener('error', function(){
+        if(caigaVideoOk) return;
+        caigaVideoOk = true;
+        caigaVideoTry(i + 1);
+      });
+      caigaVideoProbe.src = caigaVideoCandidates[i];
+    };
+    caigaVideoTry(0);
+    caigaVideoBtn.addEventListener('click', function(){
+      if(!caigaVideoReady) return;
+      if(caigaVideoBox.hidden){
+        caigaVideoBox.hidden = false;
+        caigaVideoBtn.textContent = 'Ocultar el video ♥';
+      } else {
+        if(!caigaVideo.paused) caigaVideo.pause();
+        caigaVideoBox.hidden = true;
+        caigaVideoBtn.textContent = 'Ver el video ♥';
+      }
+    });
+  }
+
+  // Cartelito ¡NUEVO! en toda la página: se oculta solo después del 10 de diciembre de 2026.
+  if(new Date() > new Date(2026, 11, 10, 23, 59, 59)){
+    var badgeNuevoStyle = document.createElement('style');
+    badgeNuevoStyle.textContent = '.badge-nuevo{display:none!important}';
+    document.head.appendChild(badgeNuevoStyle);
   }
 
   // ===== Para el futuro (dentro de la cápsula): candados de las cartas de 1 y 5 años =====
@@ -12509,6 +14330,46 @@
     { n:'Rompecabezas de nuestra foto', w:'Recreación · Juegos', s:'screenPuzzle' },
     { n:'Sopa de letras de amor', w:'Recreación · Juegos', s:'screenWords' },
     { n:'Nuestro mapa del tesoro', w:'Recreación · Juegos', s:'screenTreasure' },
+    { n:'Rimas de amor', w:'Recreación · Juegos', s:'screenRimasAmor' },
+    { n:'Completa la frase', w:'Recreación · Juegos', s:'screenCompletaFrase' },
+    { n:'Caza de besos', w:'Recreación · Juegos', s:'screenCazaBesos' },
+    { n:'Abecedario de amor', w:'Recreación · Juegos', s:'screenAbecedarioAmor' },
+    { n:'¿Quién de los dos…?', w:'Recreación · Juegos', s:'screenQuienMas' },
+    { n:'El dado del amor', w:'Recreación · Juegos', s:'screenDadoAmor' },
+    { n:'Nuestra canción, palabra por palabra', w:'Recreación · Juegos', s:'screenCancionPalabra' },
+    { n:'Juegos normales', w:'Recreación', s:'screenMenuNormales' },
+    { n:'El reno enamorado', w:'Recreación · Juegos normales', s:'screenDinoAmor' },
+    { n:'Decora nuestro pastel', w:'Recreación · Juegos normales', s:'screenPastel' },
+    { n:'Tacos y café: atiende el local', w:'Recreación · Juegos normales', s:'screenTacosCafe' },
+    { n:'La bebida perfecta para Naomi', w:'Recreación · Juegos normales', s:'screenBebidaPerfecta' },
+    { n:'Memoria de sabores', w:'Recreación · Juegos normales', s:'screenMemoriaSabores' },
+    { n:'Atrapa la estrella', w:'Recreación · Juegos normales', s:'screenAtrapaEstrella' },
+    { n:'Rompecabezas rápido', w:'Recreación · Juegos normales', s:'screenRompeRapido' },
+    { n:'Juegos de Navidad - Adviento', w:'Recreación', s:'screenMenuAdvientoJuegos' },
+    { n:'Día 1 · ¿Qué es el Adviento?', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini01' },
+    { n:'Día 2 · Memorama navideño', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini02' },
+    { n:'Día 3 · Encuentra la estrella', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini03' },
+    { n:'Día 4 · Arma la palabra: Belén', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini04' },
+    { n:'Día 5 · Adivina el villancico', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini05' },
+    { n:'Día 6 · El sueño de José', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini06' },
+    { n:'Día 7 · Atrapa los copos', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini07' },
+    { n:'Día 8 · Completa la escritura', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini08' },
+    { n:'Día 9 · ¿Quién se coló en el pesebre?', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini09' },
+    { n:'Día 10 · Las buenas nuevas', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini10' },
+    { n:'Día 11 · Memorama de la primera Navidad', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini11' },
+    { n:'Día 12 · Arma la palabra: Navidad', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini12' },
+    { n:'Día 13 · Adivina el villancico', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini13' },
+    { n:'Día 14 · Encuentra al Niño Jesús', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini14' },
+    { n:'Día 15 · ¡El cumpleaños de Naomi!', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini15' },
+    { n:'Día 16 · Atrapa las campanitas', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini16' },
+    { n:'Día 17 · Completa la escritura', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini17' },
+    { n:'Día 18 · ¿Cuál no es villancico?', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini18' },
+    { n:'Día 19 · Adivina el villancico', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini19' },
+    { n:'Día 20 · Herodes se turbó', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini20' },
+    { n:'Día 21 · Memorama de lucecitas', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini21' },
+    { n:'Día 22 · Arma la palabra: Pastores', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini22' },
+    { n:'Día 23 · Encuentra al ángel', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini23' },
+    { n:'Día 24 · ¡Nochebuena!', w:'Recreación · Juegos de Navidad - Adviento', s:'screenAdvMini24' },
     { n:'Mi lista de canciones para ti', w:'Recreación', s:'screenPlaylist' },
     { n:'Nuestro karaoke', w:'Recreación', s:'screenKaraoke' },
     { n:'Recreación domingo', w:'Recreación', s:'screenMenuDomingo' },
@@ -12518,6 +14379,12 @@
     { n:'Estudio de las Escrituras en familia', w:'Recreación · Recreación domingo', s:'screenEstudioFamiliar' },
     { n:'Adivina el himno', w:'Recreación · Recreación domingo', s:'screenAdivinaHimno' },
     { n:'Reto de gratitud dominical', w:'Recreación · Recreación domingo', s:'screenRetoGratitud' },
+    { n:'Trivia de Doctrina y Convenios', w:'Recreación · Recreación domingo', s:'screenTriviaDyC' },
+    { n:'Escritura relámpago', w:'Recreación · Recreación domingo', s:'screenEscrituraRelampago' },
+    { n:'Adivina el personaje de las Escrituras', w:'Recreación · Recreación domingo', s:'screenAdivinaPersonaje' },
+    { n:'¿Quién lo dijo?', w:'Recreación · Recreación domingo', s:'screenQuienLoDijo' },
+    { n:'Ordena la escritura', w:'Recreación · Recreación domingo', s:'screenOrdenaEscritura' },
+    { n:'Decisiones de discípulo', w:'Recreación · Recreación domingo', s:'screenDecisiones' },
     { n:'Nuestra historia', w:'Nuestra historia y familia', s:'screenHistoria' },
     { n:'Lo que me enamora de ti', w:'Nuestra historia y familia', s:'screenEnamora' },
     { n:'Nuestro árbol familiar eterno', w:'Nuestra historia y familia', s:'screenArbolFamiliar' },
@@ -12559,6 +14426,7 @@
     { n:'Arma tu nacimiento', w:'Navidad', s:'screenNacimiento' },
     { n:'Escrituras de Navidad', w:'Navidad', s:'screenEscriturasNavidad' },
     { n:'Cuando estés enojada', w:'Apartados sueltos', s:'screenEnojada' },
+    { n:'Cuando caiga', w:'Apartados sueltos', s:'screenCaiga' },
     { n:'Cuando estés triste', w:'Apartados sueltos', s:'screenTriste' },
     { n:'Cuando me extrañes', w:'Apartados sueltos', s:'screenExtranes' },
     { n:'Cuando no puedas dormir', w:'Apartados sueltos', s:'screenDormir' },
@@ -12639,6 +14507,794 @@
   }
   conectarBuscador('searchInputHome', 'searchResultsHome', 'searchEmptyHome');
   conectarBuscador('searchInputMenu', 'searchResultsMenu', 'searchEmptyMenu');
+})();
+</script>
+<script>
+/* juegos-amor.js — 7 juegos de AMOR + motor genérico reutilizable (window.NJ).
+   El motor se define una sola vez (guardia if(!window.NJ)); los archivos
+   juegos-religion.js y juegos-normales.js lo reutilizan. Cargar en cualquier orden. */
+(function(){
+'use strict';
+if(!window.NJ){
+  window.NJ = {
+    el: function(id){ return document.getElementById(id); },
+    shuffle: function(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; },
+    pick: function(a){ return a[Math.floor(Math.random()*a.length)]; },
+    best: function(key, score){ // guarda récord en el dispositivo, devuelve true si es nuevo récord
+      try{ var old = parseInt(localStorage.getItem(key)||'0',10)||0;
+        if(score>old){ localStorage.setItem(key, String(score)); return true; } return false;
+      }catch(e){ return false; }
+    },
+    getBest: function(key){ try{ return parseInt(localStorage.getItem(key)||'0',10)||0; }catch(e){ return 0; } },
+    /* Quiz genérico: p = prefijo de ids (pStartBtn, pBody, pProgress, pScore,
+       pQuestion, pOptions, pFeedback, pNextBtn, pEnd, pFinalMsg, pRestartBtn,
+       pStartWrap). qs = [{q, opts:[...], a: índice correcto, why: 'mensaje'}].
+       finals = [msg si todo bien, msg medio, msg bajo] (se elige por puntaje). */
+    quiz: function(p, qs, finals){
+      var S = NJ.el(p+'StartBtn'), B = NJ.el(p+'Body'), E = NJ.el(p+'End'),
+          W = NJ.el(p+'StartWrap'), R = NJ.el(p+'RestartBtn');
+      if(!S||!B) return;
+      var i = 0, score = 0, list = [];
+      function show(){
+        var q = list[i];
+        NJ.el(p+'Progress').textContent = 'Pregunta ' + (i+1) + ' de ' + list.length;
+        NJ.el(p+'Score').textContent = score;
+        NJ.el(p+'Question').textContent = q.q;
+        NJ.el(p+'Feedback').textContent = '';
+        NJ.el(p+'NextBtn').hidden = true;
+        var box = NJ.el(p+'Options'); box.innerHTML = '';
+        NJ.shuffle(q.opts.map(function(o,idx){ return {t:o, ok: idx===q.a}; })).forEach(function(o){
+          var b = document.createElement('button');
+          b.type='button'; b.className='quiz-opt'; b.textContent=o.t;
+          b.addEventListener('click', function(){
+            Array.prototype.forEach.call(box.querySelectorAll('.quiz-opt'), function(x){ x.disabled=true; });
+            var correct = q.any ? true : o.ok;
+            if(correct){ b.classList.add('is-correct'); score++; NJ.el(p+'Score').textContent = score; }
+            else{ b.classList.add('is-wrong');
+              Array.prototype.forEach.call(box.querySelectorAll('.quiz-opt'), function(x){ if(x.textContent===q.opts[q.a]) x.classList.add('is-correct'); }); }
+            NJ.el(p+'Feedback').textContent = correct ? '¡Muy bien, mi amor! ♥ ' + (q.why||'') : (q.why||'Esa no era, mi vida, pero lo intentaste con amor. ♥');
+            NJ.el(p+'NextBtn').hidden = false;
+          });
+          box.appendChild(b);
+        });
+      }
+      function start(){
+        list = NJ.shuffle(qs); i=0; score=0;
+        W.hidden=true; E.hidden=true; B.hidden=false; show();
+      }
+      S.addEventListener('click', start);
+      if(R) R.addEventListener('click', start);
+      NJ.el(p+'NextBtn').addEventListener('click', function(){
+        i++;
+        if(i>=list.length){
+          B.hidden=true; E.hidden=true;
+          var f = score===list.length ? finals[0] : (score>=Math.ceil(list.length/2) ? finals[1] : finals[2]);
+          NJ.el(p+'FinalMsg').textContent = f.replace('{s}', score).replace('{t}', list.length);
+          E.hidden=false;
+        } else show();
+      });
+    },
+    /* Juego de caída genérico (besos / estrellas): area, 30 s, items con valor.
+       spec = {emoji:[{e:'💋', v:1, w:3},{e:'💛', v:5, w:1}], size:[min,max], ms:[min,max]} */
+    fall: function(p, spec){
+      var A=NJ.el(p+'Area'), St=NJ.el(p+'StartBtn'), Ag=NJ.el(p+'AgainBtn'),
+          SO=NJ.el(p+'StartOverlay'), EO=NJ.el(p+'EndOverlay');
+      if(!A||!St) return;
+      var score=0, count=0, left=30, spawnT=null, tickT=null, run=false;
+      function bag(){ var b=[]; spec.emoji.forEach(function(x){ for(var k=0;k<x.w;k++) b.push(x); }); return b; }
+      function spawn(){
+        if(!run) return;
+        var x = NJ.pick(bag());
+        var s = document.createElement('span');
+        s.className='nj-fall-item'; s.textContent=x.e;
+        var fs = spec.size[0]+Math.random()*(spec.size[1]-spec.size[0]);
+        s.style.fontSize = Math.round(fs)+'px';
+        s.style.left = (4+Math.random()*86)+'%';
+        s.style.animationDuration = (spec.ms[0]+Math.random()*(spec.ms[1]-spec.ms[0]))/1000+'s';
+        s.addEventListener('click', function(){
+          if(!run) return;
+          score+=x.v; count++;
+          NJ.el(p+'Score').textContent=score; NJ.el(p+'Count').textContent=count;
+          s.remove();
+        });
+        s.addEventListener('animationend', function(){ s.remove(); });
+        A.appendChild(s);
+        spawnT=setTimeout(spawn, 380+Math.random()*420);
+      }
+      function end(){
+        run=false; clearTimeout(spawnT); clearInterval(tickT);
+        Array.prototype.forEach.call(A.querySelectorAll('.nj-fall-item'), function(n){ n.remove(); });
+        NJ.el(p+'FinalMsg').textContent = spec.final(score, count);
+        EO.hidden=false;
+      }
+      function start(){
+        score=0; count=0; left=30; run=true;
+        NJ.el(p+'Score').textContent='0'; NJ.el(p+'Count').textContent='0'; NJ.el(p+'Time').textContent='30';
+        SO.hidden=true; EO.hidden=true;
+        tickT=setInterval(function(){ left--; NJ.el(p+'Time').textContent=left; if(left<=0) end(); },1000);
+        spawn();
+      }
+      St.addEventListener('click', start);
+      if(Ag) Ag.addEventListener('click', start);
+    }
+  };
+}
+var NJ = window.NJ;
+
+/* ---- 1. Rimas de amor ---- */
+NJ.quiz('ra', [
+  {q:'“Eres mi sol, mi luna y mi mar, / contigo quiero siempre…”', opts:['caminar','estar','soñar','volar'], a:1, why:'Estar contigo es lo que más quiero, mi vida.'},
+  {q:'“Tu sonrisa me hace suspirar, / y tu mirada me hace…”', opts:['cantar','bailar','soñar','llorar'], a:2, why:'Soñar contigo despierta es mi pasatiempo favorito.'},
+  {q:'“Eres la dueña de mi corazón, / mi más bonita…”', opts:['canción','ilusión','razón','emoción'], a:2, why:'Tú eres mi razón de todo, mi amor.'},
+  {q:'“Cuando te veo, mi pecho se enciende, / y mi amor por ti nunca se…”', opts:['apaga','detiene','rinde','esconde'], a:0, why:'Nunca se apaga, mi vida, ni tantito.'},
+  {q:'“Te amo hoy, te amo mañana, / eres mi vida, mi dulce…”', opts:['ventana','mañana','campana','hermana'], a:1, why:'Hoy, mañana y siempre, mi amor.'},
+  {q:'“Juntitos tú y yo hasta el final, / nuestro amor es algo…”', opts:['normal','especial','casual','total'], a:1, why:'Especial, eterno y solo nuestro.'}
+], ['¡Perfecto, mi poeta! 6 de 6: rimaste todo conmigo, mi amor. Te amo. ♥',
+    '¡Muy bien, mi vida! {s} de {t} rimas: tienes oído de poeta enamorado. ♥',
+    '{s} de {t}, mi amor: lo importante es que rimamos tú y yo, siempre. ♥']);
+
+/* ---- 2. Completa la frase ---- */
+NJ.quiz('cf', [
+  {q:'“Lo que más me gusta de ti es tu forma de…”', opts:['reír','dormir','correr','cantar'], a:0, why:'Tu risa me alegra hasta el día más gris.'},
+  {q:'“Cuando estamos juntos, el tiempo se me pasa…”', opts:['lento','volando','pesado','igual'], a:1, why:'Volando, mi vida: contigo nunca alcanza el tiempo.'},
+  {q:'“Mi lugar favorito del mundo es…”', opts:['la playa','el cine','donde estés tú','mi casa'], a:2, why:'Donde estés tú, ahí está mi hogar.'},
+  {q:'“Lo que más extraño cuando no te veo es…”', opts:['tu voz','tu comida','tu celular','tu perro'], a:0, why:'Tu voz, mi amor: me hace falta hasta para dormir.'},
+  {q:'“Nuestro mejor plan siempre es…”', opts:['quedarnos en casa juntos','ir de compras','ver la tele solos','dormir temprano'], a:0, why:'En casa, juntitos, sin plan: eso es lo mejor.'},
+  {q:'“Te amo porque eres…”', opts:['mi mejor amiga','mi vecina','mi compañera de trabajo','mi prima'], a:0, why:'Mi mejor amiga, mi amor, mi todo.'}
+], ['¡6 de 6, mi vida! Me conoces mejor que yo mismo. Te amo. ♥',
+    '¡{s} de {t}, mi amor! Casi me lees la mente. ♥',
+    '{s} de {t}, mi vida: te doy chance, ¡jugamos otra vez! ♥']);
+
+/* ---- 3. Caza de besos ---- */
+NJ.fall('cb', {
+  emoji:[{e:'💋',v:1,w:6},{e:'😘',v:2,w:2},{e:'💛',v:5,w:1}],
+  size:[26,44], ms:[2600,4200],
+  final:function(s,c){ return s>=40 ? '¡Increíble, mi amor! Atrapaste '+c+' besos y sumaste '+s+' puntos. ¡Todos te los doy de verdad! 💋'
+    : s>=20 ? '¡Muy bien, mi vida! '+c+' besos y '+s+' puntos. ¿Otra ronda? 💋'
+    : 'Atrapaste '+c+' besos y '+s+' puntos, mi amor. ¡Los que faltan te los doy yo en persona! 💋'; }
+});
+
+/* ---- 4. Abecedario de amor ---- */
+NJ.quiz('aa', [
+  {q:'Con la letra A, ¿qué palabra de amor elijo para ti?', opts:['Abrazo','Avión','Arena','Árbol'], a:0, why:'Un abrazo mío, fuerte y calientito.'},
+  {q:'Con la letra B, ¿qué te doy?', opts:['Besos','Botas','Boletos','Bolsa'], a:0, why:'Besos, muchos besos, mi amor.'},
+  {q:'Con la letra C, ¿qué eres para mí?', opts:['Cariño','Casa','Coche','Café'], a:0, why:'Mi cariño, mi vida entera.'},
+  {q:'Con la letra E, ¿qué será lo nuestro?', opts:['Eternidad','Escuela','Esquina','Estudio'], a:0, why:'Nuestra eternidad, mi amor, para siempre.'},
+  {q:'Con la letra F, ¿qué siento por ti?', opts:['Felicidad','Frío','Fiesta','Fama'], a:0, why:'Felicidad, la que me das todos los días.'},
+  {q:'Con la letra N, ¿qué es lo nuestro?', opts:['Noviazgo','Nuestro amor','Noche','Nube'], a:1, why:'Nuestro amor, el más bonito del mundo.'},
+  {q:'Con la letra P, ¿qué te prometo?', opts:['Paciencia','Para siempre','Playa','Pizza'], a:1, why:'Para siempre, mi vida, para siempre.'},
+  {q:'Con la letra T, ¿qué nos espera?', opts:['Ternura','Tráfico','Tarea','Tarde'], a:0, why:'Ternura todos los días de casados.'}
+], ['¡8 de 8! Te sabes el abecedario de nuestro amor completo, mi vida. ♥',
+    '¡{s} de {t}, mi amor! Nuestro abecedario te queda hermoso. ♥',
+    '{s} de {t}, mi vida: lo repasamos juntitos, letra por letra. ♥']);
+
+/* ---- 5. ¿Quién de los dos…? (sin respuestas malas: todas suman) ---- */
+(function(){
+  var qs=[
+    {q:'¿Quién de los dos es más romántico?', opts:['Hagot','Naomi','Los dos por igual'], a:2, why:'Los dos, mi amor: yo te escribo y tú me haces sentirlo.', any:true},
+    {q:'¿Quién de los dos se duerme primero?', opts:['Hagot','Naomi','Los dos por igual'], a:0, why:'Yo, mi vida… pero solo porque sueño contigo más rápido.', any:true},
+    {q:'¿Quién de los dos cocina más rico?', opts:['Hagot','Naomi','Los dos por igual'], a:1, why:'Tú, mi amor: todo lo que haces me sabe a cielo.', any:true},
+    {q:'¿Quién de los dos es más celoso?', opts:['Hagot','Naomi','Los dos por igual'], a:0, why:'Yo, mi vida: es que eres demasiado hermosa.', any:true},
+    {q:'¿Quién de los dos canta más en el coche?', opts:['Hagot','Naomi','Los dos por igual'], a:2, why:'Los dos, mi amor: desafinados pero felices.', any:true},
+    {q:'¿Quién de los dos manda más mensajes de amor?', opts:['Hagot','Naomi','Los dos por igual'], a:2, why:'Los dos, mi vida: a las 11:11 y a todas horas.', any:true},
+    {q:'¿Quién de los dos es más terco?', opts:['Hagot','Naomi','Los dos por igual'], a:1, why:'Tú, mi amor… y por eso te quiero tanto.', any:true},
+    {q:'¿Quién de los dos ama más al otro?', opts:['Hagot','Naomi','Los dos por igual'], a:2, why:'Los dos por igual, mi vida: y cada día un poquito más.', any:true}
+  ];
+  NJ.quiz('qm', qs, ['¡Las 8, mi amor! Nos conocemos de pies a cabeza. Te amo. ♥',
+    '¡{s} de {t}, mi vida! Qué bonito es conocernos así. ♥',
+    '{s} de {t}, mi amor: lo importante es que en todas ganamos los dos. ♥']);
+})();
+
+/* ---- 6. El dado del amor ---- */
+(function(){
+  var faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+  var retos={
+    1:'Dame un abrazo de 10 segundos, sin soltarme, mi amor.',
+    2:'Dime tres cosas que amas de mí, mirándome a los ojos.',
+    3:'Bailamos una canción juntitos, aunque sea en la cocina.',
+    4:'Te preparo tu bebida favorita y me la tomo contigo.',
+    5:'Nos tomamos una foto de beso, solo para nosotros.',
+    6:'Te leo en voz alta una cartita de amor de esta página.'
+  };
+  var done=0, rolls=0, current=0;
+  var dice=NJ.el('daDice'), ch=NJ.el('daChallenge'), msg=NJ.el('daMsg'),
+      rollBtn=NJ.el('daRollBtn'), doneBtn=NJ.el('daDoneBtn');
+  if(!rollBtn) return;
+  rollBtn.addEventListener('click', function(){
+    current = 1+Math.floor(Math.random()*6); rolls++;
+    dice.textContent = faces[current-1];
+    ch.textContent = 'Reto ' + current + ': ' + retos[current];
+    msg.textContent = '¡A cumplirlo juntitos, mi amor!';
+    NJ.el('daRolls').textContent = rolls;
+    doneBtn.hidden = false;
+  });
+  doneBtn.addEventListener('click', function(){
+    done++;
+    NJ.el('daDone').textContent = done;
+    msg.textContent = done>=5 ? '¡Ya van '+done+' retos cumplidos! Somos el mejor equipo, mi amor. ♥'
+      : '¡Reto cumplido! Van '+done+' corazoncitos, mi vida. Lanza otra vez. ♥';
+    doneBtn.hidden = true;
+    ch.textContent = 'Toca «Lanzar el dado» para el siguiente reto, mi amor.';
+  });
+})();
+
+/* ---- 7. Nuestra canción, palabra por palabra ---- */
+NJ.quiz('cp', [
+  {q:'“Wise men say only fools rush in, / but I can’t help…” (Can’t Help Falling in Love)', opts:['falling in love with you','waiting for you','singing for you','dreaming of you'], a:0, why:'Falling in love with you, mi amor, así empezó todo.'},
+  {q:'“Take my hand, take my whole life too, / for I can’t help…” (Can’t Help Falling in Love)', opts:['falling in love with you','living without you','dancing with you','running to you'], a:0, why:'Nuestra canción, mi vida: tómame la mano, para siempre.'},
+  {q:'“Like a river flows surely to the sea, / darling, so it goes, / some things are meant to…” (Can’t Help Falling in Love)', opts:['be','stay','last','grow'], a:0, why:'Some things are meant to be: tú y yo, mi amor.'},
+  {q:'“Shall I stay? / Would it be a sin / if I can’t help…” (Can’t Help Falling in Love)', opts:['falling in love with you','holding your hand','kissing your lips','marrying you'], a:0, why:'Y sí, mi vida: me quedo contigo.'},
+  {q:'“Mi mejor amiga, …” (Vamos bien, Majo y Dan — como tú me la mandaste)', opts:['quien soñé','quien amé','quien busqué','quien encontré'], a:0, why:'“Mi mejor amiga, quien soñé”: así termina lo que me mandaste, mi amor.'},
+  {q:'¿Qué canción suena con el botón «Cómo inició nuestra historia»?', opts:['Can’t Help Falling in Love, de Elvis Presley','Vamos bien, de Majo y Dan','Las Ardillitas','Un himno de la Iglesia'], a:0, why:'Elvis, mi vida: así inició nuestra historia.'}
+], ['¡6 de 6! Te sabes nuestras canciones de memoria, mi amor. A cantar juntitos. ♪',
+    '¡{s} de {t}, mi vida! Casi perfectas, como nuestras canciones. ♪',
+    '{s} de {t}, mi amor: las repasamos cantando, ¿te late? ♪']);
+})();
+</script>
+<script>
+/* juegos-religion.js — 6 juegos de RELIGIÓN (padre: screenMenuDomingo).
+   Reutiliza window.NJ (motor en juegos-amor.js). Escrituras RV2009. */
+(function(){
+'use strict';
+var NJ = window.NJ;
+if(!NJ) return;
+
+/* ---- 1. Trivia de Doctrina y Convenios ---- */
+NJ.quiz('dc', [
+  {q:'¿En qué año se organizó oficialmente La Iglesia de Jesucristo de los Santos de los Últimos Días?', opts:['1820','1830','1844','1850'], a:1, why:'El 6 de abril de 1830, en Fayette, Nueva York.'},
+  {q:'¿Qué sección de Doctrina y Convenios contiene la Palabra de Sabiduría?', opts:['Sección 76','Sección 84','Sección 89','Sección 107'], a:2, why:'La sección 89, mi amor: un consejo de salud para nosotros.'},
+  {q:'¿Quién recibió la Primera Visión en la Arboleda Sagrada?', opts:['Brigham Young','Oliver Cowdery','José Smith','Martín Harris'], a:2, why:'José Smith, en la primavera de 1820.'},
+  {q:'Según Doctrina y Convenios 18:10, ¿cuál es el gran valor de las almas?', opts:['Son más que las riquezas','El valor de las almas es grande a la vista de Dios','Valen más que el oro','No tienen precio en el mundo'], a:1, why:'«Recordad que el valor de las almas es grande a la vista de Dios» (DyC 18:10).'},
+  {q:'¿Qué sección habla de que “hay que aprender” tanto por el estudio como por la fe?', opts:['DyC 88:118','DyC 1:1','DyC 121:45','DyC 130:18'], a:0, why:'DyC 88:118: “buscad conocimiento, tanto por el estudio como por la fe”.'},
+  {q:'¿Qué promete el Señor en DyC 82:10 a quienes guardan sus mandamientos?', opts:['Riquezas en la tierra','Que Él está obligado cuando hacemos lo que dice','Una vida sin pruebas','Que nunca nos equivocaremos'], a:1, why:'«Yo, el Señor, estoy obligado cuando hacéis lo que os digo» (DyC 82:10).'},
+  {q:'¿En qué sección se encuentra la oración del profeta José Smith en la cárcel de Liberty?', opts:['Sección 121','Sección 110','Sección 93','Sección 45'], a:0, why:'La sección 121: “Oh Dios, ¿en dónde estás?” y la respuesta del Señor.'},
+  {q:'¿Qué día de la semana apartó el Señor como día de reposo en DyC 59?', opts:['El sábado','El domingo','El viernes','El lunes'], a:1, why:'DyC 59: el día del Señor, para descansar y adorar.'}
+], ['¡8 de 8, mi amor! Qué bonito que estudiemos juntos las revelaciones. ♥',
+    '¡{s} de {t}, mi vida! Muy buen conocimiento de Doctrina y Convenios. ♥',
+    '{s} de {t}, mi amor: lo estudiamos juntitos el domingo, ¿te late? ♥']);
+
+/* ---- 2. Escritura relámpago ---- */
+(function(){
+  var verses=[
+    {ref:'Juan 3:16 (RV2009)', full:'Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree no se pierda, mas tenga vida eterna.',
+     q:'“Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree…”', opts:['no se pierda, mas tenga vida eterna','sea salvo para siempre','viva en paz en la tierra','nunca tenga temor'], a:0},
+    {ref:'Salmos 23:1 (RV2009)', full:'Jehová es mi pastor; nada me faltará.',
+     q:'“Jehová es mi pastor; …”', opts:['nada me faltará','nada temeré jamás','siempre me guiará','mi alma descansará'], a:0},
+    {ref:'Proverbios 3:5 (RV2009)', full:'Confía en Jehová con todo tu corazón, y no te apoyes en tu propia prudencia.',
+     q:'“Confía en Jehová con todo tu corazón, y no te apoyes en…”', opts:['tu propia prudencia','tus propias fuerzas','tu propio camino','tu propio consejo'], a:0},
+    {ref:'Mateo 11:28 (RV2009)', full:'Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.',
+     q:'“Venid a mí todos los que estáis trabajados y cargados, y…”', opts:['yo os haré descansar','yo os daré fuerzas','yo os consolaré siempre','yo os guiaré al cielo'], a:0},
+    {ref:'2 Nefi 2:25', full:'Adán cayó para que los hombres existiesen; y los hombres existen para que tengan gozo.',
+     q:'“Adán cayó para que los hombres existiesen; y los hombres existen para que…”', opts:['tengan gozo','sean felices siempre','aprendan a amar','vivan en paz'], a:0},
+    {ref:'Moroni 7:45', full:'Y la caridad es sufrida, es benigna, y no tiene envidia, ni se envanece, no busca lo suyo.',
+     q:'“Y la caridad es sufrida, es benigna, y no tiene envidia, ni se envanece,…”', opts:['no busca lo suyo','no se cansa jamás','no tiene temor','no se rinde nunca'], a:0}
+  ];
+  var S=NJ.el('erStartBtn'), B=NJ.el('erBody'), E=NJ.el('erEnd'), W=NJ.el('erStartWrap'), R=NJ.el('erRestartBtn');
+  if(!S) return;
+  var i=0, score=0, list=[], t=null, left=0;
+  function show(){
+    var v=list[i];
+    NJ.el('erProgress').textContent='Escritura '+(i+1)+' de '+list.length;
+    NJ.el('erScore').textContent=score;
+    NJ.el('erVerse').textContent='«'+v.full+'»';
+    NJ.el('erRef').textContent=v.ref;
+    NJ.el('erQuestion').hidden=true; NJ.el('erOptions').innerHTML='';
+    NJ.el('erFeedback').textContent=''; NJ.el('erNextBtn').hidden=true;
+    left=10; NJ.el('erTimer').textContent='Memorízala… 10 segundos';
+    t=setInterval(function(){
+      left--; NJ.el('erTimer').textContent=left>0 ? 'Memorízala… '+left+' segundos' : '¡Ahora, de memoria!';
+      if(left<=0){ clearInterval(t); ask(); }
+    },1000);
+  }
+  function ask(){
+    var v=list[i];
+    NJ.el('erVerse').textContent='«…»';
+    NJ.el('erRef').textContent=v.ref+' — ¿cómo termina?';
+    NJ.el('erQuestion').hidden=false;
+    NJ.el('erQuestion').textContent=v.q;
+    var box=NJ.el('erOptions');
+    NJ.shuffle(v.opts.map(function(o,idx){ return {t:o, ok:idx===v.a}; })).forEach(function(o){
+      var b=document.createElement('button');
+      b.type='button'; b.className='quiz-opt'; b.textContent=o.t;
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(box.querySelectorAll('.quiz-opt'), function(x){ x.disabled=true; });
+        if(o.ok){ b.classList.add('is-correct'); score++; NJ.el('erScore').textContent=score; }
+        else{ b.classList.add('is-wrong');
+          Array.prototype.forEach.call(box.querySelectorAll('.quiz-opt'), function(x){ if(x.textContent===v.opts[v.a]) x.classList.add('is-correct'); }); }
+        NJ.el('erFeedback').textContent = o.ok ? '¡Exacto, mi amor! La guardaste en el corazón. ♥' : 'Era: «'+v.opts[v.a]+'». ¡La repasamos, mi vida! ♥';
+        NJ.el('erNextBtn').hidden=false;
+      });
+      box.appendChild(b);
+    });
+  }
+  function start(){ list=NJ.shuffle(verses); i=0; score=0; W.hidden=true; E.hidden=true; B.hidden=false; show(); }
+  S.addEventListener('click', start);
+  R.addEventListener('click', start);
+  NJ.el('erNextBtn').addEventListener('click', function(){
+    i++;
+    if(i>=list.length){
+      B.hidden=true;
+      var f = score===list.length ? '¡Perfecto, mi amor! Las 6 escrituras en tu corazón. ¡Qué discípula tan aplicada! ♥'
+        : score>=3 ? '¡Muy bien, mi vida! '+score+' de '+list.length+': tu memoria de las Escrituras va muy bien. ♥'
+        : score+' de '+list.length+', mi amor: las repasamos juntitos el domingo, palabra por palabra. ♥';
+      NJ.el('erFinalMsg').textContent=f; E.hidden=false;
+    } else show();
+  });
+})();
+
+/* ---- 3. Adivina el personaje de las Escrituras ---- */
+(function(){
+  var people=[
+    {name:'Moisés', opts:['Moisés','Abraham','Noé','Josué'],
+     clues:['Dios me habló desde una zarza que ardía sin consumirse.','Conduje a Israel fuera de Egipto, cruzando el Mar Rojo.','Recibí las tablas de la ley en el monte Sinaí.']},
+    {name:'Ester', opts:['Ester','Rut','Sara','Rebeca'],
+     clues:['Llegué a ser reina en un reino extranjero.','Arriesgué mi vida para salvar a mi pueblo.','“¿Quién sabe si para esta hora has llegado al reino?”']},
+    {name:'Nefi', opts:['Nefi','Alma','Samuel','Amulek'],
+     clues:['Mi padre tuvo una visión y salimos de Jerusalén.','Obtuve las planchas de bronce aunque era muy difícil.','“Iré y haré lo que el Señor ha mandado”.']},
+    {name:'María, la madre de Jesús', opts:['María, la madre de Jesús','Marta','María Magdalena','Elisabet'],
+     clues:['Un ángel me visitó y me dio una noticia imposible.','“He aquí la sierva del Señor; hágase conmigo conforme a tu palabra”.','Fui la madre terrenal de Jesucristo.']},
+    {name:'El capitán Moroni', opts:['El capitán Moroni','Helamán','Gedeón','Teáncum'],
+     clues:['Izé una bandera hecha de mi capa rota: el estandarte de la libertad.','Luché para que mi pueblo conservara su fe y su libertad.','Mi nombre está en el Libro de Mormón, no en la Biblia.']}
+  ];
+  var S=NJ.el('ap2StartBtn'), B=NJ.el('ap2Body'), E=NJ.el('ap2End'), W=NJ.el('ap2StartWrap'), R=NJ.el('ap2RestartBtn');
+  if(!S) return;
+  var i=0, score=0, list=[], shown=0;
+  function show(){
+    var p=list[i];
+    NJ.el('ap2Progress').textContent='Ronda '+(i+1)+' de '+list.length;
+    NJ.el('ap2Score').textContent=score;
+    NJ.el('ap2Feedback').textContent=''; NJ.el('ap2NextBtn').hidden=true;
+    NJ.el('ap2ClueBtn').disabled=false;
+    shown=0;
+    var cl=NJ.el('ap2Clues'); cl.innerHTML='';
+    var box=NJ.el('ap2Options'); box.innerHTML='';
+    addClue();
+    NJ.shuffle(p.opts).forEach(function(name){
+      var b=document.createElement('button');
+      b.type='button'; b.className='quiz-opt'; b.textContent=name;
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(box.querySelectorAll('.quiz-opt'), function(x){ x.disabled=true; });
+        var pts = shown===1 ? 3 : shown===2 ? 2 : 1;
+        if(name===p.name){ b.classList.add('is-correct'); score+=pts; NJ.el('ap2Score').textContent=score;
+          NJ.el('ap2Feedback').textContent='¡Sí, mi amor! Era '+p.name+', con '+shown+' pista(s): +'+pts+' puntos. ♥'; }
+        else{ b.classList.add('is-wrong');
+          Array.prototype.forEach.call(box.querySelectorAll('.quiz-opt'), function(x){ if(x.textContent===p.name) x.classList.add('is-correct'); });
+          NJ.el('ap2Feedback').textContent='Era '+p.name+', mi vida. ¡Buen intento! ♥'; }
+        NJ.el('ap2ClueBtn').disabled=true; NJ.el('ap2NextBtn').hidden=false;
+      });
+      box.appendChild(b);
+    });
+  }
+  function addClue(){
+    var p=list[i]; if(shown>=p.clues.length) return;
+    var d=document.createElement('div'); d.className='prof-clue';
+    d.textContent='Pista '+(shown+1)+': '+p.clues[shown];
+    NJ.el('ap2Clues').appendChild(d); shown++;
+    if(shown>=p.clues.length) NJ.el('ap2ClueBtn').disabled=true;
+  }
+  function start(){ list=NJ.shuffle(people); i=0; score=0; W.hidden=true; E.hidden=true; B.hidden=false; show(); }
+  S.addEventListener('click', start);
+  R.addEventListener('click', start);
+  NJ.el('ap2ClueBtn').addEventListener('click', addClue);
+  NJ.el('ap2NextBtn').addEventListener('click', function(){
+    i++;
+    if(i>=list.length){
+      B.hidden=true;
+      var f = score>=12 ? '¡Increíble, mi amor! '+score+' puntos: conoces a los personajes como si fueran familia. ♥'
+        : score>=7 ? '¡Muy bien, mi vida! '+score+' puntos: buenos detectives de las Escrituras. ♥'
+        : score+' puntos, mi amor: los conocemos mejor el próximo domingo, juntitos. ♥';
+      NJ.el('ap2FinalMsg').textContent=f; E.hidden=false;
+    } else show();
+  });
+})();
+
+/* ---- 4. ¿Quién lo dijo? ---- */
+NJ.quiz('qd', [
+  {q:'«No te rindas. Sigue adelante con fe».', opts:['Élder Jeffrey R. Holland','Presidente Thomas S. Monson','Presidente Gordon B. Hinckley','Élder Dieter F. Uchtdorf'], a:0, why:'Élder Jeffrey R. Holland · Conferencia General, abril de 2013.'},
+  {q:'«Nunca permitas que un problema por resolver se vuelva más importante que una persona a quien amar».', opts:['Presidente Russell M. Nelson','Presidente Thomas S. Monson','Élder Dallin H. Oaks','Élder Henry B. Eyring'], a:1, why:'Presidente Thomas S. Monson · Conferencia General, octubre de 2008.'},
+  {q:'«Traten de ser un poco más amables».', opts:['Presidente Gordon B. Hinckley','Presidente Spencer W. Kimball','Élder Neal A. Maxwell','Presidente Ezra Taft Benson'], a:0, why:'Presidente Gordon B. Hinckley · Conferencia General, abril de 2006.'},
+  {q:'«La paciencia no es una resignación pasiva, ni es dejar de actuar por temor».', opts:['Élder Dieter F. Uchtdorf','Élder David A. Bednar','Élder Quentin L. Cook','Élder Gerrit W. Gong'], a:0, why:'Élder Dieter F. Uchtdorf · Conferencia General, abril de 2010.'},
+  {q:'«El Señor no espera perfección de nosotros en este momento de nuestra progresión eterna».', opts:['Élder Dieter F. Uchtdorf','Presidente Russell M. Nelson','Élder Jeffrey R. Holland','Élder Ronald A. Rasband'], a:1, why:'Presidente Russell M. Nelson · Conferencia General, abril de 2019.'},
+  {q:'«La caridad nunca deja de ser».', opts:['El apóstol Pablo','El profeta Moroni','El profeta Alma','El profeta Nefi'], a:0, why:'1 Corintios 13:8 (RV2009) · El apóstol Pablo.'}
+], ['¡6 de 6, mi amor! Conoces la voz de los profetas. Qué bonito escucharlo contigo. ♥',
+    '¡{s} de {t}, mi vida! Muy buen oído para las palabras de los profetas. ♥',
+    '{s} de {t}, mi amor: las repasamos en la conferencia, juntitos. ♥']);
+
+/* ---- 5. Ordena la escritura ---- */
+(function(){
+  var verses=[
+    {ref:'Juan 3:16 (RV2009)', words:['Porque','de','tal','manera','amó','Dios','al','mundo']},
+    {ref:'Salmos 23:1 (RV2009)', words:['Jehová','es','mi','pastor','nada','me','faltará']},
+    {ref:'Mateo 11:28 (RV2009)', words:['Venid','a','mí','todos','los','que','estáis','trabajados']},
+    {ref:'2 Nefi 2:25', words:['los','hombres','existen','para','que','tengan','gozo']}
+  ];
+  var S=NJ.el('oeStartBtn'), E=NJ.el('oeEnd'), R=NJ.el('oeRestartBtn'), N=NJ.el('oeNextBtn');
+  if(!S) return;
+  var i=0, done=0, err=0, list=[], built=[];
+  function show(){
+    var v=list[i];
+    NJ.el('oeRound').textContent=(i+1);
+    NJ.el('oeDone').textContent=done;
+    NJ.el('oeErr').textContent=err;
+    NJ.el('oeRef').textContent=v.ref+' — ordénala:';
+    NJ.el('oeMsg').textContent='';
+    N.hidden=true;
+    built=[];
+    NJ.el('oeBuilt').textContent='Toca las palabras en orden…';
+    var box=NJ.el('oeChips'); box.innerHTML='';
+    NJ.shuffle(v.words).forEach(function(w){
+      var b=document.createElement('button');
+      b.type='button'; b.className='nj-chip'; b.textContent=w;
+      b.addEventListener('click', function(){
+        var expect=v.words[built.length];
+        if(w===expect){
+          built.push(w); b.disabled=true;
+          NJ.el('oeBuilt').textContent=built.join(' ');
+          if(built.length===v.words.length){
+            done++; NJ.el('oeDone').textContent=done;
+            NJ.el('oeMsg').textContent='¡Perfecto, mi amor! Escritura ordenada. ♥';
+            N.hidden=false;
+          }
+        } else {
+          err++; NJ.el('oeErr').textContent=err;
+          NJ.el('oeMsg').textContent='Esa palabra no va ahí, mi vida. La siguiente es: «'+expect+'». ¡Tú puedes! ♥';
+        }
+      });
+      box.appendChild(b);
+    });
+  }
+  function start(){ list=NJ.shuffle(verses); i=0; done=0; err=0; S.hidden=true; E.hidden=true; show(); }
+  S.addEventListener('click', start);
+  R.addEventListener('click', function(){ S.hidden=false; start(); });
+  N.addEventListener('click', function(){
+    i++;
+    if(i>=list.length){
+      NJ.el('oeFinalMsg').textContent = err===0 ? '¡Las 4 escrituras ordenadas sin un solo error, mi amor! ¡Qué memoria tan bonita! ♥'
+        : '¡Las 4 escrituras ordenadas, mi vida! Solo '+err+' tropiezos: las palabras ya viven en tu corazón. ♥';
+      E.hidden=false; N.hidden=true;
+    } else show();
+  });
+})();
+
+/* ---- 6. Decisiones de discípulo ---- */
+NJ.quiz('dd', [
+  {q:'Una compañera de trabajo habla mal de otra persona delante de ti. ¿Qué haces?', opts:['Me uno para no quedar mal','Cambio el tema con amabilidad y no participo','Me río y luego le cuento a alguien más','Me voy enojado sin decir nada'], a:1, why:'No participar en chismes es caridad en acción (Moroni 7:45).'},
+  {q:'Estás muy cansado un domingo, pero es día de la Santa Cena. ¿Qué decides?', opts:['Me quedo en casa: Dios entiende','Voy a la Iglesia, aunque sea cansado, a renovar mis convenios','Voy solo si alguien me insiste','Lo dejo para el próximo domingo'], a:1, why:'El día de reposo es para el Señor (DyC 59:9-10): renovar convenios nos fortalece.'},
+  {q:'Alguien te ofende y te pide perdón después. ¿Qué haces?', opts:['Lo perdono de corazón y sigo adelante','Lo perdono, pero se lo recuerdo siempre','No lo perdono: que aprenda','Finjo perdonarlo por fuera'], a:0, why:'«Yo, el Señor, perdonaré a quien yo quiera perdonar, mas a vosotros os es requerido perdonar a todos» (DyC 64:10).'},
+  {q:'Tienes la oportunidad de ganar dinero de forma poco honesta y nadie se enteraría. ¿Qué haces?', opts:['Lo hago: nadie se entera','Lo pienso, pero al final digo que no','Digo que no: la honradez vale más que el dinero','Lo hago una sola vez'], a:2, why:'Ser honrados en todo es un principio del Evangelio (Artículos de Fe 1:13).'},
+  {q:'Tu familia te invita a leer las Escrituras juntos, pero prefieres ver el celular. ¿Qué eliges?', opts:['Dejo el celular y estudio con ellos','Les digo que otro día','Leo solo, sin ellos','Me quedo en el celular'], a:0, why:'El estudio familiar fortalece el hogar: “buscad conocimiento… por el estudio y también por la fe” (DyC 88:118).'},
+  {q:'Ves a alguien triste y solo en la capilla. ¿Qué haces?', opts:['Me acerco, lo saludo y le hago compañía','Lo ignoro: no es mi asunto','Lo miro, pero no me acerco','Le digo a otra persona que vaya'], a:0, why:'“Cuando estéis al servicio de vuestros semejantes, solo estáis al servicio de vuestro Dios” (Mosíah 2:17).'}
+], ['¡6 de 6, mi amor! Eres una discípula de verdad: tus decisiones hablan de Cristo. ♥',
+    '¡{s} de {t}, mi vida! Qué bonito corazón de discípula tienes. ♥',
+    '{s} de {t}, mi amor: cada decisión nos acerca más al Salvador, juntitos. ♥']);
+})();
+</script>
+<script>
+/* juegos-normales.js — hub screenMenuNormales + 7 juegos NORMALES.
+   Reutiliza window.NJ (motor en juegos-amor.js). */
+(function(){
+'use strict';
+var NJ = window.NJ;
+if(!NJ) return;
+
+/* ---- 1. El reno enamorado (corredor estilo dinosaurio) ---- */
+(function(){
+  var track=NJ.el('dnTrack'), player=NJ.el('dnPlayer'), startBtn=NJ.el('dnStartBtn');
+  if(!track||!startBtn) return;
+  var KEY='nj-dino-best', run=false, raf=0, last=0, score=0, speed=1, y=0, vy=0,
+      obs=[], spawnIn=0, ground=22;
+  NJ.el('dnBest').textContent = NJ.getBest(KEY);
+  function jump(){
+    if(!run) return;
+    if(y<=0){ vy=340; }
+  }
+  function spawn(){
+    var kinds=['🎁','🎄','⛄'];
+    var o=document.createElement('span');
+    o.className='nj-ob'; o.textContent=NJ.pick(kinds);
+    o.style.right='-50px';
+    track.appendChild(o);
+    obs.push({el:o, x:-50});
+  }
+  function loop(ts){
+    if(!run) return;
+    var dt=Math.min(0.05,(ts-last)/1000||0.016); last=ts;
+    // física del salto
+    if(y>0||vy>0){ vy-=900*dt; y+=vy*dt; if(y<=0){ y=0; vy=0; } }
+    player.style.bottom=(ground+y)+'px';
+    // obstáculos
+    spawnIn-=dt;
+    if(spawnIn<=0){ spawn(); spawnIn=0.9+Math.random()*0.7; }
+    var px=36, pw=44;
+    for(var k=obs.length-1;k>=0;k--){
+      var o=obs[k];
+      o.x+= (170+speed*40)*dt;
+      o.el.style.right=o.x+'px';
+      var ow=34, ox=track.clientWidth-o.x-ow;
+      if(ox<px+pw && ox+ow>px && y<36){ return gameOver(); } // choque
+      if(o.x>track.clientWidth+60){ o.el.remove(); obs.splice(k,1); score++; NJ.el('dnScore').textContent=score; }
+    }
+    if(score>0 && score%10===0){ speed=1+Math.floor(score/10); NJ.el('dnSpeed').textContent=speed; }
+    raf=requestAnimationFrame(loop);
+  }
+  function gameOver(){
+    run=false; cancelAnimationFrame(raf);
+    var rec=NJ.best(KEY, score);
+    NJ.el('dnBest').textContent=NJ.getBest(KEY);
+    NJ.el('dnMsg').textContent = rec ? '¡Nuevo récord, mi amor! '+score+' puntos. ¡El renito vuela contigo! 🦌♥'
+      : '¡Chocaste, mi vida! '+score+' puntos (récord: '+NJ.getBest(KEY)+'). ¿Otra carrera? 🦌';
+    startBtn.textContent='🦌 ¡Otra vez!';
+  }
+  function start(){
+    obs.forEach(function(o){ o.el.remove(); }); obs=[];
+    score=0; speed=1; y=0; vy=0; run=true; spawnIn=0.8;
+    NJ.el('dnScore').textContent='0'; NJ.el('dnSpeed').textContent='1';
+    NJ.el('dnMsg').textContent='¡Corre, renito, corre!';
+    startBtn.textContent='🦌 ¡A correr!';
+    last=performance.now();
+    raf=requestAnimationFrame(loop);
+  }
+  startBtn.addEventListener('click', start);
+  track.addEventListener('click', jump);
+  track.addEventListener('keydown', function(e){ if(e.code==='Space'||e.key===' '){ e.preventDefault(); jump(); } });
+  document.addEventListener('keydown', function(e){
+    if((e.code==='Space') && document.getElementById('screenDinoAmor') && document.getElementById('screenDinoAmor').classList.contains('active')){ e.preventDefault(); jump(); }
+  });
+})();
+
+/* ---- 2. Decora nuestro pastel ---- */
+(function(){
+  var cake=NJ.el('paCake'), msg=NJ.el('paMsg'), doneBtn=NJ.el('paDoneBtn');
+  if(!cake||!doneBtn) return;
+  var opts={
+    base:[{t:'Chocolate',e:'🍫'},{t:'Vainilla',e:'🍰'},{t:'Fresa',e:'🍓'}],
+    frost:[{t:'Rosa',e:'💗'},{t:'Blanco',e:'🤍'},{t:'Chocolate',e:'🤎'}],
+    top:[{t:'Corazones',e:'💕'},{t:'Fresas',e:'🍓'},{t:'Chispas',e:'✨'},{t:'Flores',e:'🌸'}],
+    candle:[{t:'Sin vela',e:''},{t:'Una velita',e:'🕯️'},{t:'Velitas de cumple',e:'🎂'}]
+  };
+  var sel={base:0, frost:0, top:0, candle:1};
+  function render(){
+    var c=opts.candle[sel.candle].e;
+    cake.innerHTML = (c?'<span class="nj-candle">'+c+'</span>':'')
+      + '<div>'+opts.top[sel.top].e+'</div>'
+      + '<div>🎂</div>'
+      + '<div style="font-size:1rem">'+opts.base[sel.base].t+' · betún '+opts.frost[sel.frost].t.toLowerCase()+' · '+opts.top[sel.top].t.toLowerCase()+'</div>';
+  }
+  function group(id, key){
+    var box=NJ.el(id); if(!box) return;
+    opts[key].forEach(function(o,idx){
+      var b=document.createElement('button');
+      b.type='button'; b.className='nj-opt'; b.textContent=o.e+' '+o.t;
+      b.setAttribute('aria-pressed', idx===sel[key]?'true':'false');
+      b.addEventListener('click', function(){
+        sel[key]=idx;
+        Array.prototype.forEach.call(box.querySelectorAll('.nj-opt'), function(x){ x.setAttribute('aria-pressed','false'); });
+        b.setAttribute('aria-pressed','true');
+        render(); msg.textContent='';
+      });
+      box.appendChild(b);
+    });
+  }
+  group('paBase','base'); group('paFrost','frost'); group('paTop','top'); group('paCandle','candle');
+  render();
+  doneBtn.addEventListener('click', function(){
+    msg.textContent='¡Qué pastel tan bonito te quedó, mi amor! De '+opts.base[sel.base].t.toLowerCase()+', con betún '+opts.frost[sel.frost].t.toLowerCase()+' y '+opts.top[sel.top].t.toLowerCase()+'. ¡Lo compartimos juntitos, con un beso de postre! 🎂♥';
+  });
+})();
+
+/* ---- 3. Tacos y café: atiende el local ---- */
+(function(){
+  var startBtn=NJ.el('tcStartBtn'), orderEl=NJ.el('tcOrder'), faceEl=NJ.el('tcFace'), msg=NJ.el('tcMsg');
+  if(!startBtn) return;
+  var menu=['taco pastor','taco suadero','taco nopales','latte','capuchino','chocolate'];
+  var names={'taco pastor':'un taco al pastor 🌮','taco suadero':'un taco de suadero 🌮','taco nopales':'un taco de nopales 🌮',
+    'latte':'un latte ☕','capuchino':'un capuchino ☕','chocolate':'un chocolate caliente 🍫'};
+  var faces=['🙂','😊','😋','🤠','😄','🥰'];
+  var cur=null, score=0, served=0, left=60, run=false, tickT=null;
+  function next(){
+    cur=NJ.pick(menu);
+    faceEl.textContent=NJ.pick(faces);
+    orderEl.textContent='¡Hola! Yo quiero '+names[cur]+', por favor.';
+    msg.textContent='';
+  }
+  function end(){
+    run=false; clearInterval(tickT);
+    orderEl.textContent='¡Se acabó el turno, mi amor! Cerramos el local.';
+    faceEl.textContent='😴';
+    msg.textContent = served>=12 ? '¡Qué mesera tan increíble! '+served+' clientes y '+score+' puntos. ¡Nivel '+NJ.el('tcLevel').textContent+'! 🌮☕♥'
+      : served>=6 ? '¡Muy bien, mi vida! '+served+' clientes y '+score+' puntos. El local es todo tuyo. 🌮☕'
+      : 'Serviste a '+served+' clientes y sumaste '+score+' puntos, mi amor. ¡Mañana abrimos otra vez! 🌮☕';
+    startBtn.textContent='🌮 ¡Otro turno!';
+  }
+  startBtn.addEventListener('click', function(){
+    score=0; served=0; left=60; run=true;
+    NJ.el('tcScore').textContent='0'; NJ.el('tcLevel').textContent='1'; NJ.el('tcTime').textContent='60';
+    startBtn.textContent='🌮 ¡A trabajar!';
+    next();
+    clearInterval(tickT);
+    tickT=setInterval(function(){ left--; NJ.el('tcTime').textContent=left; if(left<=0) end(); },1000);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#tcServe button'), function(b){
+    b.addEventListener('click', function(){
+      if(!run||!cur) return;
+      if(b.getAttribute('data-tc')===cur){
+        score+=10; served++;
+        NJ.el('tcScore').textContent=score;
+        NJ.el('tcLevel').textContent=1+Math.floor(served/5);
+        msg.textContent='¡Perfecto, mi amor! Cliente feliz. +10 puntos. ♥';
+        next();
+      } else {
+        score=Math.max(0, score-5);
+        NJ.el('tcScore').textContent=score;
+        msg.textContent='Uy, mi vida, eso no era: pidió '+names[cur]+'. -5 puntos. ¡Inténtalo otra vez!';
+      }
+    });
+  });
+})();
+
+/* ---- 4. La bebida perfecta para Naomi ---- */
+(function(){
+  var tryBtn=NJ.el('bpTryBtn'), againBtn=NJ.el('bpAgainBtn'), msg=NJ.el('bpMsg'), cluesEl=NJ.el('bpClues');
+  if(!tryBtn) return;
+  var bases=['Leche','Jugo','Agua mineral'], flavors=['Fresa','Mango','Chocolate'], extras=['Miel','Canela','Crema batida'];
+  var target={base:'Leche', flavor:'Fresa', extra:'Miel'}; // la favorita secreta de Naomi
+  var hints=[
+    '🕵️ Pista 2: La base es blanca y cremosita.',
+    '🕵️ Pista 3: El sabor es rojo y dulce, como tus labios.',
+    '🕵️ Pista 4: El extra lo hacen las abejas.',
+    '🕵️ Pista 5: Es un licuado de fresa con leche y miel. ¡Casi lo tienes!'
+  ];
+  var sel={base:null, flavor:null, extra:null}, tries=0, over=false;
+  function group(id, arr, key){
+    var box=NJ.el(id); if(!box) return;
+    arr.forEach(function(name){
+      var b=document.createElement('button');
+      b.type='button'; b.className='nj-opt'; b.textContent=name; b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', function(){
+        sel[key]=name;
+        Array.prototype.forEach.call(box.querySelectorAll('.nj-opt'), function(x){ x.setAttribute('aria-pressed','false'); });
+        b.setAttribute('aria-pressed','true');
+      });
+      box.appendChild(b);
+    });
+  }
+  group('bpBase', bases, 'base'); group('bpFlavor', flavors, 'flavor'); group('bpExtra', extras, 'extra');
+  function reset(){
+    sel={base:null, flavor:null, extra:null}; tries=0; over=false;
+    cluesEl.innerHTML='<li>🕵️ Pista 1: A Naomi le gustan las bebidas dulces y fresquitas.</li>';
+    msg.textContent=''; tryBtn.hidden=false; againBtn.hidden=true;
+    Array.prototype.forEach.call(document.querySelectorAll('#bpBase .nj-opt, #bpFlavor .nj-opt, #bpExtra .nj-opt'), function(x){ x.setAttribute('aria-pressed','false'); });
+    NJ.el('bpDrink').textContent='🥤';
+  }
+  tryBtn.addEventListener('click', function(){
+    if(over) return;
+    if(!sel.base||!sel.flavor||!sel.extra){ msg.textContent='Elige una base, un sabor y un extra, mi amor. ¡Falta algo!'; return; }
+    tries++;
+    var okB=sel.base===target.base, okF=sel.flavor===target.flavor, okE=sel.extra===target.extra;
+    if(okB&&okF&&okE){
+      over=true;
+      NJ.el('bpDrink').textContent='🥛';
+      msg.textContent='¡LA ENCONTRASTE, MI AMOR! Licuado de fresa con leche y miel: ¡la bebida perfecta para Naomi! La encontraste en '+tries+' intento(s). 🥤♥';
+      tryBtn.hidden=true; againBtn.hidden=false;
+      return;
+    }
+    var fb=[];
+    if(!okB) fb.push('la base no es esa');
+    if(!okF) fb.push('el sabor no es ese');
+    if(!okE) fb.push('el extra no es ese');
+    msg.textContent='Casi, mi vida: '+fb.join(', ')+'. Te quedan '+(5-tries)+' intento(s).';
+    if(tries<=hints.length){
+      var li=document.createElement('li'); li.textContent=hints[tries-1]; cluesEl.appendChild(li);
+    }
+    if(tries>=5){
+      over=true;
+      msg.textContent='Se acabaron los intentos, mi amor. Era: licuado de fresa con leche y miel. ¡Te lo preparo yo! 🥤♥';
+      tryBtn.hidden=true; againBtn.hidden=false;
+    }
+  });
+  againBtn.addEventListener('click', reset);
+})();
+
+/* ---- 5. Memoria de sabores ---- */
+(function(){
+  var grid=NJ.el('msGrid'), startBtn=NJ.el('msStartBtn'), msg=NJ.el('msMsg');
+  if(!grid||!startBtn) return;
+  var items=['🍓','🌮','☕','🍫','🍦','🍕','🥑','🍯'];
+  var first=null, lock=false, pairs=0, tries=0;
+  function start(){
+    var deck=NJ.shuffle(items.concat(items));
+    grid.innerHTML=''; first=null; lock=false; pairs=0; tries=0;
+    NJ.el('msPairs').textContent='0/8'; NJ.el('msTries').textContent='0';
+    msg.textContent='Encuentra las 8 parejitas, mi amor.';
+    deck.forEach(function(e){
+      var b=document.createElement('button');
+      b.type='button'; b.textContent='❓'; b.setAttribute('data-e', e);
+      b.addEventListener('click', function(){
+        if(lock||b.classList.contains('nj-done')||b.classList.contains('nj-flip')) return;
+        b.classList.add('nj-flip'); b.textContent=e;
+        if(!first){ first=b; return; }
+        tries++; NJ.el('msTries').textContent=tries;
+        if(first.getAttribute('data-e')===e){
+          first.classList.add('nj-done'); b.classList.add('nj-done');
+          first=null; pairs++; NJ.el('msPairs').textContent=pairs+'/8';
+          if(pairs===8){ msg.textContent = tries<=12 ? '¡Perfecto, mi amor! Las 8 parejas en solo '+tries+' intentos. ¡Qué memoria! 🍓♥'
+            : '¡Las 8 parejas, mi vida! En '+tries+' intentos. ¡Lo lograste! 🍓♥'; }
+        } else {
+          lock=true;
+          var f=first; first=null;
+          setTimeout(function(){
+            f.classList.remove('nj-flip'); f.textContent='❓';
+            b.classList.remove('nj-flip'); b.textContent='❓';
+            lock=false;
+          }, 800);
+        }
+      });
+      grid.appendChild(b);
+    });
+  }
+  startBtn.addEventListener('click', start);
+})();
+
+/* ---- 6. Atrapa la estrella ---- */
+NJ.fall('ae', {
+  emoji:[{e:'⭐',v:1,w:6},{e:'🌟',v:2,w:2},{e:'💛',v:5,w:1}],
+  size:[26,44], ms:[2600,4200],
+  final:function(s,c){ return s>=40 ? '¡Increíble, mi amor! Atrapaste '+c+' estrellas y sumaste '+s+' puntos. ¡Brillas más que todas! ⭐'
+    : s>=20 ? '¡Muy bien, mi vida! '+c+' estrellas y '+s+' puntos. ¿Otra ronda? ⭐'
+    : 'Atrapaste '+c+' estrellas y '+s+' puntos, mi amor. ¡El cielo se quedó corto contigo! ⭐'; }
+});
+
+/* ---- 7. Rompecabezas rápido (deslizante 3x3) ---- */
+(function(){
+  var grid=NJ.el('rrGrid'), startBtn=NJ.el('rrStartBtn'), msg=NJ.el('rrMsg');
+  if(!grid||!startBtn) return;
+  var goal=['🎄','🎁','❤️','🎁','⭐','🎄','❤️','🎄','🎁'];
+  var tiles=[], empty=8, moves=0, left=90, run=false, tickT=null;
+  function render(){
+    grid.innerHTML='';
+    tiles.forEach(function(t,i){
+      var b=document.createElement('button');
+      b.type='button';
+      if(t===null){ b.className='nj-empty'; b.textContent=''; }
+      else{ b.textContent=t; b.addEventListener('click', function(){ move(i); }); }
+      grid.appendChild(b);
+    });
+  }
+  function adjacent(a,b){
+    var ra=Math.floor(a/3), ca=a%3, rb=Math.floor(b/3), cb=b%3;
+    return Math.abs(ra-rb)+Math.abs(ca-cb)===1;
+  }
+  function move(i){
+    if(!run||!adjacent(i,empty)) return;
+    tiles[empty]=tiles[i]; tiles[i]=null; empty=i; moves++;
+    NJ.el('rrMoves').textContent=moves;
+    render();
+    if(tiles.every(function(t,k){ return k===8 ? t===null : t===goal[k]; })){
+      run=false; clearInterval(tickT);
+      msg.textContent='¡LO ARMASTE, MI AMOR! En '+moves+' movimientos y con '+left+' segundos de sobra. ¡Qué rápida! 🧩♥';
+    }
+  }
+  function shuffleTiles(){
+    tiles=goal.slice(); tiles[8]=null; empty=8;
+    for(var n=0;n<40;n++){
+      var opts=[];
+      [0,1,2,3,4,5,6,7,8].forEach(function(i){ if(adjacent(i,empty)) opts.push(i); });
+      var i=NJ.pick(opts); tiles[empty]=tiles[i]; tiles[i]=null; empty=i;
+    }
+  }
+  startBtn.addEventListener('click', function(){
+    shuffleTiles(); moves=0; left=90; run=true;
+    NJ.el('rrMoves').textContent='0'; NJ.el('rrTime').textContent='90';
+    msg.textContent='¡A armar, mi amor! Toca una pieza junto al hueco.';
+    render();
+    clearInterval(tickT);
+    tickT=setInterval(function(){
+      left--; NJ.el('rrTime').textContent=left;
+      if(left<=0){ run=false; clearInterval(tickT); msg.textContent='¡Se acabó el tiempo, mi vida! No pasa nada: toca «¡A armar!» y lo intentamos otra vez. 🧩♥'; }
+    },1000);
+  });
+  render();
+})();
 })();
 </script>
 </body>

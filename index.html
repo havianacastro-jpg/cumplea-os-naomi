@@ -14221,9 +14221,13 @@ advMiniMarkAllHub();
 
   // ===== Cuando caiga (screenCaiga): carta sellada que se abre con lo que Naomi escriba =====
   // La puerta no revela qué abre la carta: si no coincide, solo muestra un mensaje tierno.
-  // Una vez abierta, queda abierta en este dispositivo (localStorage), como los demás desbloqueos.
+  // El desbloqueo NO se guarda: al cargar la página la carta siempre empieza bloqueada
+  // y hay que volver a escribir la palabra clave. Solo el historial de aperturas se guarda.
   var CAIGA_KEY = 'cuando-caiga-desbloqueado';
   var CAIGA_HIST_KEY = 'cuando-caiga-historial';
+  // Limpiar cualquier desbloqueo guardado por versiones anteriores, para que
+  // la carta vuelva a bloquearse en este dispositivo desde esta carga.
+  try{ window.localStorage.removeItem(CAIGA_KEY); }catch(e){}
   var caigaGate = document.getElementById('caigaGate');
   var caigaCarta = document.getElementById('caigaCarta');
   var caigaInput = document.getElementById('caigaQuePaso');
@@ -14265,17 +14269,14 @@ advMiniMarkAllHub();
     if(caigaCarta) caigaCarta.hidden = false;
     caigaRenderHistorial();
   }
-  function caigaYaDesbloqueado(){
-    try{ return window.localStorage.getItem(CAIGA_KEY) === 'si'; }catch(e){ return false; }
-  }
-  if(caigaYaDesbloqueado()){ caigaMostrarCarta(); }
+  // La carta siempre empieza bloqueada al cargar la página: no se restaura
+  // ningún desbloqueo anterior, solo se muestra al abrirla en esta visita.
   if(caigaAbrirBtn && caigaInput){
     caigaAbrirBtn.addEventListener('click', function(){
       var texto = caigaNormalizar(caigaInput.value);
       // Basta UNA de las palabras clave (sin acentos, sin importar mayúsculas):
       // con que aparezca una sola, aunque sea la pura palabra, la carta se abre.
       if(texto.indexOf('cayo') !== -1 || texto.indexOf('pornografia') !== -1){
-        try{ window.localStorage.setItem(CAIGA_KEY, 'si'); }catch(e){}
         if(caigaGateMsg) caigaGateMsg.hidden = true;
         caigaMostrarCarta();
         caigaRegistrarApertura();

@@ -1072,6 +1072,37 @@
   .dr-answered{ opacity:.85; }
   /* Juegos nuevos: piezas compartidas */
   .nj-stage{ position:relative; height:270px; border:1.5px solid rgba(212,162,78,.5); border-radius:14px; background:linear-gradient(180deg,#fff8f1,#ffeef5); overflow:hidden; touch-action:none; }
+
+  /* La aventura pixel de Naomi y Hagot */
+  .px-wrap{ max-width:680px; margin:14px auto 0; background:#101735; border:4px solid #2b2f55;
+    box-shadow:0 8px 0 rgba(43,47,85,.25); overflow:hidden; text-align:left; }
+  .px-progress{ display:flex; justify-content:space-between; gap:12px; padding:10px 14px;
+    background:#1b2148; color:#fff3c4; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-weight:800; letter-spacing:.04em; }
+  .px-canvas{ display:block; width:100%; aspect-ratio:12/7; background:#141b3d;
+    image-rendering:pixelated; touch-action:manipulation; }
+  .px-dialogue{ background:#fff8e7; color:#25213a; border-top:4px solid #2b2f55; padding:16px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; min-height:150px; }
+  .px-name{ color:#d6336c; font-weight:900; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; }
+  .px-text{ font-size:1.05rem; line-height:1.5; min-height:52px; white-space:pre-line; }
+  .px-feedback{ min-height:24px; margin-top:8px; color:#b4234d; font-weight:800; }
+  .px-options{ display:grid; gap:10px; margin-top:12px; }
+  .px-opt{ font:inherit; font-weight:800; text-align:left; background:#fff; color:#25213a;
+    border:3px solid #25213a; box-shadow:0 4px 0 #25213a; padding:12px 14px; cursor:pointer; }
+  .px-opt:hover{ transform:translateY(-1px); }
+  .px-opt:active{ transform:translateY(3px); box-shadow:0 1px 0 #25213a; }
+  .px-opt.correct{ background:#d8f5d0; }
+  .px-opt.wrong{ background:#ffd6d6; animation:pxShake .3s ease; }
+  .px-opt:disabled{ opacity:.75; cursor:default; }
+  .px-final-row{ position:relative; min-height:76px; display:flex; justify-content:center;
+    align-items:center; gap:22px; margin-top:12px; overflow:hidden; padding:8px; }
+  .px-yes{ font:inherit; font-weight:900; background:#e63950; color:#fff; border:3px solid #25213a;
+    box-shadow:0 5px 0 #25213a; padding:14px 28px; cursor:pointer; animation:pxPulse 1s ease-in-out infinite; }
+  .px-no{ font:inherit; font-weight:900; background:#fff; color:#25213a; border:3px solid #25213a;
+    box-shadow:0 5px 0 #25213a; padding:14px 24px; cursor:pointer; transition:transform .18s ease; }
+  @keyframes pxShake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+  @keyframes pxPulse{ 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+  @media(max-width:560px){ .px-text{font-size:1rem} .px-dialogue{padding:14px} }
   .nj-simon{ display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:320px; margin:12px auto; }
   .nj-pad{ font-size:46px; padding:16px 0; border-radius:16px; border:2px solid rgba(212,162,78,.5); background:#fff; cursor:pointer; opacity:.5; transition:opacity .15s, transform .15s; }
   .nj-pad.lit{ opacity:1; transform:scale(1.07); box-shadow:0 0 18px rgba(239,111,156,.55); }
@@ -3109,6 +3140,12 @@
       <p class="game-desc">Todo lo que acaba de llegar a tu página, mi vida, juntito aquí arriba para que no se te pase nada. Cada cosita nueva vive en esta vitrina por una semana; después se muda a su carpeta de siempre y pierde su cartelito, pero esta carpeta se queda aquí para siempre, esperando la próxima sorpresa. ¡A explorar, mi amor!</p>
       <p class="game-desc" id="nuevoEmptyMsg" hidden>Por ahora no hay nada nuevo, mi amor… pero esta carpeta se queda aquí, esperando la próxima sorpresa que te prepare. Vuelve pronto, ¿sí? 💌</p>
       <div class="game-menu menu-grid" id="nuevoGrid">
+        <button class="game-menu-card" type="button" data-open-game="screenAventuraPixel" data-nuevo-until="2026-12-12">
+          <span class="game-menu-icon" aria-hidden="true">🎮</span>
+          <span class="game-menu-title">La aventura de Naomi y Hagot <span class="badge-nuevo badge-nuevo-1212">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Un videojuego pixel con nuestra historia, mi amor: recuerdos, preguntas, un jefe final y una pregunta sorpresa.</span>
+          <span class="game-menu-play">Jugar la aventura ♥</span>
+        </button>
         <button class="game-menu-card" type="button" data-open-game="screenCaiga">
           <span class="game-menu-icon" aria-hidden="true">♥</span>
           <span class="game-menu-title">Cuando caiga <span class="badge-nuevo">¡NUEVO!</span></span>
@@ -3637,6 +3674,7 @@
       <h4 class="menu-group-title">Recreación</h4>
       <div class="map-list">
         <button class="map-entry" type="button" data-open-game="screenGames"><span><span class="map-entry-name">Juegos</span><span class="map-entry-desc">La carpeta con todos tus jueguitos juntos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAventuraPixel"><span><span class="map-entry-name">La aventura de Naomi y Hagot</span><span class="map-entry-desc">Nuestro videojuego pixel: recuerdos, preguntas, jefe final y pregunta sorpresa.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenCatch"><span><span class="map-entry-name">Atrapa corazones</span><span class="map-entry-desc">Corazones que caen por 30 segundos: atrapa todos los que puedas.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenQuiz"><span><span class="map-entry-name">Preguntas sobre nosotros</span><span class="map-entry-desc">Cinco preguntitas de nuestra historia.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenConoces"><span><span class="map-entry-name">¿Cuánto me conoces?</span><span class="map-entry-desc">Preguntitas sobre mí: mis gustos, mis sueños y lo que más amo de ti.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
@@ -3797,6 +3835,12 @@
       <h3 class="game-title">Juegos para Naomi ♥</h3>
       <p class="game-desc">Aquí están todos tus jueguitos, mi vida. Toca el que quieras jugar.</p>
       <div class="game-menu">
+        <button class="game-menu-card" type="button" data-open-game="screenAventuraPixel">
+          <span class="game-menu-icon" aria-hidden="true">🎮</span>
+          <span class="game-menu-title">La aventura de Naomi y Hagot <span class="badge-nuevo badge-nuevo-1212">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Nuestro videojuego pixel, mi amor: recorre nuestra historia nivel por nivel, vence al jefe final y responde la pregunta sorpresa.</span>
+          <span class="game-menu-play">Jugar la aventura ♥</span>
+        </button>
         <button class="game-menu-card" type="button" data-open-game="screenCatch">
           <span class="game-menu-icon" aria-hidden="true">♥</span>
           <span class="game-menu-title">Atrapa corazones</span>
@@ -7312,6 +7356,23 @@
       <div class="nj-row"><button class="game-start-btn" id="vsStart" type="button">🥤 ¡Empezar!</button></div>
     </div>
 
+    <!-- La aventura pixel de Naomi y Hagot -->
+    <div class="game-card" id="screenAventuraPixel">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">La aventura de Naomi y Hagot <span class="badge-nuevo badge-nuevo-1212">¡NUEVO!</span></h3>
+      <p class="game-desc">Un videojuego pixel hecho solo para ti, mi amor. Recorre nuestros recuerdos, responde las preguntas, vence al jefe final y llega a la pregunta sorpresa. 🎮♥</p>
+      <div class="px-wrap" id="pxWrap">
+        <div class="px-progress"><span id="pxLevel">★ LA AVENTURA ★</span><span id="pxHearts">♥ 0</span></div>
+        <canvas class="px-canvas" id="pxCanvas" width="720" height="420" aria-label="Naomi y Hagot en una ciudad pixel de noche"></canvas>
+        <div class="px-dialogue" id="pxDialogue">
+          <div class="px-name" id="pxName">Hagot</div>
+          <div class="px-text" id="pxText"></div>
+          <div class="px-feedback" id="pxFeedback" role="status"></div>
+          <div class="px-options" id="pxOptions"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- El reno enamorado (corredor estilo dinosaurio) -->
     <div class="game-card" id="screenDinoAmor">
       <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
@@ -7935,7 +7996,7 @@
   // ===== Juegos para Naomi =====
   // --- Navegación: cada juego vive en su propia pantalla ---
   var gamesSection = document.getElementById('juegos');
-  var gameCardIds = ['screenMenu', 'screenMenuNuevo', 'screenMenuJuegos', 'screenMenuHistoria', 'screenMenuDetallitos', 'screenMenuNavidad', 'screenMenuSueltos', 'screenMapa', 'screenGames', 'screenCatch', 'screenQuiz', 'screenMemo', 'screenWheel', 'screenChest', 'screenPuzzle', 'screenWords', 'screenCapsule', 'screenTreasure', 'screenFaith', 'screenAdvent', 'screenArbolito', 'screenCartitaNavidad', 'screenTriviaNavidad', 'screenDeseosAnio', 'screenNacimiento', 'screenEscriturasNavidad', 'screenDetallitos', 'screenIdiomas', 'screenPensamiento', 'screenCitas', 'screenPacto', 'screenAdivina', 'screenDiario', 'screenCancion', 'screenSuenos', 'screenOracion', 'screenArbol', 'screenVerdadReto', 'screenCartita', 'screenRetoSemana', 'screenCuento', 'screenBingo', 'screenConversemos', 'screenDiaPerfecto', 'screenRazones', 'screenAhorcado', 'screenAniversario', 'screenQueAmo', 'screenCupones', 'screenBuenasNoches', 'screenPoema', 'screenEnojada', 'screenCaiga', 'screenTriste', 'screenExtranes', 'screenDormir', 'screenHistoria', 'screenEnamora', 'screenArbolFamiliar', 'screenConoces', 'screenPlaylist', 'screenSegundaMilla', 'screenPrimerBaile', 'screenArbolDeseos', 'screenKaraoke', 'screenMenuDomingo', 'screenTriviaMormon', 'screenAdivinaProfeta', 'screenEstudioFamiliar', 'screenAdivinaHimno', 'screenRetoGratitud', 'screenGuerrera', 'screenJardin', 'screenRespira', 'screenHistoriaInv', 'screenMimicas', 'screenRimasAmor', 'screenCompletaFrase', 'screenCazaBesos', 'screenAbecedarioAmor', 'screenQuienMas', 'screenDadoAmor', 'screenCancionPalabra', 'screenTriviaDyC', 'screenEscrituraRelampago', 'screenAdivinaPersonaje', 'screenQuienLoDijo', 'screenOrdenaEscritura', 'screenDecisiones', 'screenMenuNormales', 'screenDinoAmor', 'screenPastel', 'screenTacosCafe', 'screenBebidaPerfecta', 'screenMemoriaSabores', 'screenAtrapaEstrella', 'screenRompeRapido', 'screenMenuAdvientoJuegos', 'screenAdvMini01', 'screenAdvMini02', 'screenAdvMini03', 'screenAdvMini04', 'screenAdvMini05', 'screenAdvMini06', 'screenAdvMini07', 'screenAdvMini08', 'screenAdvMini09', 'screenAdvMini10', 'screenAdvMini11', 'screenAdvMini12', 'screenAdvMini13', 'screenAdvMini14', 'screenAdvMini15', 'screenAdvMini16', 'screenAdvMini17', 'screenAdvMini18', 'screenAdvMini19', 'screenAdvMini20', 'screenAdvMini21', 'screenAdvMini22', 'screenAdvMini23', 'screenAdvMini24', 'screenDecisionesMatrimonio', 'screenMenuDiario', 'screenDiarioAmor', 'screenMetasJuntos', 'screenLeamosJuntos', 'screenNuestrasOraciones', 'screenRegistroDiario', 'screenSimonAmor', 'screenMomentoExacto', 'screenReflejosAmor', 'screenLineaTiempo', 'screenVerdadTradicion', 'screenUneEscritura', 'screenCuentaEstrellas', 'screenSemaforo', 'screenGlobos', 'screenAdivinaNumero', 'screenVasos'];
+  var gameCardIds = ['screenMenu', 'screenMenuNuevo', 'screenMenuJuegos', 'screenMenuHistoria', 'screenMenuDetallitos', 'screenMenuNavidad', 'screenMenuSueltos', 'screenMapa', 'screenGames', 'screenCatch', 'screenQuiz', 'screenMemo', 'screenWheel', 'screenChest', 'screenPuzzle', 'screenWords', 'screenCapsule', 'screenTreasure', 'screenFaith', 'screenAdvent', 'screenArbolito', 'screenCartitaNavidad', 'screenTriviaNavidad', 'screenDeseosAnio', 'screenNacimiento', 'screenEscriturasNavidad', 'screenDetallitos', 'screenIdiomas', 'screenPensamiento', 'screenCitas', 'screenPacto', 'screenAdivina', 'screenDiario', 'screenCancion', 'screenSuenos', 'screenOracion', 'screenArbol', 'screenVerdadReto', 'screenCartita', 'screenRetoSemana', 'screenCuento', 'screenBingo', 'screenConversemos', 'screenDiaPerfecto', 'screenRazones', 'screenAhorcado', 'screenAniversario', 'screenQueAmo', 'screenCupones', 'screenBuenasNoches', 'screenPoema', 'screenEnojada', 'screenCaiga', 'screenTriste', 'screenExtranes', 'screenDormir', 'screenHistoria', 'screenEnamora', 'screenArbolFamiliar', 'screenConoces', 'screenPlaylist', 'screenSegundaMilla', 'screenPrimerBaile', 'screenArbolDeseos', 'screenKaraoke', 'screenMenuDomingo', 'screenTriviaMormon', 'screenAdivinaProfeta', 'screenEstudioFamiliar', 'screenAdivinaHimno', 'screenRetoGratitud', 'screenGuerrera', 'screenJardin', 'screenRespira', 'screenHistoriaInv', 'screenMimicas', 'screenRimasAmor', 'screenCompletaFrase', 'screenCazaBesos', 'screenAbecedarioAmor', 'screenQuienMas', 'screenDadoAmor', 'screenCancionPalabra', 'screenTriviaDyC', 'screenEscrituraRelampago', 'screenAdivinaPersonaje', 'screenQuienLoDijo', 'screenOrdenaEscritura', 'screenDecisiones', 'screenMenuNormales', 'screenDinoAmor', 'screenPastel', 'screenTacosCafe', 'screenBebidaPerfecta', 'screenMemoriaSabores', 'screenAtrapaEstrella', 'screenRompeRapido', 'screenMenuAdvientoJuegos', 'screenAdvMini01', 'screenAdvMini02', 'screenAdvMini03', 'screenAdvMini04', 'screenAdvMini05', 'screenAdvMini06', 'screenAdvMini07', 'screenAdvMini08', 'screenAdvMini09', 'screenAdvMini10', 'screenAdvMini11', 'screenAdvMini12', 'screenAdvMini13', 'screenAdvMini14', 'screenAdvMini15', 'screenAdvMini16', 'screenAdvMini17', 'screenAdvMini18', 'screenAdvMini19', 'screenAdvMini20', 'screenAdvMini21', 'screenAdvMini22', 'screenAdvMini23', 'screenAdvMini24', 'screenDecisionesMatrimonio', 'screenMenuDiario', 'screenDiarioAmor', 'screenMetasJuntos', 'screenLeamosJuntos', 'screenNuestrasOraciones', 'screenRegistroDiario', 'screenSimonAmor', 'screenMomentoExacto', 'screenReflejosAmor', 'screenLineaTiempo', 'screenVerdadTradicion', 'screenUneEscritura', 'screenCuentaEstrellas', 'screenSemaforo', 'screenGlobos', 'screenAdivinaNumero', 'screenVasos', 'screenAventuraPixel'];
   // --- Regreso paso a paso: cada pantalla vuelve a su apartado, cada apartado
   // --- vuelve al menú de secciones y el menú vuelve a la página principal ---
   var NAV_PARENT = {
@@ -7991,6 +8052,7 @@
     screenDecisionesMatrimonio: 'screenMenuDomingo', screenLineaTiempo: 'screenMenuDomingo',
     screenVerdadTradicion: 'screenMenuDomingo', screenUneEscritura: 'screenMenuDomingo',
     screenSimonAmor: 'screenGames', screenMomentoExacto: 'screenGames', screenReflejosAmor: 'screenGames',
+    screenAventuraPixel: 'screenGames',
     screenCuentaEstrellas: 'screenMenuNormales', screenSemaforo: 'screenMenuNormales',
     screenGlobos: 'screenMenuNormales', screenAdivinaNumero: 'screenMenuNormales', screenVasos: 'screenMenuNormales',
     screenMenuDiario: 'screenMenu',
@@ -8209,7 +8271,7 @@
       // No interferir con el mapa, campos de texto, el círculo del video de
       // perdón ni las áreas de juego donde el dedo se mueve sobre la pantalla
       // (ahí el desliz es parte del juego, no una orden de regresar).
-      return !!(target && target.closest && target.closest('.leaflet-container, input, textarea, select, .sorry-heart, .nat-scene, .nat-tray, .catch-area, .nj-fall, .nj-track, .nj-stage, .tree-stage, canvas'));
+      return !!(target && target.closest && target.closest('.leaflet-container, input, textarea, select, .sorry-heart, .nat-scene, .nat-tray, .catch-area, .nj-fall, .nj-track, .nj-stage, .tree-stage, .px-wrap, canvas'));
     }
     function goBack(){
       // Solo hay «atrás» cuando una pantalla está abierta (un juego, un apartado o la página del menú)
@@ -13581,6 +13643,7 @@ advMiniMarkAllHub();
     screenMemoriaSabores: 'screenMenuNormales',
     screenAtrapaEstrella: 'screenMenuNormales',
     screenRompeRapido: 'screenMenuNormales',
+    screenAventuraPixel: 'screenGames',
     screenSimonAmor: 'screenGames', screenMomentoExacto: 'screenGames', screenReflejosAmor: 'screenGames',
     screenCuentaEstrellas: 'screenMenuNormales', screenSemaforo: 'screenMenuNormales',
     screenGlobos: 'screenMenuNormales', screenAdivinaNumero: 'screenMenuNormales', screenVasos: 'screenMenuNormales',
@@ -14359,15 +14422,30 @@ advMiniMarkAllHub();
   // en el menú. Pasada la semana, solo salen de la vitrina las cosas nuevas (la lista
   // se vacía y se muestra el mensajito tierno) y se apagan los cartelitos; cada cosa
   // sigue viviendo en su carpeta de siempre, sin cartelito. No se borra nada.
-  if(new Date() > new Date(2026, 11, 10, 23, 59, 59)){
-    var badgeNuevoStyle = document.createElement('style');
-    badgeNuevoStyle.textContent = '.badge-nuevo{display:none!important}';
-    document.head.appendChild(badgeNuevoStyle);
-    var nuevoGrid = document.getElementById('nuevoGrid');
-    if(nuevoGrid) nuevoGrid.hidden = true;
-    var nuevoEmptyMsg = document.getElementById('nuevoEmptyMsg');
-    if(nuevoEmptyMsg) nuevoEmptyMsg.hidden = false;
-  }
+  (function(){
+    var now = new Date();
+    var oldUntil = new Date(2026, 11, 10, 23, 59, 59);
+    var pixelUntil = new Date(2026, 11, 12, 23, 59, 59);
+    if(now > oldUntil){
+      var badgeNuevoStyle = document.createElement('style');
+      badgeNuevoStyle.textContent = now > pixelUntil
+        ? '.badge-nuevo{display:none!important}'
+        : '.badge-nuevo{display:none!important}.badge-nuevo-1212{display:inline-block!important}';
+      document.head.appendChild(badgeNuevoStyle);
+      var nuevoGrid = document.getElementById('nuevoGrid');
+      var anyVisible = false;
+      if(nuevoGrid){
+        Array.prototype.forEach.call(nuevoGrid.children, function(card){
+          var until = card.getAttribute('data-nuevo-until') === '2026-12-12' ? pixelUntil : oldUntil;
+          card.hidden = now > until;
+          if(!card.hidden) anyVisible = true;
+        });
+        nuevoGrid.hidden = !anyVisible;
+      }
+      var nuevoEmptyMsg = document.getElementById('nuevoEmptyMsg');
+      if(nuevoEmptyMsg) nuevoEmptyMsg.hidden = anyVisible;
+    }
+  })();
 
   // ===== Para el futuro (dentro de la cápsula): candados de las cartas de 1 y 5 años =====
   // La carta de 10 años va sin candado (índice 2, sin elementos de candado) y las de los hijos quedan selladas hasta que sean papás.
@@ -15422,6 +15500,7 @@ advMiniMarkAllHub();
     { n:'Globos de colores', w:'Recreación · Juegos normales', s:'screenGlobos' },
     { n:'Adivina el número', w:'Recreación · Juegos normales', s:'screenAdivinaNumero' },
     { n:'El juego de los vasos', w:'Recreación · Juegos normales', s:'screenVasos' },
+    { n:'La aventura de Naomi y Hagot', w:'Recreación · Juegos', s:'screenAventuraPixel' },
     { n:'Nuestro diario', w:'Menú', s:'screenMenuDiario' },
     { n:'Nuestro diario de amor', w:'Menú · Nuestro diario', s:'screenDiarioAmor' },
     { n:'Nuestras metas juntos', w:'Menú · Nuestro diario', s:'screenMetasJuntos' },
@@ -17953,5 +18032,276 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
 })();
 })();
 </script>
+
+<script>
+(function(){
+  var canvas = document.getElementById('pxCanvas');
+  if(!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var levelEl = document.getElementById('pxLevel');
+  var heartsEl = document.getElementById('pxHearts');
+  var nameEl = document.getElementById('pxName');
+  var textEl = document.getElementById('pxText');
+  var feedbackEl = document.getElementById('pxFeedback');
+  var optionsEl = document.getElementById('pxOptions');
+  var dialogueEl = document.getElementById('pxDialogue');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 720, H = 420;
+  var scene = 0, hearts = 0, bossHp = 3, mode = 'intro', levelIndex = 0;
+  var confetti = [], burst = [], audioCtx = null, typeTimer = null, fullText = '', typing = false;
+
+  var levels = [
+    { title:'NIVEL 1 · FSY 2019', scene:0, name:'Hagot',
+      text:'Hola, Naomi. Este juego existe solo una vez en el mundo.\nTodo empezó con un baile…',
+      question:'¿Cómo empezó nuestra historia?',
+      options:[['Me invitaste a bailar en el FSY 2019',1],['Nos conocimos en un videojuego',0],['En una fila del súper',0]],
+      feedback:'¡Correcto! Ese baile fue el primer nivel de todo. ♥' },
+    { title:'NIVEL 2 · BROWNIES Y CANCHAS', scene:1, name:'Naomi',
+      text:'Después llegaron las canchas, las risas y unos brownies que Hagot nunca olvidó.',
+      question:'¿Qué me regalaste en mi cumpleaños de 2021?',
+      options:[['Unos brownies riquísimos',1],['Una pelota de básquetbol',0],['Unos tacos al pastor',0]],
+      feedback:'¡Sí! Esos brownies merecen su propio nivel. 🍫' },
+    { title:'NIVEL 3 · LA DISTANCIA', scene:2, name:'Hagot',
+      text:'Hubo misión, distancia y una pausa larga. Pero Dios todavía no terminaba de escribir lo nuestro.',
+      question:'¿Qué nos ayudó a volver a encontrarnos?',
+      options:[['La fe, la paciencia y el amor',1],['Un mapa del tesoro',0],['Ganar la lotería',0]],
+      feedback:'Exacto, mi amor. Lo nuestro volvió con más fuerza. ♥' },
+    { title:'NIVEL 4 · PLAZA Q', scene:3, name:'Naomi',
+      text:'19 de junio de 2025. Cine, lluvia y dos corazones que ya sabían la respuesta.',
+      question:'¿Dónde te pedí que fueras mi novia?',
+      options:[['En Plaza Q, viendo «Elio», bajo la lluvia',1],['En la playa de Veracruz',0],['En un salón de clases',0]],
+      feedback:'¡Correcto! Y después hubo sushi para celebrar. 🍣' },
+    { title:'NIVEL 5 · PARA SIEMPRE', scene:4, name:'Hagot',
+      text:'El 7 de noviembre de 2025 nos comprometimos. Ahora falta el gran día…',
+      question:'¿Qué viene el 19 de diciembre de 2026?',
+      options:[['Nuestra boda',1],['Un examen final',0],['Un viaje a la luna',0]],
+      feedback:'¡Sí, mi amor! Nuestra boda y el comienzo de nuestra eternidad. 💍' }
+  ];
+
+  function beep(freq, delay, dur){
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'square'; o.frequency.value = freq;
+      g.gain.setValueAtTime(.045, audioCtx.currentTime + delay);
+      g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + delay + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(audioCtx.currentTime + delay); o.stop(audioCtx.currentTime + delay + dur);
+    }catch(e){}
+  }
+  function goodSound(){ beep(660,0,.12); beep(880,.12,.14); beep(1320,.26,.18); }
+  function badSound(){ beep(220,0,.16); beep(165,.14,.2); }
+
+  function setProgress(label){
+    levelEl.textContent = label;
+    heartsEl.textContent = '♥ ' + hearts;
+  }
+  function typeText(text, done){
+    fullText = text; typing = true;
+    if(typeTimer) clearInterval(typeTimer);
+    if(reduceMotion){ textEl.textContent = text; typing = false; if(done) done(); return; }
+    var i = 0; textEl.textContent = '';
+    typeTimer = setInterval(function(){
+      i += 2; textEl.textContent = text.slice(0, i);
+      if(i >= text.length){ clearInterval(typeTimer); typing = false; if(done) done(); }
+    }, 18);
+  }
+  dialogueEl.addEventListener('click', function(){
+    if(typing){ clearInterval(typeTimer); textEl.textContent = fullText; typing = false; }
+  });
+  function optionButton(label, fn){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'px-opt'; b.textContent = label;
+    b.addEventListener('click', function(){ fn(b); });
+    return b;
+  }
+  function showDialogue(name, text, buildOptions){
+    nameEl.textContent = name;
+    feedbackEl.textContent = '';
+    optionsEl.innerHTML = '';
+    typeText(text, function(){ if(buildOptions) buildOptions(); });
+  }
+  function makeBurst(x, y, n){
+    for(var i=0;i<n;i++) burst.push({x:x,y:y,vx:(Math.random()-.5)*5,vy:-Math.random()*4-1,life:55+Math.random()*35,
+      c:['#ff5d8f','#ffd166','#7bdff2','#b2f7ef','#f7aef8'][i%5], s:4+Math.random()*5});
+  }
+
+  function intro(){
+    mode = 'intro'; scene = 0; hearts = 0; bossHp = 3; levelIndex = 0; confetti = [];
+    setProgress('★ LA AVENTURA ★');
+    showDialogue('Hagot', 'Hola, Naomi. Este juego existe solo una vez en el mundo.\n¿Lista para recorrer nuestra historia?', function(){
+      optionsEl.appendChild(optionButton('▶ TOCA PARA EMPEZAR', function(){ beep(880,0,.12); startLevel(0); }));
+    });
+  }
+  function startLevel(i){
+    levelIndex = i;
+    var lv = levels[i]; scene = lv.scene; mode = 'level';
+    setProgress(lv.title);
+    showDialogue(lv.name, lv.text + '\n\n' + lv.question, function(){
+      lv.options.forEach(function(opt){
+        optionsEl.appendChild(optionButton(opt[0], function(btn){
+          if(opt[1]){
+            btn.classList.add('correct'); hearts++; setProgress(lv.title); goodSound(); makeBurst(360,250,28);
+            Array.prototype.forEach.call(optionsEl.children, function(b){ b.disabled = true; });
+            setTimeout(function(){
+              showDialogue('Hagot', lv.feedback, function(){
+                optionsEl.appendChild(optionButton(i + 1 < levels.length ? 'Siguiente nivel ▶' : '¡Al jefe final! ▶', function(){
+                  if(i + 1 < levels.length) startLevel(i + 1); else startBoss();
+                }));
+              });
+            }, 650);
+          } else {
+            btn.classList.add('wrong'); btn.disabled = true; badSound();
+            feedbackEl.textContent = 'Casi, mi amor… piensa en nosotros. ♥';
+          }
+        }));
+      });
+    });
+  }
+  function startBoss(){
+    mode = 'boss'; scene = 5; bossHp = 3; setProgress('JEFE FINAL · LA RUTINA');
+    showDialogue('Jefe final', '¡Apareció La Rutina y la Distancia!\nJuntos derrotan todo lo que se ponga enfrente.', function(){
+      ['Atacar con amor ♥','Atacar con fe ✦','Atacar con risas ☺'].forEach(function(label){
+        optionsEl.appendChild(optionButton(label, function(){
+          bossHp--; hearts++; setProgress('JEFE FINAL · HP ' + Math.max(bossHp,0)); goodSound(); makeBurst(360,170,34);
+          if(bossHp <= 0){
+            setTimeout(finalQuestion, 750);
+          } else {
+            feedbackEl.textContent = '¡Buen golpe, mi amor! Le quedan ' + bossHp + ' corazones.';
+          }
+        }));
+      });
+    });
+  }
+  function finalQuestion(){
+    mode = 'final'; scene = 4; setProgress('★ PREGUNTA SORPRESA ★');
+    showDialogue('Hagot', 'Naomi… ¿pasas la Navidad conmigo?\n¿Y toda la eternidad también?', function(){
+      var row = document.createElement('div'); row.className = 'px-final-row';
+      var yes = document.createElement('button'); yes.type='button'; yes.className='px-yes'; yes.textContent='SÍ ♥';
+      var no = document.createElement('button'); no.type='button'; no.className='px-no'; no.textContent='NO';
+      var escapes = 0, labels = ['NO','¿Segura?','Piénsalo','No se puede','El SÍ está bonito'];
+      function escape(e){
+        if(e) e.preventDefault();
+        escapes++; badSound();
+        no.textContent = labels[Math.min(escapes, labels.length - 1)];
+        var x = (Math.random() * 220 - 110), y = (Math.random() * 34 - 17);
+        no.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + (Math.random()*16-8) + 'deg)';
+        feedbackEl.textContent = 'El NO se escapa, mi amor. ☺';
+      }
+      no.addEventListener('pointerenter', escape);
+      no.addEventListener('pointerdown', escape);
+      no.addEventListener('click', escape);
+      yes.addEventListener('click', win);
+      row.appendChild(yes); row.appendChild(no); optionsEl.appendChild(row);
+    });
+  }
+  function win(){
+    mode = 'done'; scene = 4; hearts += 5; setProgress('★ ¡GANASTE, MI AMOR! ★'); goodSound();
+    for(var i=0;i<150;i++) confetti.push({x:Math.random()*W,y:-20-Math.random()*220,vy:1.5+Math.random()*2.5,
+      vx:(Math.random()-.5)*1.4,s:4+Math.random()*6,c:['#ff5d8f','#ffd166','#7bdff2','#b2f7ef','#f7aef8'][i%5],r:Math.random()*6});
+    showDialogue('Hagot', '¡SABÍA QUE DIRÍAS QUE SÍ! ♥\nGracias por jugar nuestra historia, mi Naomi. Te amo hoy, mañana y para siempre.', function(){
+      optionsEl.appendChild(optionButton('↻ Jugar otra vez', intro));
+    });
+  }
+
+  function rect(x,y,w,h,c){ ctx.fillStyle=c; ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h)); }
+  function heart(x,y,s,c){
+    rect(x+s,y,s,s,c); rect(x+3*s,y,s,s,c); rect(x,y+s,5*s,s,c); rect(x+s,y+2*s,3*s,s,c); rect(x+2*s,y+3*s,s,s,c);
+  }
+  function drawCharacter(x, ground, t, isNaomi){
+    var bob = reduceMotion ? 0 : Math.round(Math.sin(t/180 + (isNaomi?1:0)) * 3);
+    var step = reduceMotion ? 0 : (Math.floor(t/220) % 2 ? 1 : -1);
+    var y = ground - 112 + bob;
+    if(isNaomi){
+      rect(x+8,y+18,52,78,'#5b3427');              // pelo largo
+      rect(x+18,y+16,34,36,'#f2b98a');             // cara
+      rect(x+14,y+8,42,14,'#6b3f2a');              // fleco
+      rect(x+10,y,46,12,'#d62839');                // gorro navideño
+      rect(x+8,y+10,50,8,'#ffffff');
+      rect(x+52,y-4,12,12,'#ffffff');
+      rect(x+25,y+32,5,7,'#25213a'); rect(x+42,y+32,5,7,'#25213a');
+      rect(x+31,y+44,12,4,'#b4234d');
+      rect(x+20,y+52,30,18,'#e63950');             // vestido
+      rect(x+14,y+68,42,24,'#c9184a');
+      rect(x+8,y+54,10,28,'#f2b98a'); rect(x+52,y+54,10,28,'#f2b98a');
+      rect(x+22+step*3,y+92,10,18,'#f2b98a'); rect(x+40-step*3,y+92,10,18,'#f2b98a');
+      rect(x+18+step*3,y+108,16,6,'#25213a'); rect(x+38-step*3,y+108,16,6,'#25213a');
+    } else {
+      rect(x+16,y+14,38,38,'#e8a878');
+      rect(x+12,y+4,46,18,'#2d211c');
+      rect(x+12,y+18,8,24,'#2d211c'); rect(x+50,y+18,8,24,'#2d211c');
+      rect(x+25,y+32,5,7,'#25213a'); rect(x+42,y+32,5,7,'#25213a');
+      rect(x+31,y+45,12,4,'#8c4a32');
+      rect(x+18,y+52,34,38,'#2f6fbb');
+      rect(x+8,y+54,10,30,'#e8a878'); rect(x+52,y+54,10,30,'#e8a878');
+      rect(x+20+step*3,y+90,12,20,'#26324f'); rect(x+40-step*3,y+90,12,20,'#26324f');
+      rect(x+16+step*3,y+108,18,6,'#171717'); rect(x+38-step*3,y+108,18,6,'#171717');
+    }
+  }
+  function drawBoss(t){
+    var x=292, y=78 + (reduceMotion?0:Math.sin(t/260)*6);
+    rect(x+28,y+34,84,74,'#3b2d5c'); rect(x+12,y+52,116,54,'#4a3870');
+    rect(x+22,y+12,18,34,'#ffd166'); rect(x+100,y+12,18,34,'#ffd166');
+    rect(x+42,y+58,14,14,'#ffffff'); rect(x+86,y+58,14,14,'#ffffff');
+    rect(x+47,y+63,6,6,'#d62839'); rect(x+91,y+63,6,6,'#d62839');
+    rect(x+52,y+88,38,7,'#17122b');
+    for(var i=0;i<3;i++) heart(322+i*34,42,5,i<bossHp?'#ff5d8f':'#554a6b');
+  }
+  function draw(t){
+    var skies = [['#141b3d','#26356e'],['#172447','#31517d'],['#111936','#3b3f6e'],['#13233f','#365a7a'],['#1b1d45','#5b3a6e'],['#120f2b','#33204d']];
+    var g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,skies[scene][0]); g.addColorStop(1,skies[scene][1]);
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    for(var i=0;i<90;i++){
+      var sx=(i*83)%W, sy=(i*47)%230, tw=.35+.65*Math.abs(Math.sin(t/700+i));
+      ctx.globalAlpha=tw; rect(sx,sy,i%7?3:5,i%7?3:5,'#ffffff');
+    }
+    ctx.globalAlpha=1;
+    ctx.fillStyle='#ffe8a3'; ctx.beginPath(); ctx.arc(642,58,27,0,7); ctx.fill();
+    ctx.fillStyle=skies[scene][0]; ctx.beginPath(); ctx.arc(658,48,24,0,7); ctx.fill();
+    var buildings=[[0,190,82,170],[74,150,70,210],[138,205,92,155],[224,128,76,232],[294,178,96,182],[384,142,72,218],[450,198,88,162],[532,132,76,228],[602,184,118,176]];
+    buildings.forEach(function(b,bi){
+      rect(b[0],b[1],b[2],b[3],'#101735');
+      for(var wy=b[1]+18;wy<350;wy+=28) for(var wx=b[0]+12;wx<b[0]+b[2]-10;wx+=22)
+        if((wx*7+wy*11+bi)%5) rect(wx,wy,9,12,(wx+wy)%3?'#ffd166':'#fff3c4');
+    });
+    rect(0,356,W,64,'#1d2b2a'); rect(0,356,W,8,'#2f6f5e');
+    for(var lx=18;lx<W;lx+=54){ rect(lx,344+Math.sin(lx)*4,7,7,['#ff5d8f','#ffd166','#7bdff2','#b2f7ef'][(lx/54)%4]); }
+    if(scene===0){ ctx.fillStyle='#d9e6ff'; ctx.beginPath(); ctx.arc(360,92,34,0,7); ctx.fill();
+      for(var d=0;d<24;d++) rect(332+(d%6)*10,66+Math.floor(d/6)*13,5,5,d%2?'#ff5d8f':'#7bdff2');
+      ctx.font='28px monospace'; ctx.fillStyle='#ffd166'; ctx.fillText('♪',190,130+Math.sin(t/300)*5); ctx.fillText('♫',500,120+Math.cos(t/300)*5); }
+    if(scene===1){ rect(548,150,10,120,'#d9d9d9'); rect(500,150,86,58,'rgba(255,255,255,.18)');
+      ctx.strokeStyle='#ff8c42'; ctx.lineWidth=6; ctx.beginPath(); ctx.arc(543,224,24,0,7); ctx.stroke();
+      ctx.fillStyle='#e76f51'; ctx.beginPath(); ctx.arc(150,318,24,0,7); ctx.fill(); ctx.strokeStyle='#7f5539'; ctx.stroke(); }
+    if(scene===2){ rect(120,128,86,54,'#fff8e7'); ctx.strokeStyle='#d6336c'; ctx.lineWidth=5;
+      ctx.beginPath(); ctx.moveTo(120,128); ctx.lineTo(163,162); ctx.lineTo(206,128); ctx.stroke(); heart(512,118,6,'#ff5d8f'); }
+    if(scene===3){ ctx.strokeStyle='rgba(180,220,255,.75)'; ctx.lineWidth=3;
+      for(var r=0;r<55;r++){ var rx=(r*61+t/4)%W, ry=(r*37+t/2)%330; ctx.beginPath(); ctx.moveTo(rx,ry); ctx.lineTo(rx-7,ry+18); ctx.stroke(); }
+      ctx.fillStyle='#d62839'; ctx.beginPath(); ctx.arc(360,238,112,Math.PI,0); ctx.fill(); rect(356,232,7,76,'#25213a'); }
+    if(scene===4){ ctx.strokeStyle='#ffd166'; ctx.lineWidth=8; ctx.beginPath(); ctx.arc(360,330,150,Math.PI,0); ctx.stroke();
+      heart(218,206,6,'#ff5d8f'); heart(482,206,6,'#ff5d8f'); heart(348,142,7,'#ffd166'); }
+    if(scene===5) drawBoss(t);
+    var hx = mode==='done' ? 292 : 258, nx = mode==='done' ? 366 : 392;
+    drawCharacter(hx,362,t,false); drawCharacter(nx,362,t,true);
+    heart(348,252+Math.sin(t/280)*5,6,'#ff5d8f');
+    burst = burst.filter(function(p){ return p.life>0; });
+    burst.forEach(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=.12; p.life--; rect(p.x,p.y,p.s,p.s,p.c); });
+    confetti.forEach(function(p){ p.y+=p.vy; p.x+=p.vx+Math.sin(t/300+p.r); if(p.y>H+20)p.y=-20; rect(p.x,p.y,p.s,p.s*.6,p.c); });
+    if(mode==='intro'){
+      ctx.textAlign='center'; ctx.font='900 25px monospace'; ctx.fillStyle='#ffd166';
+      ctx.fillText('★ LA AVENTURA ★',360,58);
+      ctx.font='900 43px monospace'; ctx.fillStyle='#ffffff'; ctx.fillText('Naomi & Hagot',360,104);
+      ctx.font='900 20px monospace'; ctx.fillStyle='#ffb3c6'; ctx.fillText('TOCA PARA EMPEZAR',360,138);
+      ctx.textAlign='left';
+    }
+  }
+  function loop(t){
+    var screen = document.getElementById('screenAventuraPixel');
+    if(screen && screen.classList.contains('active')) draw(t || 0);
+    requestAnimationFrame(loop);
+  }
+  intro(); requestAnimationFrame(loop);
+})();
+</script>
+
 </body>
 </html>

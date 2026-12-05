@@ -8053,28 +8053,20 @@
     showScreen(id);
     window.scrollTo(0, 0);
   }
+  var lastCloseAt = 0;
   function closeGame(){
+    // Un solo paso por toque: si el mismo gesto dispara dos regresos seguidos
+    // (por ejemplo, el desliz y luego un clic fantasma), el segundo se ignora.
+    var now = Date.now();
+    if(now - lastCloseAt < 450) return;
+    lastCloseAt = now;
     stopCatchGame();
     if(typeof stopAdventMusic === 'function') stopAdventMusic();
     if(currentScreen) savedScroll[currentScreen] = window.scrollY;
-    // Primero manda la pila: volver EXACTAMENTE a la pantalla y al punto desde
-    // donde se entró (la tarjeta o botón que se tocó), no a un padre fijo.
-    while(navStack.length){
-      var prev = navStack.pop();
-      if(prev && prev.screen !== currentScreen){
-        if(prev.screen){
-          savedScroll[prev.screen] = prev.y;
-          showScreen(prev.screen);
-          restoreScroll(prev.screen);
-        } else {
-          savedScroll['home'] = prev.y;
-          showScreen(null);
-          restoreScroll('home');
-        }
-        return;
-      }
-    }
-    // Sin pila (por ejemplo, tras refrescar la página): la cadena de padres de siempre
+    // Siempre un solo paso por la cadena de padres: de una pantalla a su
+    // apartado, del apartado al menú y del menú a la página principal. Así
+    // nunca se salta hasta el inicio aunque se haya entrado desde el
+    // buscador, el Mapa de la página o la carpeta «¡Nuevo!».
     var parent = null;
     if(currentScreen){
       parent = (currentScreen in NAV_PARENT) ? NAV_PARENT[currentScreen] : 'screenMenu';
@@ -8212,6 +8204,7 @@
   // página o tocar la pantalla.
   (function(){
     var swipeX = null, swipeY = null, swipeDone = false;
+    var swipeWentBack = false, suppressClickUntil = 0;
     function swipeBlockedTarget(target){
       // No interferir con el mapa, campos de texto, el círculo del video de
       // perdón ni las áreas de juego donde el dedo se mueve sobre la pantalla
@@ -8221,13 +8214,26 @@
     function goBack(){
       // Solo hay «atrás» cuando una pantalla está abierta (un juego, un apartado o la página del menú)
       if(!document.body.classList.contains('game-open')) return;
+      swipeWentBack = true;
+      suppressClickUntil = Date.now() + 600;
       closeGame(); // un solo paso atrás: del juego a su apartado, del apartado al menú, del menú a la página principal
     }
+    // Al soltar el dedo tras el desliz, el navegador puede mandar un clic
+    // fantasma sobre lo que quedó debajo (por ejemplo, el «← Volver» del
+    // apartado). Ese clic se ignora para que no regrese otro paso.
+    document.addEventListener('click', function(e){
+      if(Date.now() < suppressClickUntil){
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+      }
+    }, true);
     document.addEventListener('touchstart', function(e){
       if(e.touches.length !== 1){ swipeX = null; return; }
       var t = e.touches[0];
       swipeX = t.clientX;
       swipeY = t.clientY;
+      swipeWentBack = false;
       swipeDone = swipeBlockedTarget(e.target);
     }, { passive: true });
     document.addEventListener('touchmove', function(e){
@@ -8251,9 +8257,18 @@
         goBack();
       }
     }, { passive: true });
-    document.addEventListener('touchcancel', function(){ swipeX = null; }, { passive: true });
+    document.addEventListener('touchcancel', function(){
+      if(swipeWentBack) suppressClickUntil = Date.now() + 600;
+      swipeX = null;
+    }, { passive: true });
     document.addEventListener('touchend', function(e){
-      if(swipeX === null || swipeDone || !e.changedTouches.length) return;
+      if(swipeX === null || !e.changedTouches.length) return;
+      if(swipeWentBack){
+        suppressClickUntil = Date.now() + 600;
+        swipeX = null;
+        return;
+      }
+      if(swipeDone){ swipeX = null; return; }
       var t = e.changedTouches[0];
       var dx = t.clientX - swipeX;
       var dy = t.clientY - swipeY;

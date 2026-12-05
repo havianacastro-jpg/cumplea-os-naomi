@@ -1102,11 +1102,13 @@
   .px-no{ font:inherit; font-weight:900; background:#fff; color:#25213a; border:3px solid #25213a;
     box-shadow:0 5px 0 #25213a; padding:14px 24px; cursor:pointer; transition:transform .18s ease; }
   .px-stage{ position:relative; }
-  .px-controls{ position:static; display:flex; justify-content:space-between; align-items:center;
-    gap:6px; padding:8px; background:#101735; }
-  .px-controls .px-pad{ display:flex; gap:6px; }
+  .px-controls{ position:static; display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+    gap:8px; padding:10px; background:#fff8e7; border-top:4px solid #d4a24e; box-sizing:border-box; }
+  .px-controls-label{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:900; font-size:.82rem;
+    letter-spacing:.08em; text-transform:uppercase; color:#b4234d; }
+  .px-controls .px-pad{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
   .px-ctl{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:900;
-    background:rgba(16,23,53,.82); color:#fff3c4; border:3px solid #fff3c4; box-shadow:0 3px 0 #25213a;
+    background:#101735; color:#fff3c4; border:3px solid #25213a; box-shadow:0 3px 0 #25213a;
     padding:7px 9px; font-size:.92rem; cursor:pointer; }
   .px-ctl:active{ transform:translateY(2px); box-shadow:0 1px 0 #25213a; }
   @keyframes pxShake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
@@ -7381,16 +7383,17 @@
         <div class="px-progress"><span id="pxLevel">★ LA AVENTURA ★</span><span id="pxHearts">♥ 0</span></div>
         <div class="px-stage">
           <canvas class="px-canvas" id="pxCanvas" width="720" height="420" aria-label="Naomi y Hagot luchando juntos en una ciudad pixel de noche"></canvas>
-          <div class="px-controls" aria-label="Controles del juego pixel">
-            <div class="px-pad">
-              <button class="px-ctl" id="pxLeft" type="button" aria-label="Mover a la izquierda">◀</button>
-              <button class="px-ctl" id="pxRight" type="button" aria-label="Mover a la derecha">▶</button>
-              <button class="px-ctl" id="pxJump" type="button" aria-label="Saltar">⤒</button>
-            </div>
-            <div class="px-pad">
-              <button class="px-ctl" id="pxInteract" type="button">♥ Abrazar</button>
-              <button class="px-ctl" id="pxAttack" type="button">♥ Atacar</button>
-            </div>
+        </div>
+        <div class="px-controls" aria-label="Controles del juego pixel">
+          <span class="px-controls-label">Controles</span>
+          <div class="px-pad">
+            <button class="px-ctl" id="pxLeft" type="button" aria-label="Mover a la izquierda">◀</button>
+            <button class="px-ctl" id="pxRight" type="button" aria-label="Mover a la derecha">▶</button>
+            <button class="px-ctl" id="pxJump" type="button" aria-label="Saltar">⤒ Saltar</button>
+          </div>
+          <div class="px-pad">
+            <button class="px-ctl" id="pxInteract" type="button">♥ Abrazar</button>
+            <button class="px-ctl" id="pxAttack" type="button">♥ Atacar</button>
           </div>
         </div>
         <div class="px-dialogue" id="pxDialogue">

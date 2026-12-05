@@ -1074,14 +1074,15 @@
   .nj-stage{ position:relative; height:270px; border:1.5px solid rgba(212,162,78,.5); border-radius:14px; background:linear-gradient(180deg,#fff8f1,#ffeef5); overflow:hidden; touch-action:none; }
 
   /* La aventura pixel de Naomi y Hagot */
-  .px-wrap{ max-width:680px; margin:14px auto 0; background:#101735; border:4px solid #2b2f55;
+  #screenAventuraPixel{ padding-left:8px; padding-right:8px; }
+  .px-wrap{ width:100%; max-width:980px; margin:14px auto 0; background:#101735; border:4px solid #2b2f55;
     box-shadow:0 8px 0 rgba(43,47,85,.25); overflow:hidden; text-align:left; }
-  .px-progress{ display:flex; justify-content:space-between; gap:12px; padding:10px 14px;
+  .px-progress{ display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:8px 10px; font-size:.92rem;
     background:#1b2148; color:#fff3c4; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
     font-weight:800; letter-spacing:.04em; }
-  .px-canvas{ display:block; width:100%; aspect-ratio:12/5.4; background:#141b3d;
+  .px-canvas{ display:block; width:100%; aspect-ratio:12/7; background:#141b3d;
     image-rendering:pixelated; touch-action:manipulation; }
-  .px-dialogue{ background:#fff8e7; color:#25213a; border-top:4px solid #2b2f55; padding:12px 14px;
+  .px-dialogue{ background:#fff8e7; color:#25213a; border-top:4px solid #2b2f55; padding:10px 12px;
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace; min-height:0; }
   .px-name{ color:#d6336c; font-weight:900; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; }
   .px-text{ font-size:1rem; line-height:1.4; min-height:0; white-space:pre-line; }
@@ -1101,16 +1102,16 @@
   .px-no{ font:inherit; font-weight:900; background:#fff; color:#25213a; border:3px solid #25213a;
     box-shadow:0 5px 0 #25213a; padding:14px 24px; cursor:pointer; transition:transform .18s ease; }
   .px-stage{ position:relative; }
-  .px-controls{ position:absolute; left:8px; right:8px; bottom:8px; display:flex;
-    justify-content:space-between; align-items:flex-end; pointer-events:none; }
+  .px-controls{ position:static; display:flex; justify-content:space-between; align-items:center;
+    gap:6px; padding:8px; background:#101735; }
   .px-controls .px-pad{ display:flex; gap:6px; }
-  .px-ctl{ pointer-events:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:900;
+  .px-ctl{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:900;
     background:rgba(16,23,53,.82); color:#fff3c4; border:3px solid #fff3c4; box-shadow:0 3px 0 #25213a;
-    padding:8px 11px; cursor:pointer; }
+    padding:7px 9px; font-size:.92rem; cursor:pointer; }
   .px-ctl:active{ transform:translateY(2px); box-shadow:0 1px 0 #25213a; }
   @keyframes pxShake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
   @keyframes pxPulse{ 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
-  @media(max-width:560px){ .px-text{font-size:1rem} .px-dialogue{padding:14px} }
+  @media(max-width:560px){ .px-text{font-size:.98rem} .px-dialogue{padding:10px} .px-ctl{padding:6px 7px;font-size:.84rem} .px-progress{font-size:.84rem} }
   .nj-simon{ display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:320px; margin:12px auto; }
   .nj-pad{ font-size:46px; padding:16px 0; border-radius:16px; border:2px solid rgba(212,162,78,.5); background:#fff; cursor:pointer; opacity:.5; transition:opacity .15s, transform .15s; }
   .nj-pad.lit{ opacity:1; transform:scale(1.07); box-shadow:0 0 18px rgba(239,111,156,.55); }

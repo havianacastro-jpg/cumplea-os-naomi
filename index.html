@@ -3151,7 +3151,7 @@
         <button class="game-menu-card" type="button" data-open-game="screenAventuraPixel" data-nuevo-until="2026-12-12">
           <span class="game-menu-icon" aria-hidden="true">🎮</span>
           <span class="game-menu-title">La aventura de Naomi y Hagot <span class="badge-nuevo badge-nuevo-1212">¡NUEVO!</span></span>
-          <span class="game-menu-desc">Un videojuego pixel con nuestra historia, mi amor: campaña de 100 niveles del Evangelio y el matrimonio, niveles especiales y pregunta sorpresa.</span>
+          <span class="game-menu-desc">Un videojuego pixel con nuestra historia, mi amor: campaña de 100 niveles del Evangelio y el matrimonio, niveles especiales, modo libre de vida normal y pregunta sorpresa.</span>
           <span class="game-menu-play">Jugar la aventura ♥</span>
         </button>
         <button class="game-menu-card" type="button" data-open-game="screenCaiga">
@@ -3682,7 +3682,7 @@
       <h4 class="menu-group-title">Recreación</h4>
       <div class="map-list">
         <button class="map-entry" type="button" data-open-game="screenGames"><span><span class="map-entry-name">Juegos</span><span class="map-entry-desc">La carpeta con todos tus jueguitos juntos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
-        <button class="map-entry sub" type="button" data-open-game="screenAventuraPixel"><span><span class="map-entry-name">La aventura de Naomi y Hagot</span><span class="map-entry-desc">Nuestro videojuego pixel: historia, 100 niveles del Evangelio y el matrimonio hasta la exaltación, y niveles especiales.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenAventuraPixel"><span><span class="map-entry-name">La aventura de Naomi y Hagot</span><span class="map-entry-desc">Nuestro videojuego pixel: historia, 100 niveles del Evangelio y el matrimonio hasta la exaltación, niveles especiales y modo libre de vida normal.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenCatch"><span><span class="map-entry-name">Atrapa corazones</span><span class="map-entry-desc">Corazones que caen por 30 segundos: atrapa todos los que puedas.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenQuiz"><span><span class="map-entry-name">Preguntas sobre nosotros</span><span class="map-entry-desc">Cinco preguntitas de nuestra historia.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenConoces"><span><span class="map-entry-name">¿Cuánto me conoces?</span><span class="map-entry-desc">Preguntitas sobre mí: mis gustos, mis sueños y lo que más amo de ti.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
@@ -3846,7 +3846,7 @@
         <button class="game-menu-card" type="button" data-open-game="screenAventuraPixel">
           <span class="game-menu-icon" aria-hidden="true">🎮</span>
           <span class="game-menu-title">La aventura de Naomi y Hagot <span class="badge-nuevo badge-nuevo-1212">¡NUEVO!</span></span>
-          <span class="game-menu-desc">Nuestro videojuego pixel, mi amor: nuestra historia, 100 niveles exactos luchando contra el mal hasta la exaltación y niveles especiales de la vida.</span>
+          <span class="game-menu-desc">Nuestro videojuego pixel, mi amor: nuestra historia, 100 niveles exactos luchando contra el mal hasta la exaltación niveles especiales y modo libre para trabajar, comer, comprar, ir al cine y vivir juntitos.</span>
           <span class="game-menu-play">Jugar la aventura ♥</span>
         </button>
         <button class="game-menu-card" type="button" data-open-game="screenCatch">
@@ -18071,10 +18071,13 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   var projectile = null, enemyProjectile = null, playerOffset = 0, jumpStart = 0, lives = 3, lastProgress = '';
   var antiNames = ['Impaciencia','Rencor','Duda','Orgullo','Palabras hirientes','Soberbia','Egoísmo','Tentación','Olvido','Distracción','Vergüenza','Queja','División','Descuido','Deuda','Desesperanza','Impureza','Pereza','Frialdad','Rendición'];
   var SAVE_KEY = 'px-aventura-eterna-v1';
-  var saved = { campaign: 1, specials: [] };
+  var saved = { campaign: 1, specials: [], free: null };
   try { var rawSave = localStorage.getItem(SAVE_KEY); if(rawSave) saved = JSON.parse(rawSave); } catch(e){}
   if(!saved.campaign || saved.campaign < 1 || saved.campaign > 100) saved.campaign = 1;
   if(!saved.specials) saved.specials = [];
+  var free = saved.free || { money:500, energy:80, hunger:70, love:80, faith:80, day:1, hour:8, place:'casa' };
+  var freeAnim = '', freeAnimUntil = 0;
+  function saveFree(){ saved.free = free; saveProgress(); }
   function saveProgress(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(saved)); } catch(e){} }
 
   var storyLevels = [
@@ -18219,6 +18222,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   document.getElementById('pxRight').addEventListener('click', function(){ playerOffset = Math.min(90, playerOffset + 28); beep(520,0,.06); });
   document.getElementById('pxJump').addEventListener('click', function(){ jumpStart = Date.now(); beep(740,0,.09); });
   document.getElementById('pxAttack').addEventListener('click', function(){
+    if(mode === 'free'){ interactFree(); return; }
     if(enemyName && !enemyDead){ projectile = {start:Date.now()}; beep(980,0,.1); makeBurst(430,245,10); }
     else { jumpStart = Date.now(); makeBurst(360,245,14); }
   });
@@ -18243,7 +18247,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   }
 
   function intro(){
-    mode = 'intro'; scene = 0; hearts = 0; bossHp = 3; levelIndex = 0; confetti = []; lives = 3; playerOffset = 0; setEnemy('',0);
+    mode = 'intro'; scene = 0; hearts = 0; bossHp = 3; levelIndex = 0; confetti = []; lives = 3; playerOffset = 0; setEnemy('',0); document.getElementById('pxAttack').textContent = '♥ Atacar';
     setProgress('★ LA AVENTURA ★');
     showDialogue('Hagot', 'Hola, Naomi. Este juego existe solo una vez en el mundo.\nElige tu aventura, mi amor:', function(){
       optionsEl.appendChild(optionButton('♥ Nuestra historia · 5 niveles', function(){ startStory(0); }));
@@ -18254,6 +18258,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
         saved.campaign = 1; saveProgress(); startCampaign(1);
       }));
       optionsEl.appendChild(optionButton('★ Niveles especiales · ' + specials.length + ' momentos de la vida', specialMenu));
+      optionsEl.appendChild(optionButton('🏠 Modo libre · Nuestra vida normal', function(){ freeMenu(free.place || 'casa'); }));
     });
   }
 
@@ -18441,6 +18446,109 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     });
   }
 
+
+  var freePlaces = {
+    casa:{name:'Nuestra casa',scene:4,desc:'Su rinconcito. Pueden hablar, abrazarse, bailar, orar o dormir.'},
+    trabajo:{name:'Trabajo · Prendamex Autos',scene:1,desc:'Hagot trabaja y Naomi lo apoya. A ganar dinero para su familia.'},
+    comida:{name:'A comer',scene:0,desc:'Tacos para Hagot, sushi para Naomi o cocinar juntitos.'},
+    compras:{name:'De compras',scene:2,desc:'Despensa, flores, ropa y sorpresas.'},
+    cine:{name:'Cine · Plaza Q',scene:3,desc:'Una película juntitos, como en su historia.'},
+    gym:{name:'Ejercicio',scene:1,desc:'A cuidar el cuerpo: gym o básquetbol juntos.'},
+    parque:{name:'Parque y canchas',scene:1,desc:'Caminar, jugar básquetbol o hacer un picnic.'},
+    templo:{name:'Templo',scene:4,desc:'Un lugar de paz para recordar sus convenios.'}
+  };
+  function clampFree(){
+    ['energy','hunger','love','faith'].forEach(function(k){ free[k] = Math.max(0, Math.min(100, free[k])); });
+    free.money = Math.max(0, free.money);
+    if(free.hour >= 24){ free.hour -= 24; free.day++; }
+    saveFree();
+  }
+  function freeStats(){
+    var hh = (free.hour < 10 ? '0' : '') + free.hour + ':00';
+    return 'Día ' + free.day + ' · ' + hh + ' · $' + free.money + ' · Energía ' + free.energy + ' · Hambre ' + free.hunger + ' · Amor ' + free.love + ' · Fe ' + free.faith;
+  }
+  function interactFree(){
+    var acts = ['hug','kiss','dance','talk'];
+    freeAnim = acts[Math.floor(Math.random() * acts.length)];
+    freeAnimUntil = Date.now() + 1800;
+    free.love += 2; clampFree(); goodSound(); makeBurst(360,235,26);
+    feedbackEl.textContent = freeAnim === 'hug' ? 'Hagot y Naomi se abrazan. ♥' :
+      freeAnim === 'kiss' ? '¡Besito pixel! 💋' :
+      freeAnim === 'dance' ? '¡A bailar juntitos! ♪' : 'Platican y se ríen juntitos. ♥';
+    setProgress('MODO LIBRE · ' + freePlaces[free.place].name.toUpperCase());
+  }
+  function freeAction(label, cost, hours, changes, message, anim){
+    if(free.money < cost){ feedbackEl.textContent = 'No alcanza el dinero, mi amor. Vayan a trabajar primero. $' + free.money; badSound(); return; }
+    free.money -= cost; free.hour += hours;
+    Object.keys(changes || {}).forEach(function(k){ free[k] += changes[k]; });
+    if(anim){ freeAnim = anim; freeAnimUntil = Date.now() + 1800; }
+    clampFree(); goodSound(); makeBurst(360,240,22);
+    freeMenu(free.place, message);
+  }
+  function freeMenu(place, message){
+    mode = 'free'; free.place = place; setEnemy('',0);
+    document.getElementById('pxAttack').textContent = '♥ Interactuar';
+    scene = freePlaces[place].scene;
+    setProgress('MODO LIBRE · ' + freePlaces[place].name.toUpperCase());
+    var NL = String.fromCharCode(10);
+    var text = freeStats() + NL + (message || freePlaces[place].desc) + NL + 'Muévanse con ◀ ▶, salten con ⤒ e interactúen con ♥.';
+    showDialogue(freePlaces[place].name, text, function(){
+      function add(label, fn){ optionsEl.appendChild(optionButton(label, fn)); }
+      if(place === 'casa'){
+        add('💬 Hablar juntitos', function(){ freeAction('hablar',0,1,{love:3},'Platicaron de su día y se escucharon con amor. ♥','talk'); });
+        add('🤗 Abrazarse', function(){ freeAction('abrazo',0,0,{love:4},'Un abrazo largo de esposos. ♥','hug'); });
+        add('💋 Besarse', function(){ freeAction('beso',0,0,{love:5},'¡Besito! Naomi y Hagot se aman. 💋','kiss'); });
+        add('♪ Bailar en la sala', function(){ freeAction('bailar',0,1,{love:6,energy:-5},'Bailaron en la sala como en el FSY. ♪','dance'); });
+        add('🙏 Orar juntos', function(){ freeAction('orar',0,1,{faith:8,love:3},'Oraron juntos y sintieron paz. 🙏','talk'); });
+        add('🌙 Dormir hasta mañana', function(){ free.day++; free.hour = 7; free.energy = 100; free.hunger -= 15; clampFree(); freeMenu('casa','¡Buenos días, mi amor! Nuevo día para vivir juntitos. ☀'); });
+      }
+      if(place === 'trabajo'){
+        add('🚗 Trabajar un turno (+$400)', function(){ freeAction('trabajo',0,4,{money:400,energy:-25,hunger:-15},'Hagot trabajó en Prendamex Autos y ganó $400. 🚗'); });
+        add('🤝 Atender un cliente (+$180)', function(){ freeAction('cliente',0,2,{money:180,energy:-12,hunger:-8},'Atendieron un cliente con una sonrisa y ganaron $180.'); });
+        add('📣 Poner una lona (+$150)', function(){ freeAction('lona',0,2,{money:150,energy:-10},'Pusieron una lona de publicidad y ganaron $150.'); });
+      }
+      if(place === 'comida'){
+        add('🌮 Tacos ($80)', function(){ freeAction('tacos',80,1,{hunger:35,love:2},'¡Tacos! La comida favorita de Hagot. 🌮'); });
+        add('🍣 Sushi para Naomi ($220)', function(){ freeAction('sushi',220,1,{hunger:45,love:8},'Sushi para Naomi, su favorito. 🍣♥'); });
+        add('🍳 Cocinar juntos ($50)', function(){ freeAction('cocinar',50,2,{hunger:30,love:7,energy:-5},'Cocinaron juntitos y les quedó riquísimo. 🍳','talk'); });
+      }
+      if(place === 'compras'){
+        add('🛒 Despensa ($250)', function(){ freeAction('despensa',250,1,{hunger:15},'Compraron la despensa para la casa. 🛒'); });
+        add('🌹 Flores para Naomi ($120)', function(){ freeAction('flores',120,1,{love:10},'Hagot le dio flores a Naomi. 🌹♥','kiss'); });
+        add('👕 Ropa nueva ($300)', function(){ freeAction('ropa',300,2,{love:5},'Se compraron ropa nueva y se ven guapísimos.'); });
+        add('🎁 Regalo sorpresa ($200)', function(){ freeAction('regalo',200,1,{love:12},'¡Regalo sorpresa! Naomi sonrió muchísimo. 🎁','hug'); });
+      }
+      if(place === 'cine'){
+        add('🎬 Ver una película ($180)', function(){ freeAction('cine',180,2,{love:12,energy:-8},'Vieron una película juntitos en Plaza Q. 🎬♥','hug'); });
+        add('🍿 Palomitas ($90)', function(){ freeAction('palomitas',90,0,{hunger:15,love:3},'Palomitas compartidas, como debe ser. 🍿'); });
+      }
+      if(place === 'gym'){
+        add('🏋 Ejercicio juntos', function(){ freeAction('gym',0,1,{energy:-20,love:5,hunger:-10},'Hicieron ejercicio y se echaron porras. 🏋'); });
+        add('🏀 Básquetbol juntos', function(){ freeAction('basquet',0,1,{energy:-15,love:8,hunger:-10},'Jugaron básquetbol como antes, en las canchas. 🏀','dance'); });
+      }
+      if(place === 'parque'){
+        add('🚶 Caminar de la mano', function(){ freeAction('caminar',0,1,{love:6,energy:-5},'Caminaron de la mano platicando. ♥','talk'); });
+        add('🧺 Picnic ($100)', function(){ freeAction('picnic',100,2,{hunger:25,love:9},'Picnic en el parque, sol y amor. 🧺'); });
+        add('🏀 Tirar a la canasta', function(){ freeAction('canasta',0,1,{love:6,energy:-10},'¡Canasta! Naomi y Hagot celebran. 🏀','dance'); });
+      }
+      if(place === 'templo'){
+        add('🙏 Orar y meditar', function(){ freeAction('templo',0,2,{faith:15,love:6},'Sintieron paz y recordaron sus convenios eternos. 🙏'); });
+        add('🤍 Servir a alguien', function(){ freeAction('servir',0,2,{faith:10,love:5,energy:-8},'Sirvieron a alguien y su corazón se llenó. 🤍'); });
+      }
+      add('🗺 Ir a otro lugar…', freePlacesMenu);
+      add('☰ Volver al menú del juego', intro);
+    });
+  }
+  function freePlacesMenu(){
+    mode = 'free'; setProgress('MODO LIBRE · ¿A DÓNDE VAN?');
+    showDialogue('Nuestra vida', freeStats() + String.fromCharCode(10) + 'Elige a dónde van Naomi y Hagot:', function(){
+      Object.keys(freePlaces).forEach(function(key){
+        optionsEl.appendChild(optionButton('➜ ' + freePlaces[key].name, function(){ freeMenu(key); }));
+      });
+      optionsEl.appendChild(optionButton('☰ Volver al menú del juego', intro));
+    });
+  }
+
   function rect(x,y,w,h,c){ ctx.fillStyle=c; ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h)); }
   function heart(x,y,s,c){
     rect(x+s,y,s,s,c); rect(x+3*s,y,s,s,c); rect(x,y+s,5*s,s,c); rect(x+s,y+2*s,3*s,s,c); rect(x+2*s,y+3*s,s,s,c);
@@ -18504,6 +18612,25 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     rect(x+52,y+88,38,7,'#17122b');
     for(var i=0;i<3;i++) heart(322+i*34,42,5,i<bossHp?'#ff5d8f':'#554a6b');
   }
+
+  function drawFreeProps(t){
+    if(mode !== 'free') return;
+    var place = free.place;
+    ctx.textAlign='center'; ctx.font='900 24px monospace'; ctx.fillStyle='#ffd166';
+    ctx.fillText(freePlaces[place].name.toUpperCase(),360,52); ctx.textAlign='left';
+    if(place==='casa'){ rect(92,205,150,120,'#7c4a3a'); rect(78,178,178,34,'#a33b4f'); rect(145,258,44,67,'#4a2c2a'); rect(108,226,34,34,'#ffe8a3'); rect(196,226,34,34,'#ffe8a3'); }
+    if(place==='trabajo'){ rect(70,190,210,110,'#26324f'); rect(92,214,58,42,'#7bdff2'); rect(176,214,58,42,'#7bdff2'); rect(96,292,120,34,'#d62839'); rect(118,272,72,28,'#e63950'); rect(112,322,24,24,'#171717'); rect(184,322,24,24,'#171717'); }
+    if(place==='comida'){ rect(90,250,190,18,'#8c5a3c'); rect(112,268,16,62,'#6b3f2a'); rect(232,268,16,62,'#6b3f2a'); heart(168,218,7,'#ff8c42'); rect(96,176,168,42,'#fff8e7'); ctx.font='900 24px monospace'; ctx.fillStyle='#d6336c'; ctx.fillText('TACOS · SUSHI',104,205); }
+    if(place==='compras'){ rect(72,180,230,145,'#31517d'); rect(72,180,230,42,'#ffd166'); ctx.font='900 28px monospace'; ctx.fillStyle='#25213a'; ctx.fillText('TIENDA',132,210); rect(104,244,52,58,'#7bdff2'); rect(184,244,52,58,'#ffb3c6'); }
+    if(place==='cine'){ rect(62,128,250,150,'#f8f9fa'); rect(78,144,218,118,'#7bdff2'); heart(172,178,10,'#ff5d8f'); ctx.font='900 24px monospace'; ctx.fillStyle='#25213a'; ctx.fillText('CINE',150,306); }
+    if(place==='gym'){ rect(92,286,150,16,'#25213a'); rect(82,258,24,72,'#4a4e69'); rect(228,258,24,72,'#4a4e69'); ctx.font='900 28px monospace'; ctx.fillStyle='#ffd166'; ctx.fillText('GYM',132,220); }
+    if(place==='parque'){ rect(118,238,18,92,'#6b3f2a'); ctx.fillStyle='#2f9e44'; ctx.beginPath(); ctx.arc(127,205,62,0,7); ctx.fill(); rect(520,150,10,120,'#d9d9d9'); ctx.strokeStyle='#ff8c42'; ctx.lineWidth=6; ctx.beginPath(); ctx.arc(525,224,24,0,7); ctx.stroke(); }
+    if(place==='templo'){ rect(92,230,190,100,'#f8f9fa'); rect(160,150,54,180,'#ffffff'); rect(180,104,14,52,'#ffd166'); rect(120,262,34,68,'#d9e6ff'); rect(222,262,34,68,'#d9e6ff'); }
+    if(freeAnim && Date.now() < freeAnimUntil){
+      heart(348,205+Math.sin(t/180)*6,7,'#ff5d8f');
+      if(freeAnim==='dance'){ ctx.font='30px monospace'; ctx.fillStyle='#ffd166'; ctx.fillText('♪',300,190); ctx.fillText('♫',410,180); }
+    }
+  }
   function draw(t){
     var skies = [['#141b3d','#26356e'],['#172447','#31517d'],['#111936','#3b3f6e'],['#13233f','#365a7a'],['#1b1d45','#5b3a6e'],['#120f2b','#33204d']];
     var g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,skies[scene][0]); g.addColorStop(1,skies[scene][1]);
@@ -18536,9 +18663,12 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
       ctx.fillStyle='#d62839'; ctx.beginPath(); ctx.arc(360,238,112,Math.PI,0); ctx.fill(); rect(356,232,7,76,'#25213a'); }
     if(scene===4){ ctx.strokeStyle='#ffd166'; ctx.lineWidth=8; ctx.beginPath(); ctx.arc(360,330,150,Math.PI,0); ctx.stroke();
       heart(218,206,6,'#ff5d8f'); heart(482,206,6,'#ff5d8f'); heart(348,142,7,'#ffd166'); }
+    drawFreeProps(t);
     drawEnemy(t);
     var jump = jumpStart && Date.now() - jumpStart < 520 ? Math.sin((Date.now()-jumpStart)/520*Math.PI) * 52 : 0;
-    var hx = (mode==='done' ? 292 : 258) + playerOffset, nx = (mode==='done' ? 366 : 392) + playerOffset;
+    var close = mode==='done' || (mode==='free' && (freeAnim==='hug' || freeAnim==='kiss') && Date.now() < freeAnimUntil);
+    if(mode==='free' && freeAnim==='dance' && Date.now() < freeAnimUntil) jump = Math.abs(Math.sin(t/150)) * 26;
+    var hx = (close ? 292 : 258) + playerOffset, nx = (close ? 366 : 392) + playerOffset;
     drawCharacter(hx,362-jump,t,false); drawCharacter(nx,362-jump,t,true);
     if(projectile){
       var pp = Math.min(1,(Date.now()-projectile.start)/430);

@@ -1173,6 +1173,12 @@
   .nj-plate{ text-align:center; margin:12px 0 2px; }
   .nj-plate .nj-plate-build{ font-size:1.9rem; min-height:2.3rem; letter-spacing:1px; }
   .nj-plate .nj-plate-name{ font-size:.9rem; font-weight:700; }
+  .tc-pixel-wrap{ max-width:680px; margin:12px auto 0; border:4px solid #2b2f55; background:#1b2148;
+    box-shadow:0 8px 0 rgba(43,47,85,.25); overflow:hidden; }
+  .tc-pixel-canvas{ display:block; width:100%; aspect-ratio:2/1; image-rendering:pixelated; background:#2a1f3d; }
+  .tc-interact{ display:flex; gap:8px; justify-content:center; padding:8px; background:#101735; }
+  .tc-interact button{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:900;
+    background:#fff8e7; color:#25213a; border:3px solid #25213a; box-shadow:0 3px 0 #25213a; padding:8px 12px; cursor:pointer; }
   .nj-unlock{ border:2px dashed #d4a24e; background:#fff3d6; color:#6b4e12; border-radius:12px;
     padding:8px 12px; margin:10px 0; font-weight:700; text-align:center; }
   .nj-kitchen-row{ display:flex; gap:8px; justify-content:center; margin-top:10px; flex-wrap:wrap; }
@@ -3419,7 +3425,7 @@
         <button class="game-menu-card" type="button" data-open-game="screenTacosCafe">
           <span class="game-menu-icon" aria-hidden="true">🌮</span>
           <span class="game-menu-title">Tacos y café: atiende el local <span class="badge-nuevo">¡NUEVO!</span></span>
-          <span class="game-menu-desc">Sirve tacos y cafés a tus clientes antes de que se impacienten, mi amor. ¡A trabajar!</span>
+          <span class="game-menu-desc">Nuestro local pixel, mi amor: atiende detrás del mostrador con Hagot, sirve tacos y cafés antes de que los clientes se impacienten.</span>
           <span class="game-menu-play">Servir ♥</span>
         </button>
         <button class="game-menu-card" type="button" data-open-game="screenBebidaPerfecta">
@@ -3736,7 +3742,7 @@
         <button class="map-entry sub" type="button" data-open-game="screenAdvMini24"><span><span class="map-entry-name">Día 24 · ¡Nochebuena!</span><span class="map-entry-desc">Hoy se completa todo en tu calendario.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenDinoAmor"><span><span class="map-entry-name">El reno enamorado</span><span class="map-entry-desc">Corre y salta los regalos y los pinos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenPastel"><span><span class="map-entry-name">Decora nuestro pastel</span><span class="map-entry-desc">Elige base, betún, decoraciones y vela.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
-        <button class="map-entry sub" type="button" data-open-game="screenTacosCafe"><span><span class="map-entry-name">Tacos y café: atiende el local</span><span class="map-entry-desc">Sirve tacos y cafés a tus clientes.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenTacosCafe"><span><span class="map-entry-name">Tacos y café: atiende el local</span><span class="map-entry-desc">Nuestro local pixel: atiende detrás del mostrador y sirve tacos y cafés.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenBebidaPerfecta"><span><span class="map-entry-name">La bebida perfecta para Naomi</span><span class="map-entry-desc">Combina ingredientes hasta dar con su favorita.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenMemoriaSabores"><span><span class="map-entry-name">Memoria de sabores</span><span class="map-entry-desc">Encuentra las 8 parejitas de sabores.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenAtrapaEstrella"><span><span class="map-entry-name">Fruta ninja</span><span class="map-entry-desc">Rebana las frutas que vuelan y esquiva las bombas: 30 segundos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
@@ -7379,7 +7385,10 @@
               <button class="px-ctl" id="pxRight" type="button" aria-label="Mover a la derecha">▶</button>
               <button class="px-ctl" id="pxJump" type="button" aria-label="Saltar">⤒</button>
             </div>
-            <button class="px-ctl" id="pxAttack" type="button">♥ Atacar</button>
+            <div class="px-pad">
+              <button class="px-ctl" id="pxInteract" type="button">♥ Abrazar</button>
+              <button class="px-ctl" id="pxAttack" type="button">♥ Atacar</button>
+            </div>
           </div>
         </div>
         <div class="px-dialogue" id="pxDialogue">
@@ -7448,6 +7457,13 @@
         <p class="nj-order" id="tcOrder">Toca «¡A trabajar!» para abrir el local, mi amor.</p>
         <div class="nj-patience" aria-hidden="true"><i id="tcPatience"></i></div>
         <p class="nj-msg" id="tcMsg" role="status"></p>
+      </div>
+      <div class="tc-pixel-wrap">
+        <canvas class="tc-pixel-canvas" id="tcCanvas" width="720" height="360" aria-label="Naomi y Hagot atendiendo detrás del mostrador de su local pixel de tacos y café"></canvas>
+        <div class="tc-interact">
+          <button type="button" id="tcHugBtn">🤗 Abrazarse detrás del mostrador</button>
+          <button type="button" id="tcKissBtn">💋 Besito</button>
+        </div>
       </div>
       <div class="nj-unlock" id="tcUnlock" hidden></div>
       <div class="nj-kitchen" id="tcKitchen">
@@ -16528,6 +16544,91 @@ if(!NJ) return;
   var faces=['🙂','😊','😋','🤠','😄','🥰'];
   var PATIENCE=26;
   var cur=null, build=[], coins=0, served=0, lives=3, timeLeft=120, patience=PATIENCE, run=false, tickT=null, unlockT=null;
+  /* Local pixel: Naomi y Hagot detrás del mostrador */
+  var tcCanvas=NJ.el('tcCanvas'), tcCtx=tcCanvas ? tcCanvas.getContext('2d') : null;
+  var workerX=300, workerTargetX=300, tcServeUntil=0, tcHugUntil=0, tcKissUntil=0, tcShakeUntil=0;
+  var stationX={trompo:150,parrilla:330,cafetera:540,tortilla:230,taza:470,queso:300,pina:190,cilantro:360,limon:400,'salsa-roja':430,'salsa-verde':455,leche:500,espuma:545,chocolate:575};
+  function tcRect(x,y,w,h,c){ tcCtx.fillStyle=c; tcCtx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h)); }
+  function tcHeart(x,y,s,c){ tcRect(x+s,y,s,s,c); tcRect(x+3*s,y,s,s,c); tcRect(x,y+s,5*s,s,c); tcRect(x+s,y+2*s,3*s,s,c); tcRect(x+2*s,y+3*s,s,s,c); }
+  function tcCharacter(x,y,t,isNaomi){
+    var bob=Math.round(Math.sin(t/190+(isNaomi?1:0))*3); y+=bob;
+    if(isNaomi){
+      tcRect(x+6,y+14,44,62,'#5b3427'); tcRect(x+14,y+12,30,32,'#f2b98a');
+      tcRect(x+10,y+4,38,12,'#ffffff'); tcRect(x+16,y-4,26,10,'#d62839');
+      tcRect(x+20,y+26,4,6,'#25213a'); tcRect(x+35,y+26,4,6,'#25213a'); tcRect(x+25,y+37,10,3,'#b4234d');
+      tcRect(x+15,y+44,28,34,'#e63950'); tcRect(x+11,y+52,36,26,'#ffffff');
+      tcRect(x+4,y+46,9,26,'#f2b98a'); tcRect(x+45,y+46,9,26,'#f2b98a');
+    } else {
+      tcRect(x+13,y+10,32,34,'#e8a878'); tcRect(x+9,y+2,40,14,'#2d211c');
+      tcRect(x+9,y+8,40,8,'#ffffff'); tcRect(x+15,y-4,28,12,'#ffffff');
+      tcRect(x+20,y+26,4,6,'#25213a'); tcRect(x+35,y+26,4,6,'#25213a'); tcRect(x+25,y+37,10,3,'#8c4a32');
+      tcRect(x+14,y+44,30,34,'#2f6fbb'); tcRect(x+11,y+52,36,26,'#ffffff');
+      tcRect(x+4,y+46,9,26,'#e8a878'); tcRect(x+45,y+46,9,26,'#e8a878');
+    }
+  }
+  function tcDraw(t){
+    if(!tcCtx) return;
+    var screen=NJ.el('screenTacosCafe');
+    if(screen && screen.classList.contains('active')){
+      workerX += (workerTargetX-workerX)*0.08;
+      var shake=Date.now()<tcShakeUntil ? Math.sin(t/35)*4 : 0;
+      tcCtx.save(); tcCtx.translate(shake,0);
+      tcRect(0,0,720,360,'#2a1f3d');
+      tcRect(0,54,720,190,'#f4d8a8');
+      for(var i=0;i<12;i++) tcRect(i*62,54,30,190,i%2?'#eec27f':'#f4d8a8');
+      tcRect(0,0,720,58,'#d62839');
+      for(var a=0;a<12;a++) tcRect(a*62,50,34,22,a%2?'#ffffff':'#ffd166');
+      tcCtx.textAlign='center'; tcCtx.font='900 27px monospace'; tcCtx.fillStyle='#ffffff';
+      tcCtx.fillText('🌮 TACOS Y CAFÉ DE NAOMI Y HAGOT ☕',360,38);
+      /* Menú y estaciones */
+      tcRect(34,76,112,76,'#25213a'); tcCtx.font='900 15px monospace'; tcCtx.fillStyle='#ffd166';
+      tcCtx.fillText('MENÚ',90,98); tcCtx.fillStyle='#ffffff'; tcCtx.font='700 13px monospace';
+      tcCtx.fillText('Pastor $12',90,120); tcCtx.fillText('Latte $9',90,140);
+      tcRect(168,92,16,104,'#8c5a3c'); tcRect(142,104,68,76,'#b5533c'); tcRect(154,92,44,18,'#e76f51');
+      tcCtx.fillStyle='#25213a'; tcCtx.font='900 14px monospace'; tcCtx.fillText('TROMPO',176,214);
+      tcRect(286,168,112,34,'#343a40'); tcRect(296,150,92,20,'#6c757d');
+      for(var f=0;f<5;f++) tcRect(306+f*18,132+Math.sin(t/120+f)*4,10,22,f%2?'#ff8c42':'#ffd166');
+      tcCtx.fillStyle='#25213a'; tcCtx.fillText('PARRILLA',342,214);
+      tcRect(500,112,82,82,'#4a4e69'); tcRect(518,132,46,34,'#7bdff2'); tcRect(532,176,18,18,'#25213a');
+      tcCtx.fillStyle='#25213a'; tcCtx.fillText('CAFÉ',541,214);
+      for(var st=0;st<3;st++){ tcCtx.globalAlpha=.55+.45*Math.sin(t/300+st); tcRect(528+st*16,88-Math.sin(t/260+st)*6,7,18,'#ffffff'); }
+      tcCtx.globalAlpha=1;
+      /* Naomi y Hagot detrás del mostrador */
+      var close=Date.now()<tcHugUntil || Date.now()<tcKissUntil;
+      var hx=close?318:workerX, nx=close?378:workerX+92;
+      tcCharacter(hx,142,t,false); tcCharacter(nx,142,t,true);
+      if(close) tcHeart(352,128+Math.sin(t/180)*5,7,'#ff5d8f');
+      /* Mostrador */
+      tcRect(42,238,636,26,'#8c5a3c'); tcRect(42,264,636,76,'#6b3f2a');
+      for(var p=0;p<8;p++) tcRect(66+p*78,278,54,42,'#7c4a3a');
+      var trayColors=['#f7ead2','#e76f51','#ffd166','#58b368','#d62839','#7bdff2','#ffffff','#8c5a3c'];
+      trayColors.forEach(function(c,idx){ tcRect(74+idx*78,246,42,14,c); });
+      tcCtx.font='900 17px monospace'; tcCtx.fillStyle='#ffe8a3';
+      tcCtx.fillText('NUESTRO LOCAL ♥',360,322);
+      /* Plato en preparación */
+      tcCtx.font='26px monospace'; tcCtx.fillStyle='#ffffff';
+      tcCtx.fillText(build.length ? build.map(function(s){ return STEP_INFO[s].e; }).join(' ') : '🍽️',360,236);
+      /* Cliente enfrente */
+      var cx=92, cy=252+Math.sin(t/240)*3;
+      tcCtx.font='54px monospace'; tcCtx.fillText(faceEl.textContent || '🙂',cx,cy+42);
+      tcRect(28,150,190,58,'#ffffff'); tcRect(88,204,22,18,'#ffffff');
+      tcCtx.font='900 15px monospace'; tcCtx.fillStyle='#25213a';
+      tcCtx.fillText(cur ? cur.short : '¡A trabajar!',123,176);
+      tcCtx.font='700 12px monospace'; tcCtx.fillText(run ? '¡Por favor!' : 'Local cerrado',123,196);
+      if(Date.now()<tcServeUntil){
+        var pp=1-(tcServeUntil-Date.now())/900;
+        tcCtx.font='34px monospace'; tcCtx.fillText('🌮',360-pp*230,232-pp*18);
+        tcHeart(118,214-Math.sin(pp*Math.PI)*24,6,'#ff5d8f');
+      }
+      tcCtx.restore(); tcCtx.textAlign='left';
+    }
+    requestAnimationFrame(tcDraw);
+  }
+  if(tcCtx) requestAnimationFrame(tcDraw);
+  var tcHugBtn=NJ.el('tcHugBtn'), tcKissBtn=NJ.el('tcKissBtn');
+  if(tcHugBtn) tcHugBtn.addEventListener('click',function(){ tcHugUntil=Date.now()+1800; msg.textContent='Hagot y Naomi se abrazan detrás del mostrador. ♥'; });
+  if(tcKissBtn) tcKissBtn.addEventListener('click',function(){ tcKissUntil=Date.now()+1800; msg.textContent='¡Besito en nuestro local! 💋'; });
+
   function pool(){
     return DISHES.filter(function(d){ return !d.unlock || served>=d.unlock; });
   }
@@ -16575,9 +16676,11 @@ if(!NJ) return;
       var step=b.getAttribute('data-step');
       var expected=cur.steps[build.length];
       if(step===expected){
+        workerTargetX=stationX[step]||300;
         build.push(step); plate();
         msg.textContent = build.length>=cur.steps.length ? '¡Ya quedó, mi amor! Toca «¡Servir!» para entregarlo. 🛎️' : 'Eso, mi vida: ahora sigue '+STEP_INFO[cur.steps[build.length]].n+'.';
       } else {
+        tcShakeUntil=Date.now()+350;
         msg.textContent='Eso todavía no, mi amor: primero va '+STEP_INFO[expected].n+'. ¡Tú puedes!';
       }
     });
@@ -16588,6 +16691,7 @@ if(!NJ) return;
       msg.textContent='Todavía no está listo, mi amor: falta '+STEP_INFO[cur.steps[build.length]].n+'.';
       return;
     }
+    tcServeUntil=Date.now()+900; workerTargetX=250;
     coins+=cur.price; served++;
     NJ.el('tcServed').textContent=served; NJ.el('tcCoins').textContent=coins;
     var justUnlocked=null;
@@ -18221,6 +18325,16 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   document.getElementById('pxLeft').addEventListener('click', function(){ playerOffset = Math.max(-130, playerOffset - 28); beep(440,0,.06); });
   document.getElementById('pxRight').addEventListener('click', function(){ playerOffset = Math.min(90, playerOffset + 28); beep(520,0,.06); });
   document.getElementById('pxJump').addEventListener('click', function(){ jumpStart = Date.now(); beep(740,0,.09); });
+  document.getElementById('pxInteract').addEventListener('click', function(){
+    if(mode === 'free'){ interactFree(); return; }
+    var acts = ['hug','kiss','dance','talk'];
+    freeAnim = acts[Math.floor(Math.random() * acts.length)];
+    freeAnimUntil = Date.now() + 1800;
+    goodSound(); makeBurst(360,235,26);
+    feedbackEl.textContent = freeAnim === 'hug' ? 'Hagot y Naomi se abrazan en medio del nivel. ♥' :
+      freeAnim === 'kiss' ? '¡Besito pixel en pleno nivel! 💋' :
+      freeAnim === 'dance' ? '¡A bailar juntitos, aunque haya enemigo! ♪' : 'Platican y se ríen juntitos. ♥';
+  });
   document.getElementById('pxAttack').addEventListener('click', function(){
     if(mode === 'free'){ interactFree(); return; }
     if(enemyName && !enemyDead){ projectile = {start:Date.now()}; beep(980,0,.1); makeBurst(430,245,10); }
@@ -18666,8 +18780,8 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     drawFreeProps(t);
     drawEnemy(t);
     var jump = jumpStart && Date.now() - jumpStart < 520 ? Math.sin((Date.now()-jumpStart)/520*Math.PI) * 52 : 0;
-    var close = mode==='done' || (mode==='free' && (freeAnim==='hug' || freeAnim==='kiss') && Date.now() < freeAnimUntil);
-    if(mode==='free' && freeAnim==='dance' && Date.now() < freeAnimUntil) jump = Math.abs(Math.sin(t/150)) * 26;
+    var close = mode==='done' || ((freeAnim==='hug' || freeAnim==='kiss') && Date.now() < freeAnimUntil);
+    if(freeAnim==='dance' && Date.now() < freeAnimUntil) jump = Math.abs(Math.sin(t/150)) * 26;
     var hx = (close ? 292 : 258) + playerOffset, nx = (close ? 366 : 392) + playerOffset;
     drawCharacter(hx,362-jump,t,false); drawCharacter(nx,362-jump,t,true);
     if(projectile){
@@ -18681,6 +18795,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
       if(ep>=1) enemyProjectile=null;
     }
     heart(348,252+Math.sin(t/280)*5,6,'#ff5d8f');
+    if(freeAnim && Date.now() < freeAnimUntil) heart(348,205+Math.sin(t/180)*6,7,'#ff5d8f');
     burst = burst.filter(function(p){ return p.life>0; });
     burst.forEach(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=.12; p.life--; rect(p.x,p.y,p.s,p.s,p.c); });
     confetti.forEach(function(p){ p.y+=p.vy; p.x+=p.vx+Math.sin(t/300+p.r); if(p.y>H+20)p.y=-20; rect(p.x,p.y,p.s,p.s*.6,p.c); });

@@ -18187,6 +18187,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   var enemyName = '', enemyHp = 0, enemyMax = 1, enemyHitUntil = 0, enemyDead = false;
   var projectile = null, enemyProjectile = null, playerOffset = 0, jumpStart = 0, lives = 3, lastProgress = '';
   var attackUnlocked = false, shield = 0, heldObject = null, groundObjects = [], throwProjectile = null, lastAttackAt = 0, lastThrowAt = 0;
+  var fallenMonsters = [], walkingToNext = false, walkTargetOffset = 0, pendingPhase = null;
   var waves = [], waveIndex = 0, waveHp = 10, waveClearedHook = null;
   var sceneObjects = {
     0:[['🛞','Llanta'],['🐕','Perro'],['🗑','Bote'],['🧱','Ladrillo'],['📰','Periódico'],['🚲','Bicicleta']],
@@ -18202,8 +18203,21 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     for(var k = 0; k < 5; k++){ var it = list[(start + k) % list.length]; out.push({emoji:it[0], label:it[1], x:xs[k]}); }
     return out;
   }
-  function setWaves(list, hp){ waves = list.slice(); waveIndex = 0; waveHp = hp || 10; }
-  function spawnWave(){ setEnemy(waves[waveIndex], waveHp); attackUnlocked = true; refreshHud(); }
+  function setWaves(list, hp){ waves = list.slice(); waveIndex = 0; waveHp = hp || 10; fallenMonsters = []; walkingToNext = false; pendingPhase = null; }
+  function spawnWave(phase){
+    if(enemyDead && enemyName){
+      var deadName = enemyName;
+      setEnemy('', 0);
+      walkingToNext = true; walkTargetOffset = Math.min(playerOffset + 85, 90);
+      pendingPhase = phase || null;
+      showDialogue('¡Victoria!', '¡' + deadName + ' cayó al suelo! Hagot y Naomi siguen caminando hacia el siguiente monstruo…', function(){});
+      ['pxAttack','pxGrab','pxThrow','pxInteract','pxKiss','pxLeft','pxRight','pxJump'].forEach(function(id){ var b = document.getElementById(id); if(b) b.disabled = true; });
+      return;
+    }
+    setEnemy(waves[waveIndex], waveHp); attackUnlocked = true; refreshHud();
+    ['pxAttack','pxGrab','pxThrow','pxInteract','pxKiss','pxLeft','pxRight','pxJump'].forEach(function(id){ var b = document.getElementById(id); if(b) b.disabled = false; });
+    if(pendingPhase){ var ph = pendingPhase; pendingPhase = null; if(ph) ph(); }
+  }
   function refreshHud(){
     levelEl.textContent = lastProgress + (enemyName ? ' · ' + enemyName + ' HP ' + Math.max(enemyHp,0) + '/' + enemyMax + (waves.length > 1 ? ' · Ola ' + (waveIndex + 1) + '/' + waves.length : '') : '');
     heartsEl.textContent = '♥ ' + hearts + ' · Vidas ' + '♥'.repeat(Math.max(lives,0)) + (shield > 0 ? ' · 🛡 ' + shield : '') + (heldObject ? ' · ' + heldObject.emoji + ' ' + heldObject.label : '');
@@ -18336,7 +18350,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     projectile = {start:Date.now()};
     setTimeout(function(){
       enemyHp = Math.max(0, enemyHp - amount); enemyHitUntil = Date.now() + 450; makeBurst(540,230,30);
-      if(enemyHp <= 0) enemyDead = true;
+      if(enemyHp <= 0 && !enemyDead){ enemyDead = true; fallenMonsters.push({name: enemyName, x: 505 + (fallenMonsters.length % 3) * 30}); }
       refreshHud();
       if(enemyHp > 0 && !enemyDead && enemyName) maybeCounter();
       if(done) setTimeout(done, 420);
@@ -18474,7 +18488,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   }
 
   function intro(){
-    mode = 'intro'; scene = 0; hearts = 0; bossHp = 10; levelIndex = 0; confetti = []; lives = 3; playerOffset = 0; waves = []; waveIndex = 0; waveClearedHook = null; setEnemy('',0); document.getElementById('pxAttack').textContent = '♥ Atacar';
+    mode = 'intro'; scene = 0; hearts = 0; bossHp = 10; levelIndex = 0; confetti = []; lives = 3; playerOffset = 0; waves = []; waveIndex = 0; waveClearedHook = null; fallenMonsters = []; walkingToNext = false; pendingPhase = null; setEnemy('',0); document.getElementById('pxAttack').textContent = '♥ Atacar';
     setProgress('★ LA AVENTURA ★');
     showDialogue('Hagot', 'Hola, Naomi. Este juego existe solo una vez en el mundo.\nElige tu aventura, mi amor:', function(){
       optionsEl.appendChild(optionButton('♥ Nuestra historia · 5 niveles', function(){ startStory(0); }));
@@ -18496,7 +18510,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     setWaves([storyNames[i], storyNames[(i + 1) % 5]], 10);
     setEnemy(waves[0], 10);
     function storyWaveCleared(){
-      if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(); storyAttackPhase(); return; }
+      if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(storyAttackPhase); return; }
       showDialogue('Hagot', lv.feedback, function(){
         optionsEl.appendChild(optionButton(i + 1 < storyLevels.length ? 'Siguiente nivel ▶' : '¡Al jefe final! ▶', function(){
           if(i + 1 < storyLevels.length) startStory(i + 1); else startBoss();
@@ -18543,7 +18557,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     setWaves(['La Rutina','La Distancia'], 10);
     setEnemy(waves[0], 10); attackUnlocked = true; setProgress('JEFE FINAL · LA RUTINA');
     function bossWaveCleared(){
-      if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(); bossPhase(); return; }
+      if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(bossPhase); return; }
       setTimeout(finalQuestion, 500);
     }
     function bossPhase(){
@@ -18620,7 +18634,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
       });
     }
     function campaignWaveCleared(){
-      if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(); attackPhase(); return; }
+      if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(attackPhase); return; }
       scriptureWin();
     }
     waveClearedHook = campaignWaveCleared;
@@ -18686,7 +18700,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
       });
     }
     function specialWaveCleared(){
-      if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(); attackPhase(); return; }
+      if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(attackPhase); return; }
       scriptureWin();
     }
     waveClearedHook = specialWaveCleared;
@@ -18870,7 +18884,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     freeFightPhase();
   }
   function freeFightWaveCleared(){
-    if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(); freeFightPhase(); return; }
+    if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(freeFightPhase); return; }
     setEnemy('',0);
     showDialogue('¡Victoria!', '¡Vencieron a los 3 monstruos de ' + freeFightSceneNames[scene] + '! Naomi y Hagot pelean juntos y nadie los separa. ♥', function(){
       optionsEl.appendChild(optionButton('⚔ Pelear en otro escenario', freeFightScenes));
@@ -18927,6 +18941,23 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
       rect(x+20+step*3,y+90,12,20,'#26324f'); rect(x+40-step*3,y+90,12,20,'#26324f');
       rect(x+16+step*3,y+108,18,6,'#171717'); rect(x+38-step*3,y+108,18,6,'#171717');
     }
+  }
+  function drawFallenMonsters(){
+    if(!fallenMonsters.length) return;
+    if(mode === 'free' || mode === 'intro' || mode === 'final') return;
+    fallenMonsters.forEach(function(fb){
+      ctx.save(); ctx.globalAlpha = .9; ctx.translate(fb.x, 356); ctx.scale(1, .5); ctx.translate(-70, -108);
+      rect(28,34,84,74,'#9a8ab8'); rect(12,52,116,54,'#9a8ab8');
+      rect(22,12,18,34,'#ffd166'); rect(100,12,18,34,'#ffd166');
+      ctx.strokeStyle='#ffffff'; ctx.lineWidth=4;
+      ctx.beginPath(); ctx.moveTo(42,58); ctx.lineTo(56,72); ctx.moveTo(56,58); ctx.lineTo(42,72); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(86,58); ctx.lineTo(100,72); ctx.moveTo(100,58); ctx.lineTo(86,72); ctx.stroke();
+      rect(52,88,38,7,'#17122b');
+      ctx.restore();
+      ctx.strokeStyle='rgba(255,209,102,.7)'; ctx.lineWidth=3; ctx.beginPath(); ctx.ellipse(fb.x, 352, 64, 10, 0, 0, 7); ctx.stroke();
+      ctx.textAlign='center'; ctx.font='900 15px monospace'; ctx.fillStyle='#ffd166';
+      ctx.fillText(fb.name.toUpperCase(), fb.x, 296); ctx.textAlign='left';
+    });
   }
   function drawEnemy(t){
     if(!enemyName) return;
@@ -19237,6 +19268,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     if(!place) drawScenarioDecor(t);
     drawFreeProps(t);
     drawEnemy(t);
+    drawFallenMonsters();
     if(mode !== 'free'){
       groundObjects.forEach(function(o){
         ctx.font = '30px monospace'; ctx.textAlign = 'center'; ctx.fillText(o.emoji, o.x, 330); ctx.textAlign = 'left';
@@ -19256,6 +19288,10 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     var jump = jumpStart && Date.now() - jumpStart < 520 ? Math.sin((Date.now()-jumpStart)/520*Math.PI) * 52 : 0;
     var close = mode==='done' || ((freeAnim==='hug' || freeAnim==='kiss') && Date.now() < freeAnimUntil);
     if(freeAnim==='dance' && Date.now() < freeAnimUntil) jump = Math.abs(Math.sin(t/150)) * 26;
+    if(walkingToNext){
+      playerOffset += 1.8;
+      if(playerOffset >= walkTargetOffset){ walkingToNext = false; spawnWave(); }
+    }
     var apart = (mode === 'story' && levelIndex === 2) || (mode === 'free' && free.place === 'distancia') || (mode === 'freeFight' && scene === 2) || ((mode === 'campaign' || mode === 'special') && scene === 2) || (place && place.apart);
     var hx = Math.max(10, (close ? 292 : (apart ? 120 : 258)) + playerOffset), nx = Math.min(640, (close ? 366 : (apart ? 540 : 392)) + playerOffset);
     drawCharacter(hx,362-jump,t,false); drawCharacter(nx,362-jump,t,true);

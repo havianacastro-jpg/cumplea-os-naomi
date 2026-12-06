@@ -18179,26 +18179,27 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   var dialogueEl = document.getElementById('pxDialogue');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W = 720, H = 420;
-  var scene = 0, hearts = 0, bossHp = 3, mode = 'intro', levelIndex = 0;
+  var scene = 0, hearts = 0, bossHp = 10, mode = 'intro', levelIndex = 0;
   var confetti = [], burst = [], audioCtx = null, typeTimer = null, fullText = '', typing = false, typeDone = null;
   var enemyName = '', enemyHp = 0, enemyMax = 1, enemyHitUntil = 0, enemyDead = false;
   var projectile = null, enemyProjectile = null, playerOffset = 0, jumpStart = 0, lives = 3, lastProgress = '';
   var attackUnlocked = false, shield = 0, heldObject = null, groundObjects = [], throwProjectile = null, lastAttackAt = 0, lastThrowAt = 0;
-  var waves = [], waveIndex = 0, waveHp = 3, waveClearedHook = null;
+  var waves = [], waveIndex = 0, waveHp = 10, waveClearedHook = null;
   var sceneObjects = {
-    0:[['🛞','Llanta'],['🐕','Perro'],['🗑','Bote de basura'],['🧱','Ladrillo'],['📰','Periódico'],['🚲','Bicicleta']],
-    1:[['🏀','Pelota de básquetbol'],['👟','Tenis'],['🧢','Gorra'],['🥤','Vaso'],['🎒','Mochila'],['🏀','Pelota']],
-    2:[['💌','Carta'],['📱','Celular'],['🧳','Maleta'],['🗺','Mapa'],['📖','Escritura'],['💌','Carta de amor']],
-    3:[['☂','Paraguas'],['🍿','Palomitas'],['🎟','Boleto de cine'],['🧥','Chamarra'],['🌂','Sombrilla'],['🍿','Palomitas']],
+    0:[['🛞','Llanta'],['🐕','Perro'],['🗑','Bote'],['🧱','Ladrillo'],['📰','Periódico'],['🚲','Bicicleta']],
+    1:[['🏀','Pelota'],['👟','Tenis'],['🧢','Gorra'],['🥤','Vaso'],['🎒','Mochila'],['🏀','Pelota']],
+    2:[['💌','Carta'],['📱','Celular'],['🧳','Maleta'],['🗺','Mapa'],['📖','Escritura'],['💌','Carta']],
+    3:[['☂','Paraguas'],['🍿','Palomitas'],['🎟','Boleto'],['🧥','Chamarra'],['🌂','Sombrilla'],['🍿','Palomitas']],
     4:[['🪑','Silla'],['🌹','Rosa'],['🕯','Vela'],['💍','Anillo'],['🍰','Pastel'],['🛋','Sillón']],
     5:[['🛡','Escudo'],['⏰','Reloj'],['🔦','Linterna'],['📖','Escritura'],['🪑','Silla'],['☂','Paraguas']]
   };
   function objectsForScene(sc, seed){
     var list = sceneObjects[sc] || sceneObjects[0];
-    var a = list[(seed * 2) % list.length], b = list[(seed * 2 + 1) % list.length];
-    return [{emoji:a[0],label:a[1],x:170},{emoji:b[0],label:b[1],x:560}];
+    var xs = [120, 230, 340, 450, 560], out = [], start = (seed * 5) % list.length;
+    for(var k = 0; k < 5; k++){ var it = list[(start + k) % list.length]; out.push({emoji:it[0], label:it[1], x:xs[k]}); }
+    return out;
   }
-  function setWaves(list, hp){ waves = list.slice(); waveIndex = 0; waveHp = hp || 3; }
+  function setWaves(list, hp){ waves = list.slice(); waveIndex = 0; waveHp = hp || 10; }
   function spawnWave(){ setEnemy(waves[waveIndex], waveHp); attackUnlocked = true; refreshHud(); }
   function refreshHud(){
     levelEl.textContent = lastProgress + (enemyName ? ' · ' + enemyName + ' HP ' + Math.max(enemyHp,0) + '/' + enemyMax + (waves.length > 1 ? ' · Ola ' + (waveIndex + 1) + '/' + waves.length : '') : '');
@@ -18335,6 +18336,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
       enemyHp = Math.max(minHp, enemyHp - amount); enemyHitUntil = Date.now() + 450; makeBurst(540,230,30);
       if(enemyHp <= 0) enemyDead = true;
       refreshHud();
+      if(enemyHp > 0 && !enemyDead && enemyName) maybeCounter();
       if(done) setTimeout(done, 420);
     }, 430);
   }
@@ -18399,6 +18401,19 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     if(lives <= 0){ lives = 3; feedbackEl.textContent = '¡El mal los tumbó, pero Cristo los levanta! Vidas restauradas. ♥'; }
     setProgress(lastProgress);
   }
+  var counterPending = false;
+  function maybeCounter(){
+    if(counterPending) return;
+    if(Math.random() >= 0.5) return;
+    counterPending = true;
+    var n = enemyName;
+    setTimeout(function(){
+      counterPending = false;
+      if(!enemyName || enemyName !== n || enemyHp <= 0 || enemyDead || mode === 'free' || mode === 'done' || mode === 'final' || mode === 'intro') return;
+      feedbackEl.textContent = '¡' + enemyName + ' contraataca! ⚔';
+      enemyAttack();
+    }, 900);
+  }
   function typeText(text, done){
     fullText = text; typing = true; typeDone = done || null;
     if(typeTimer) clearInterval(typeTimer);
@@ -18453,7 +18468,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   }
 
   function intro(){
-    mode = 'intro'; scene = 0; hearts = 0; bossHp = 3; levelIndex = 0; confetti = []; lives = 3; playerOffset = 0; waves = []; waveIndex = 0; waveClearedHook = null; setEnemy('',0); document.getElementById('pxAttack').textContent = '♥ Atacar';
+    mode = 'intro'; scene = 0; hearts = 0; bossHp = 10; levelIndex = 0; confetti = []; lives = 3; playerOffset = 0; waves = []; waveIndex = 0; waveClearedHook = null; setEnemy('',0); document.getElementById('pxAttack').textContent = '♥ Atacar';
     setProgress('★ LA AVENTURA ★');
     showDialogue('Hagot', 'Hola, Naomi. Este juego existe solo una vez en el mundo.\nElige tu aventura, mi amor:', function(){
       optionsEl.appendChild(optionButton('♥ Nuestra historia · 5 niveles', function(){ startStory(0); }));
@@ -18472,8 +18487,8 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     levelIndex = i;
     var lv = storyLevels[i]; scene = lv.scene; mode = 'story';
     var storyNames = ['Timidez','Distracción','Distancia','Duda','Miedo'];
-    setWaves([storyNames[i], storyNames[(i + 1) % 5]], 3);
-    setEnemy(waves[0], 3);
+    setWaves([storyNames[i], storyNames[(i + 1) % 5]], 10);
+    setEnemy(waves[0], 10);
     function storyWaveCleared(){
       if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(); storyAttackPhase(); return; }
       showDialogue('Hagot', lv.feedback, function(){
@@ -18484,7 +18499,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
       });
     }
     function storyAttackPhase(){
-      showDialogue('¡A luchar juntos!', 'La respuesta correcta cargó su poder. Ahora ataquen a ' + enemyName + ' hasta vencerlo. HP: ' + enemyHp, function(){
+      showDialogue('¡A luchar juntos!', 'La respuesta correcta cargó su poder. Ahora ataquen a ' + enemyName + ' hasta vencerlo. HP: ' + enemyHp + '. ¡También contraataca! Protéjanse con ♥ Abrazar o 💋 Besar.', function(){
         monsterAttacks(null, enemyName).forEach(function(atk){
           optionsEl.appendChild(optionButton(atk.label, function(){
             if(atk.isThrow){ throwObject(function(){ if(enemyHp <= 0) storyWaveCleared(); }); return; }
@@ -18519,15 +18534,15 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     });
   }
   function startBoss(){
-    mode = 'boss'; scene = 5; bossHp = 5;
-    setWaves(['La Rutina','La Distancia'], 5);
-    setEnemy(waves[0], 5); attackUnlocked = true; setProgress('JEFE FINAL · LA RUTINA');
+    mode = 'boss'; scene = 5; bossHp = 10;
+    setWaves(['La Rutina','La Distancia'], 10);
+    setEnemy(waves[0], 10); attackUnlocked = true; setProgress('JEFE FINAL · LA RUTINA');
     function bossWaveCleared(){
       if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(); bossPhase(); return; }
       setTimeout(finalQuestion, 500);
     }
     function bossPhase(){
-      showDialogue('Jefe final', '¡Apareció ' + enemyName + '!\nJuntos derrotan todo lo que se ponga enfrente.', function(){
+      showDialogue('Jefe final', '¡Apareció ' + enemyName + '! Tiene 10 HP y también ataca.\nJuntos derrotan todo lo que se ponga enfrente.', function(){
         monsterAttacks(null, enemyName).forEach(function(atk){
           optionsEl.appendChild(optionButton(atk.label, function(){
             if(atk.isThrow){ throwObject(function(){ if(enemyHp <= 0) bossWaveCleared(); }); return; }
@@ -18579,13 +18594,13 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     var lv = campaignLevel(n), p = lv.principle;
     mode = 'campaign'; levelIndex = n;
     scene = lv.boss ? 5 : (n === 100 ? 4 : Math.floor((n - 1) / 10) % 5);
-    bossHp = lv.boss ? 5 : 3;
+    bossHp = 10;
     setWaves(lv.boss ? ['La Rutina','La Distancia', antiNames[(n + 1) % 20]] : [antiNames[(n - 1) % 20], antiNames[n % 20], antiNames[(n + 1) % 20]], bossHp);
     setEnemy(waves[0], bossHp);
     setProgress(lv.title);
     var introText = lv.boss
-      ? '⚔ JEFE DEL NIVEL ' + n + ': ' + enemyName + ' quiere separar lo que Dios unió.\n' + lv.scenario + '\n\nElige tu ataque del Evangelio:'
-      : '⚔ Apareció ' + enemyName + ', el primero de 3 monstruos de este nivel.\n' + lv.scenario + '\n\n♥ Atacar baja su HP, 🖐 Agarrar toma un objeto del escenario y 🎯 Aventar hace 2 de daño. ♥ Abrazar y 💋 Besar ponen escudo. Elige el ataque del Evangelio:';
+      ? '⚔ JEFE DEL NIVEL ' + n + ': ' + enemyName + ' quiere separar lo que Dios unió. Tiene 10 HP y también ataca.\n' + lv.scenario + '\n\nElige tu ataque del Evangelio:'
+      : '⚔ Apareció ' + enemyName + ', el primero de 3 monstruos de este nivel. Tiene 10 HP y también ataca.\n' + lv.scenario + '\n\n♥ Atacar baja su HP, 🖐 Agarrar toma uno de los 5 objetos del escenario y 🎯 Aventar hace 2 de daño. ♥ Abrazar y 💋 Besar ponen escudo para protegerse. Elige el ataque del Evangelio:';
     function scriptureWin(){
       var msg = (lv.boss ? '¡Jefe vencido, mi amor! ⚔♥\n' : '¡Enemigo vencido, mi amor! ⚔♥\n') +
         '«' + p.quote + '»\n— ' + p.ref;
@@ -18604,7 +18619,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     }
     waveClearedHook = campaignWaveCleared;
     function attackPhase(){
-      showDialogue('¡A luchar juntos!', 'La respuesta correcta cargó su poder. Ahora ataquen a ' + enemyName + ' hasta vencerlo. HP: ' + enemyHp, function(){
+      showDialogue('¡A luchar juntos!', 'La respuesta correcta cargó su poder. Ahora ataquen a ' + enemyName + ' hasta vencerlo. HP: ' + enemyHp + '. ¡También contraataca! Protéjanse con ♥ Abrazar o 💋 Besar.', function(){
         monsterAttacks(p, enemyName).forEach(function(atk){
           optionsEl.appendChild(optionButton(atk.label, function(){
             if(atk.isThrow){ throwObject(function(){ if(enemyHp <= 0) campaignWaveCleared(); }); return; }
@@ -18626,7 +18641,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
             Array.prototype.forEach.call(optionsEl.children, function(b){ b.disabled = true; });
             saved.campaign = n >= 100 ? 100 : n + 1; saveProgress();
             attackUnlocked = true;
-            hitEnemy(1, function(){
+            hitEnemy(3, function(){
               if(enemyHp > 0) attackPhase(); else campaignWaveCleared();
             });
           } else {
@@ -18654,7 +18669,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     var sp = specials[i], p = principles[sp[2]];
     mode = 'special'; levelIndex = i;
     scene = (i === 4 || i === 6) ? 5 : i % 5;
-    bossHp = scene === 5 ? 5 : 3;
+    bossHp = 10;
     setWaves([antiNames[sp[2]], antiNames[(sp[2] + 1) % 20], antiNames[(sp[2] + 2) % 20]], bossHp);
     setEnemy(waves[0], bossHp);
     setProgress('ESPECIAL · ' + sp[0].toUpperCase());
@@ -18671,7 +18686,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     }
     waveClearedHook = specialWaveCleared;
     function attackPhase(){
-      showDialogue('¡A luchar juntos!', 'Ataquen a ' + enemyName + ' hasta vencerlo. HP: ' + enemyHp, function(){
+      showDialogue('¡A luchar juntos!', 'Ataquen a ' + enemyName + ' hasta vencerlo. HP: ' + enemyHp + '. ¡También contraataca! Protéjanse con ♥ Abrazar o 💋 Besar.', function(){
         monsterAttacks(p, enemyName).forEach(function(atk){
           optionsEl.appendChild(optionButton(atk.label, function(){
             if(atk.isThrow){ throwObject(function(){ if(enemyHp <= 0) specialWaveCleared(); }); return; }
@@ -18692,7 +18707,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
             if(saved.specials.indexOf(i) < 0){ saved.specials.push(i); saveProgress(); }
             Array.prototype.forEach.call(optionsEl.children, function(b){ b.disabled = true; });
             attackUnlocked = true;
-            hitEnemy(1, function(){
+            hitEnemy(3, function(){
               if(enemyHp > 0) attackPhase(); else specialWaveCleared();
             });
           } else {
@@ -18800,6 +18815,8 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
         add('🙏 Orar y meditar', function(){ freeAction('templo',0,2,{faith:15,love:6},'Sintieron paz y recordaron sus convenios eternos. 🙏'); });
         add('🤍 Servir a alguien', function(){ freeAction('servir',0,2,{faith:10,love:5,energy:-8},'Sirvieron a alguien y su corazón se llenó. 🤍'); });
       }
+      add('⚔ Pelear aquí', function(){ startFreeFight(scene); });
+      add('⚔ Elegir escenario para pelear', freeFightScenes);
       add('🗺 Ir a otro lugar…', freePlacesMenu);
       add('☰ Volver al menú del juego', intro);
     });
@@ -18811,6 +18828,52 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
         optionsEl.appendChild(optionButton('➜ ' + freePlaces[key].name, function(){ freeMenu(key); }));
       });
       optionsEl.appendChild(optionButton('☰ Volver al menú del juego', intro));
+    });
+  }
+
+  var freeFightSceneNames = {0:'La calle · Ciudad de noche',1:'Las canchas',2:'La distancia',3:'Cine y lluvia · Plaza Q',4:'La casa · La boda',5:'El templo'};
+  function freeFightScenes(){
+    mode = 'free'; setEnemy('',0); setProgress('⚔ ¿DÓNDE PELEAN?');
+    showDialogue('¡A pelear!', 'Elige el escenario donde Naomi y Hagot van a luchar. Cada escenario tiene sus propios objetos para agarrar y aventar:', function(){
+      [0,1,2,3,4,5].forEach(function(sc){
+        optionsEl.appendChild(optionButton('⚔ ' + freeFightSceneNames[sc], function(){ startFreeFight(sc); }));
+      });
+      optionsEl.appendChild(optionButton('🏠 Volver al modo libre', function(){ freeMenu(free.place); }));
+      optionsEl.appendChild(optionButton('☰ Volver al menú del juego', intro));
+    });
+  }
+  function startFreeFight(sc){
+    mode = 'freeFight'; scene = sc;
+    var pool = antiNames.slice(), names = [];
+    while(names.length < 3 && pool.length){ names.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]); }
+    setWaves(names, 10); setEnemy(waves[0], 10); attackUnlocked = true;
+    document.getElementById('pxAttack').textContent = '♥ Atacar';
+    setProgress('PELEA LIBRE · ' + freeFightSceneNames[sc].toUpperCase());
+    waveClearedHook = freeFightWaveCleared;
+    freeFightPhase();
+  }
+  function freeFightWaveCleared(){
+    if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(); freeFightPhase(); return; }
+    setEnemy('',0);
+    showDialogue('¡Victoria!', '¡Vencieron a los 3 monstruos de ' + freeFightSceneNames[scene] + '! Naomi y Hagot pelean juntos y nadie los separa. ♥', function(){
+      optionsEl.appendChild(optionButton('⚔ Pelear en otro escenario', freeFightScenes));
+      optionsEl.appendChild(optionButton('🏠 Volver al modo libre', function(){ freeMenu(free.place); }));
+      optionsEl.appendChild(optionButton('☰ Volver al menú del juego', intro));
+    });
+  }
+  function freeFightPhase(){
+    showDialogue('¡A luchar!', 'Apareció ' + enemyName + ' en ' + freeFightSceneNames[scene] + '. Tiene 10 HP y también contraataca: protéjanse con ♥ Abrazar o 💋 Besar. ¡A luchar!', function(){
+      monsterAttacks(null, enemyName).forEach(function(atk){
+        optionsEl.appendChild(optionButton(atk.label, function(){
+          if(atk.isThrow){ throwObject(function(){ if(enemyHp <= 0) freeFightWaveCleared(); }); return; }
+          hearts++; goodSound();
+          hitEnemy(atk.dmg, function(){
+            if(enemyHp <= 0) freeFightWaveCleared();
+            else feedbackEl.textContent = '¡Golpe certero! A ' + enemyName + ' le quedan ' + enemyHp + ' HP.';
+          });
+        }));
+      });
+      optionsEl.appendChild(optionButton('🏠 Volver al modo libre', function(){ freeMenu(free.place); }));
     });
   }
 

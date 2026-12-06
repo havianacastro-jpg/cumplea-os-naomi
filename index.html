@@ -18597,7 +18597,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   function startCampaign(n){
     var lv = campaignLevel(n), p = lv.principle;
     mode = 'campaign'; levelIndex = n;
-    scene = lv.boss ? 5 : (n === 100 ? 4 : Math.floor((n - 1) / 10) % 5);
+    scene = lv.boss ? 5 : (n === 100 ? 4 : (n - 1) % 5);
     bossHp = 10;
     setWaves(lv.boss ? ['La Rutina','La Distancia', antiNames[(n + 1) % 20]] : [antiNames[(n - 1) % 20], antiNames[n % 20], antiNames[(n + 1) % 20]], bossHp);
     setEnemy(waves[0], bossHp);
@@ -19079,7 +19079,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     var jump = jumpStart && Date.now() - jumpStart < 520 ? Math.sin((Date.now()-jumpStart)/520*Math.PI) * 52 : 0;
     var close = mode==='done' || ((freeAnim==='hug' || freeAnim==='kiss') && Date.now() < freeAnimUntil);
     if(freeAnim==='dance' && Date.now() < freeAnimUntil) jump = Math.abs(Math.sin(t/150)) * 26;
-    var apart = (mode === 'story' && levelIndex === 2) || (mode === 'free' && free.place === 'distancia') || (mode === 'freeFight' && scene === 2);
+    var apart = (mode === 'story' && levelIndex === 2) || (mode === 'free' && free.place === 'distancia') || (mode === 'freeFight' && scene === 2) || ((mode === 'campaign' || mode === 'special') && scene === 2);
     var hx = Math.max(10, (close ? 292 : (apart ? 120 : 258)) + playerOffset), nx = Math.min(640, (close ? 366 : (apart ? 540 : 392)) + playerOffset);
     drawCharacter(hx,362-jump,t,false); drawCharacter(nx,362-jump,t,true);
     if(projectile){

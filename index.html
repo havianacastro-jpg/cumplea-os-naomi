@@ -18180,17 +18180,28 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W = 720, H = 420;
   var scene = 0, hearts = 0, bossHp = 3, mode = 'intro', levelIndex = 0;
-  var confetti = [], burst = [], audioCtx = null, typeTimer = null, fullText = '', typing = false;
+  var confetti = [], burst = [], audioCtx = null, typeTimer = null, fullText = '', typing = false, typeDone = null;
   var enemyName = '', enemyHp = 0, enemyMax = 1, enemyHitUntil = 0, enemyDead = false;
   var projectile = null, enemyProjectile = null, playerOffset = 0, jumpStart = 0, lives = 3, lastProgress = '';
   var attackUnlocked = false, shield = 0, heldObject = null, groundObjects = [], throwProjectile = null, lastAttackAt = 0, lastThrowAt = 0;
-  var monsterObjects = {'Impaciencia':[['⏰','Reloj de paciencia'],['🕯','Vela de calma']],'Rencor':[['💌','Carta de perdón'],['🌹','Rosa']],'Duda':[['🔦','Linterna de fe'],['📖','Escritura']],'Orgullo':[['🪞','Espejo'],['🙏','Oración']],'Palabras hirientes':[['🌹','Rosa'],['💌','Carta de perdón']],'Soberbia':[['👑','Corona'],['🪞','Espejo']],'Egoísmo':[['🍞','Pan para compartir'],['🤝','Mano amiga']],'Tentación':[['🛡','Escudo'],['📖','Escritura']],'Olvido':[['📖','Escritura'],['🕯','Vela']],'Distracción':[['🔦','Linterna'],['⏰','Reloj']],'Vergüenza':[['🌹','Rosa'],['💌','Carta de perdón']],'Queja':[['🌸','Flor'],['🍞','Pan']],'División':[['🤝','Mano amiga'],['💌','Carta de perdón']],'Descuido':[['🪨','Piedra'],['⏰','Reloj']],'Deuda':[['🪙','Moneda'],['🍞','Pan']],'Desesperanza':[['🕯','Vela'],['🔦','Linterna']],'Impureza':[['🛡','Escudo'],['📖','Escritura']],'Pereza':[['⏰','Reloj'],['🍎','Manzana']],'Frialdad':[['🌹','Rosa'],['🕯','Vela']],'Rendición':[['🛡','Escudo'],['🔦','Linterna']],'Timidez':[['🌹','Rosa'],['💌','Carta']],'Distancia':[['💌','Carta'],['🔦','Linterna']],'Miedo':[['🛡','Escudo'],['🕯','Vela']],'La Rutina':[['⏰','Reloj'],['🌹','Rosa']]};
-  function objectsForEnemy(name){
-    var list = monsterObjects[name] || [['🍎','Manzana'],['📖','Escritura']];
-    return [{emoji:list[0][0],label:list[0][1],x:170},{emoji:list[1][0],label:list[1][1],x:560}];
+  var waves = [], waveIndex = 0, waveHp = 3, waveClearedHook = null;
+  var sceneObjects = {
+    0:[['🛞','Llanta'],['🐕','Perro'],['🗑','Bote de basura'],['🧱','Ladrillo'],['📰','Periódico'],['🚲','Bicicleta']],
+    1:[['🏀','Pelota de básquetbol'],['👟','Tenis'],['🧢','Gorra'],['🥤','Vaso'],['🎒','Mochila'],['🏀','Pelota']],
+    2:[['💌','Carta'],['📱','Celular'],['🧳','Maleta'],['🗺','Mapa'],['📖','Escritura'],['💌','Carta de amor']],
+    3:[['☂','Paraguas'],['🍿','Palomitas'],['🎟','Boleto de cine'],['🧥','Chamarra'],['🌂','Sombrilla'],['🍿','Palomitas']],
+    4:[['🪑','Silla'],['🌹','Rosa'],['🕯','Vela'],['💍','Anillo'],['🍰','Pastel'],['🛋','Sillón']],
+    5:[['🛡','Escudo'],['⏰','Reloj'],['🔦','Linterna'],['📖','Escritura'],['🪑','Silla'],['☂','Paraguas']]
+  };
+  function objectsForScene(sc, seed){
+    var list = sceneObjects[sc] || sceneObjects[0];
+    var a = list[(seed * 2) % list.length], b = list[(seed * 2 + 1) % list.length];
+    return [{emoji:a[0],label:a[1],x:170},{emoji:b[0],label:b[1],x:560}];
   }
+  function setWaves(list, hp){ waves = list.slice(); waveIndex = 0; waveHp = hp || 3; }
+  function spawnWave(){ setEnemy(waves[waveIndex], waveHp); attackUnlocked = true; refreshHud(); }
   function refreshHud(){
-    levelEl.textContent = lastProgress + (enemyName ? ' · ' + enemyName + ' HP ' + Math.max(enemyHp,0) + '/' + enemyMax : '');
+    levelEl.textContent = lastProgress + (enemyName ? ' · ' + enemyName + ' HP ' + Math.max(enemyHp,0) + '/' + enemyMax + (waves.length > 1 ? ' · Ola ' + (waveIndex + 1) + '/' + waves.length : '') : '');
     heartsEl.textContent = '♥ ' + hearts + ' · Vidas ' + '♥'.repeat(Math.max(lives,0)) + (shield > 0 ? ' · 🛡 ' + shield : '') + (heldObject ? ' · ' + heldObject.emoji + ' ' + heldObject.label : '');
   }
   var antiNames = ['Impaciencia','Rencor','Duda','Orgullo','Palabras hirientes','Soberbia','Egoísmo','Tentación','Olvido','Distracción','Vergüenza','Queja','División','Descuido','Deuda','Desesperanza','Impureza','Pereza','Frialdad','Rendición'];
@@ -18314,7 +18325,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   function goodSound(){ beep(660,0,.12); beep(880,.12,.14); beep(1320,.26,.18); }
   function badSound(){ beep(220,0,.16); beep(165,.14,.2); }
   function setProgress(label){ lastProgress = label; refreshHud(); }
-  function setEnemy(name, hp){ enemyName = name || ''; enemyHp = hp || 0; enemyMax = hp || 1; enemyDead = false; projectile = null; enemyProjectile = null; attackUnlocked = false; shield = 0; heldObject = null; throwProjectile = null; groundObjects = name ? objectsForEnemy(name) : []; refreshHud(); }
+  function setEnemy(name, hp){ enemyName = name || ''; enemyHp = hp || 0; enemyMax = hp || 1; enemyDead = false; projectile = null; enemyProjectile = null; attackUnlocked = false; shield = 0; heldObject = null; throwProjectile = null; groundObjects = name ? objectsForScene(scene, waveIndex) : []; refreshHud(); }
   function hitEnemy(amount, done){
     if(typeof amount === 'function'){ done = amount; amount = 1; }
     amount = amount || 1;
@@ -18343,6 +18354,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
       hitEnemy(2, function(){
         feedbackEl.textContent = '¡Aventaron ' + obj.emoji + ' ' + obj.label + '! A ' + enemyName + ' le quedan ' + enemyHp + ' HP.';
         if(done) done();
+        else if(enemyDead && waveClearedHook) waveClearedHook();
       });
     }, 430);
   }
@@ -18388,17 +18400,18 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     setProgress(lastProgress);
   }
   function typeText(text, done){
-    fullText = text; typing = true;
+    fullText = text; typing = true; typeDone = done || null;
     if(typeTimer) clearInterval(typeTimer);
-    if(reduceMotion){ textEl.textContent = text; typing = false; if(done) done(); return; }
+    if(reduceMotion){ textEl.textContent = text; typing = false; typeDone = null; if(done) done(); return; }
     var i = 0; textEl.textContent = '';
     typeTimer = setInterval(function(){
       i += 3; textEl.textContent = text.slice(0, i);
-      if(i >= text.length){ clearInterval(typeTimer); typing = false; if(done) done(); }
+      if(i >= text.length){ clearInterval(typeTimer); typing = false; var d = typeDone; typeDone = null; if(d) d(); }
     }, 16);
   }
-  dialogueEl.addEventListener('click', function(){
-    if(typing){ clearInterval(typeTimer); textEl.textContent = fullText; typing = false; }
+  dialogueEl.addEventListener('click', function(e){
+    if(e.target && e.target.closest && e.target.closest('button')) return;
+    if(typing){ clearInterval(typeTimer); textEl.textContent = fullText; typing = false; var d = typeDone; typeDone = null; if(d) d(); }
   });
   document.getElementById('pxLeft').addEventListener('click', function(){ playerOffset = Math.max(-130, playerOffset - 28); beep(440,0,.06); });
   document.getElementById('pxRight').addEventListener('click', function(){ playerOffset = Math.min(90, playerOffset + 28); beep(520,0,.06); });
@@ -18413,7 +18426,8 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     if(Date.now() - lastAttackAt < 650) return; lastAttackAt = Date.now();
     beep(980,0,.1); makeBurst(430,245,10);
     hitEnemy(1, function(){
-      if(enemyDead) feedbackEl.textContent = '¡' + enemyName + ' vencido, mi amor! ⚔♥';
+      if(enemyDead && waveClearedHook) waveClearedHook();
+      else if(enemyDead) feedbackEl.textContent = '¡Monstruo vencido, mi amor! ⚔♥';
       else if(enemyHp <= 1 && !attackUnlocked) feedbackEl.textContent = '¡Golpe! A ' + enemyName + ' le queda 1 HP. Elige la respuesta correcta para darle el golpe final.';
       else feedbackEl.textContent = '¡Golpe! A ' + enemyName + ' le quedan ' + enemyHp + ' HP.';
     });
@@ -18439,7 +18453,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   }
 
   function intro(){
-    mode = 'intro'; scene = 0; hearts = 0; bossHp = 3; levelIndex = 0; confetti = []; lives = 3; playerOffset = 0; setEnemy('',0); document.getElementById('pxAttack').textContent = '♥ Atacar';
+    mode = 'intro'; scene = 0; hearts = 0; bossHp = 3; levelIndex = 0; confetti = []; lives = 3; playerOffset = 0; waves = []; waveIndex = 0; waveClearedHook = null; setEnemy('',0); document.getElementById('pxAttack').textContent = '♥ Atacar';
     setProgress('★ LA AVENTURA ★');
     showDialogue('Hagot', 'Hola, Naomi. Este juego existe solo una vez en el mundo.\nElige tu aventura, mi amor:', function(){
       optionsEl.appendChild(optionButton('♥ Nuestra historia · 5 niveles', function(){ startStory(0); }));
@@ -18456,7 +18470,34 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
 
   function startStory(i){
     levelIndex = i;
-    var lv = storyLevels[i]; scene = lv.scene; mode = 'story'; setEnemy(['Timidez','Distracción','Distancia','Duda','Miedo'][i],3);
+    var lv = storyLevels[i]; scene = lv.scene; mode = 'story';
+    var storyNames = ['Timidez','Distracción','Distancia','Duda','Miedo'];
+    setWaves([storyNames[i], storyNames[(i + 1) % 5]], 3);
+    setEnemy(waves[0], 3);
+    function storyWaveCleared(){
+      if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(); storyAttackPhase(); return; }
+      showDialogue('Hagot', lv.feedback, function(){
+        optionsEl.appendChild(optionButton(i + 1 < storyLevels.length ? 'Siguiente nivel ▶' : '¡Al jefe final! ▶', function(){
+          if(i + 1 < storyLevels.length) startStory(i + 1); else startBoss();
+        }));
+        optionsEl.appendChild(optionButton('☰ Volver al menú del juego', intro));
+      });
+    }
+    function storyAttackPhase(){
+      showDialogue('¡A luchar juntos!', 'La respuesta correcta cargó su poder. Ahora ataquen a ' + enemyName + ' hasta vencerlo. HP: ' + enemyHp, function(){
+        monsterAttacks(null, enemyName).forEach(function(atk){
+          optionsEl.appendChild(optionButton(atk.label, function(){
+            if(atk.isThrow){ throwObject(function(){ if(enemyHp <= 0) storyWaveCleared(); }); return; }
+            hearts++; goodSound();
+            hitEnemy(atk.dmg, function(){
+              if(enemyHp <= 0) storyWaveCleared();
+              else feedbackEl.textContent = '¡Golpe certero! A ' + enemyName + ' le quedan ' + enemyHp + ' HP.';
+            });
+          }));
+        });
+      });
+    }
+    waveClearedHook = storyWaveCleared;
     setProgress(lv.title);
     showDialogue(lv.name, lv.text + '\n\n' + lv.question, function(){
       lv.options.forEach(function(opt){
@@ -18466,12 +18507,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
             Array.prototype.forEach.call(optionsEl.children, function(b){ b.disabled = true; });
             attackUnlocked = true;
             hitEnemy(3, function(){
-              showDialogue('Hagot', lv.feedback, function(){
-                optionsEl.appendChild(optionButton(i + 1 < storyLevels.length ? 'Siguiente nivel ▶' : '¡Al jefe final! ▶', function(){
-                  if(i + 1 < storyLevels.length) startStory(i + 1); else startBoss();
-                }));
-                optionsEl.appendChild(optionButton('☰ Volver al menú del juego', intro));
-              });
+              if(enemyDead) storyWaveCleared(); else storyAttackPhase();
             });
           } else {
             btn.classList.add('wrong'); btn.disabled = true; enemyAttack();
@@ -18479,23 +18515,35 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
           }
         }));
       });
+      optionsEl.appendChild(freePlaceButton());
     });
   }
   function startBoss(){
-    mode = 'boss'; scene = 5; bossHp = 5; setEnemy('La Rutina',5); attackUnlocked = true; setProgress('JEFE FINAL · LA RUTINA');
-    showDialogue('Jefe final', '¡Apareció La Rutina y la Distancia!\nJuntos derrotan todo lo que se ponga enfrente.', function(){
-      monsterAttacks(null, 'La Rutina').forEach(function(atk){
-        optionsEl.appendChild(optionButton(atk.label, function(){
-          if(atk.isThrow){ throwObject(); return; }
-          hearts++; goodSound();
-          hitEnemy(atk.dmg, function(){
-            bossHp = enemyHp; setProgress('JEFE FINAL · LA RUTINA');
-            if(bossHp <= 0) setTimeout(finalQuestion, 500);
-            else feedbackEl.textContent = '¡Buen golpe, mi amor! Le quedan ' + bossHp + ' HP.';
-          });
-        }));
+    mode = 'boss'; scene = 5; bossHp = 5;
+    setWaves(['La Rutina','La Distancia'], 5);
+    setEnemy(waves[0], 5); attackUnlocked = true; setProgress('JEFE FINAL · LA RUTINA');
+    function bossWaveCleared(){
+      if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(); bossPhase(); return; }
+      setTimeout(finalQuestion, 500);
+    }
+    function bossPhase(){
+      showDialogue('Jefe final', '¡Apareció ' + enemyName + '!\nJuntos derrotan todo lo que se ponga enfrente.', function(){
+        monsterAttacks(null, enemyName).forEach(function(atk){
+          optionsEl.appendChild(optionButton(atk.label, function(){
+            if(atk.isThrow){ throwObject(function(){ if(enemyHp <= 0) bossWaveCleared(); }); return; }
+            hearts++; goodSound();
+            hitEnemy(atk.dmg, function(){
+              bossHp = enemyHp; setProgress('JEFE FINAL · LA RUTINA');
+              if(bossHp <= 0) bossWaveCleared();
+              else feedbackEl.textContent = '¡Buen golpe, mi amor! Le quedan ' + bossHp + ' HP.';
+            });
+          }));
+        });
+        optionsEl.appendChild(freePlaceButton());
       });
-    });
+    }
+    waveClearedHook = bossWaveCleared;
+    bossPhase();
   }
   function finalQuestion(){
     mode = 'final'; scene = 4; setEnemy('',0); setProgress('★ PREGUNTA SORPRESA ★');
@@ -18532,11 +18580,12 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     mode = 'campaign'; levelIndex = n;
     scene = lv.boss ? 5 : (n === 100 ? 4 : Math.floor((n - 1) / 10) % 5);
     bossHp = lv.boss ? 5 : 3;
-    setEnemy(antiNames[(n - 1) % 20], bossHp);
+    setWaves(lv.boss ? ['La Rutina','La Distancia', antiNames[(n + 1) % 20]] : [antiNames[(n - 1) % 20], antiNames[n % 20], antiNames[(n + 1) % 20]], bossHp);
+    setEnemy(waves[0], bossHp);
     setProgress(lv.title);
     var introText = lv.boss
       ? '⚔ JEFE DEL NIVEL ' + n + ': ' + enemyName + ' quiere separar lo que Dios unió.\n' + lv.scenario + '\n\nElige tu ataque del Evangelio:'
-      : '⚔ Apareció ' + enemyName + '.\n' + lv.scenario + '\n\n♥ Atacar baja su HP, 🖐 Agarrar toma un objeto y 🎯 Aventar hace 2 de daño. ♥ Abrazar y 💋 Besar ponen escudo. Elige el ataque del Evangelio:';
+      : '⚔ Apareció ' + enemyName + ', el primero de 3 monstruos de este nivel.\n' + lv.scenario + '\n\n♥ Atacar baja su HP, 🖐 Agarrar toma un objeto del escenario y 🎯 Aventar hace 2 de daño. ♥ Abrazar y 💋 Besar ponen escudo. Elige el ataque del Evangelio:';
     function scriptureWin(){
       var msg = (lv.boss ? '¡Jefe vencido, mi amor! ⚔♥\n' : '¡Enemigo vencido, mi amor! ⚔♥\n') +
         '«' + p.quote + '»\n— ' + p.ref;
@@ -18549,15 +18598,20 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
         optionsEl.appendChild(optionButton('☰ Volver al menú del juego', intro));
       });
     }
+    function campaignWaveCleared(){
+      if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(); attackPhase(); return; }
+      scriptureWin();
+    }
+    waveClearedHook = campaignWaveCleared;
     function attackPhase(){
       showDialogue('¡A luchar juntos!', 'La respuesta correcta cargó su poder. Ahora ataquen a ' + enemyName + ' hasta vencerlo. HP: ' + enemyHp, function(){
         monsterAttacks(p, enemyName).forEach(function(atk){
           optionsEl.appendChild(optionButton(atk.label, function(){
-            if(atk.isThrow){ throwObject(function(){ if(enemyHp <= 0) scriptureWin(); }); return; }
+            if(atk.isThrow){ throwObject(function(){ if(enemyHp <= 0) campaignWaveCleared(); }); return; }
             hearts++; goodSound();
             hitEnemy(atk.dmg, function(){
               setProgress(lv.title);
-              if(enemyHp <= 0) scriptureWin();
+              if(enemyHp <= 0) campaignWaveCleared();
               else feedbackEl.textContent = '¡Golpe certero! A ' + enemyName + ' le quedan ' + enemyHp + ' HP.';
             });
           }));
@@ -18573,7 +18627,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
             saved.campaign = n >= 100 ? 100 : n + 1; saveProgress();
             attackUnlocked = true;
             hitEnemy(1, function(){
-              if(enemyHp > 0) attackPhase(); else scriptureWin();
+              if(enemyHp > 0) attackPhase(); else campaignWaveCleared();
             });
           } else {
             btn.classList.add('wrong'); btn.disabled = true; enemyAttack();
@@ -18581,6 +18635,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
           }
         }));
       });
+      optionsEl.appendChild(freePlaceButton());
       optionsEl.appendChild(optionButton('☰ Guardar y volver al menú', intro));
     });
   }
@@ -18600,7 +18655,8 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     mode = 'special'; levelIndex = i;
     scene = (i === 4 || i === 6) ? 5 : i % 5;
     bossHp = scene === 5 ? 5 : 3;
-    setEnemy(antiNames[sp[2]], bossHp);
+    setWaves([antiNames[sp[2]], antiNames[(sp[2] + 1) % 20], antiNames[(sp[2] + 2) % 20]], bossHp);
+    setEnemy(waves[0], bossHp);
     setProgress('ESPECIAL · ' + sp[0].toUpperCase());
     function scriptureWin(){
       showDialogue('Escritura', '¡Nivel especial completado, mi amor! ★♥\n«' + p.quote + '»\n— ' + p.ref, function(){
@@ -18609,14 +18665,19 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
         optionsEl.appendChild(optionButton('☰ Volver al menú del juego', intro));
       });
     }
+    function specialWaveCleared(){
+      if(waveIndex + 1 < waves.length){ waveIndex++; spawnWave(); attackPhase(); return; }
+      scriptureWin();
+    }
+    waveClearedHook = specialWaveCleared;
     function attackPhase(){
       showDialogue('¡A luchar juntos!', 'Ataquen a ' + enemyName + ' hasta vencerlo. HP: ' + enemyHp, function(){
         monsterAttacks(p, enemyName).forEach(function(atk){
           optionsEl.appendChild(optionButton(atk.label, function(){
-            if(atk.isThrow){ throwObject(function(){ if(enemyHp <= 0) scriptureWin(); }); return; }
+            if(atk.isThrow){ throwObject(function(){ if(enemyHp <= 0) specialWaveCleared(); }); return; }
             hearts++; goodSound();
             hitEnemy(atk.dmg, function(){
-              if(enemyHp <= 0) scriptureWin();
+              if(enemyHp <= 0) specialWaveCleared();
               else feedbackEl.textContent = '¡Golpe certero! Le quedan ' + enemyHp + ' HP.';
             });
           }));
@@ -18632,7 +18693,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
             Array.prototype.forEach.call(optionsEl.children, function(b){ b.disabled = true; });
             attackUnlocked = true;
             hitEnemy(1, function(){
-              if(enemyHp > 0) attackPhase(); else scriptureWin();
+              if(enemyHp > 0) attackPhase(); else specialWaveCleared();
             });
           } else {
             btn.classList.add('wrong'); btn.disabled = true; enemyAttack();
@@ -18640,21 +18701,27 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
           }
         }));
       });
+      optionsEl.appendChild(freePlaceButton());
       optionsEl.appendChild(optionButton('★ Volver a los especiales', specialMenu));
     });
   }
 
 
   var freePlaces = {
-    casa:{name:'Nuestra casa',scene:4,desc:'Su rinconcito. Pueden hablar, abrazarse, bailar, orar o dormir.'},
-    trabajo:{name:'Trabajo · Prendamex Autos',scene:1,desc:'Hagot trabaja y Naomi lo apoya. A ganar dinero para su familia.'},
-    comida:{name:'A comer',scene:0,desc:'Tacos para Hagot, sushi para Naomi o cocinar juntitos.'},
-    compras:{name:'De compras',scene:2,desc:'Despensa, flores, ropa y sorpresas.'},
-    cine:{name:'Cine · Plaza Q',scene:3,desc:'Una película juntitos, como en su historia.'},
-    gym:{name:'Ejercicio',scene:1,desc:'A cuidar el cuerpo: gym o básquetbol juntos.'},
-    parque:{name:'Parque y canchas',scene:1,desc:'Caminar, jugar básquetbol o hacer un picnic.'},
-    templo:{name:'Templo',scene:4,desc:'Un lugar de paz para recordar sus convenios.'}
+    casa:{name:'Nuestra casa',scene:4,desc:'Su rinconcito. Pueden hablar, abrazarse, bailar, orar o dormir.',phrase:'En casa, hasta el sillón sabe que aquí se ama de verdad.'},
+    trabajo:{name:'Trabajo · Prendamex Autos',scene:1,desc:'Hagot trabaja y Naomi lo apoya. A ganar dinero para su familia.',phrase:'En Prendamex, cada venta es un paso más para su familia.'},
+    comida:{name:'A comer',scene:0,desc:'Tacos para Hagot, sushi para Naomi o cocinar juntitos.',phrase:'En la calle, el olor a tacos es la mejor invitación.'},
+    compras:{name:'De compras',scene:2,desc:'Despensa, flores, ropa y sorpresas.',phrase:'De compras, hasta la lista del súper se escribe con amor.'},
+    cine:{name:'Cine · Plaza Q',scene:3,desc:'Una película juntitos, como en su historia.',phrase:'En Plaza Q, cada película es un recuerdo más juntos.'},
+    gym:{name:'Ejercicio',scene:1,desc:'A cuidar el cuerpo: gym o básquetbol juntos.',phrase:'En el gym, se echan porras como en las canchas.'},
+    parque:{name:'Parque y canchas',scene:1,desc:'Caminar, jugar básquetbol o hacer un picnic.',phrase:'En el parque, la calle es suya: balón, risas y de la mano.'},
+    templo:{name:'Templo',scene:4,desc:'Un lugar de paz para recordar sus convenios.',phrase:'En el templo, el cielo se siente cerquita.'}
   };
+  var sceneFreePlace = {0:'comida',1:'parque',2:'casa',3:'cine',4:'casa',5:'templo'};
+  function freePlaceButton(){
+    var key = sceneFreePlace[scene] || 'casa';
+    return optionButton('🏠 Jugar este escenario en modo libre · ' + freePlaces[key].name, function(){ freeMenu(key); });
+  }
   function clampFree(){
     ['energy','hunger','love','faith'].forEach(function(k){ free[k] = Math.max(0, Math.min(100, free[k])); });
     free.money = Math.max(0, free.money);
@@ -18689,7 +18756,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     scene = freePlaces[place].scene;
     setProgress('MODO LIBRE · ' + freePlaces[place].name.toUpperCase());
     var NL = String.fromCharCode(10);
-    var text = freeStats() + NL + (message || freePlaces[place].desc) + NL + 'Muévanse con ◀ ▶, salten con ⤒ e interactúen con ♥.';
+    var text = freeStats() + NL + (message || freePlaces[place].desc) + NL + '«' + freePlaces[place].phrase + '»' + NL + 'Muévanse con ◀ ▶, salten con ⤒ e interactúen con ♥.';
     showDialogue(freePlaces[place].name, text, function(){
       function add(label, fn){ optionsEl.appendChild(optionButton(label, fn)); }
       if(place === 'casa'){

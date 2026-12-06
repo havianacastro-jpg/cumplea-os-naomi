@@ -18536,8 +18536,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
           }
         }));
       });
-      optionsEl.appendChild(freePlaceButton());
-    });
+          });
   }
   function startBoss(){
     mode = 'boss'; scene = 5; bossHp = 10;
@@ -18560,8 +18559,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
             });
           }));
         });
-        optionsEl.appendChild(freePlaceButton());
-      });
+              });
     }
     waveClearedHook = bossWaveCleared;
     bossPhase();
@@ -18656,8 +18654,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
           }
         }));
       });
-      optionsEl.appendChild(freePlaceButton());
-      optionsEl.appendChild(optionButton('☰ Guardar y volver al menú', intro));
+            optionsEl.appendChild(optionButton('☰ Guardar y volver al menú', intro));
     });
   }
 
@@ -18722,8 +18719,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
           }
         }));
       });
-      optionsEl.appendChild(freePlaceButton());
-      optionsEl.appendChild(optionButton('★ Volver a los especiales', specialMenu));
+            optionsEl.appendChild(optionButton('★ Volver a los especiales', specialMenu));
     });
   }
 
@@ -18736,13 +18732,11 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     cine:{name:'Cine · Plaza Q',scene:3,desc:'Una película juntitos, como en su historia.',phrase:'En Plaza Q, cada película es un recuerdo más juntos.'},
     gym:{name:'Ejercicio',scene:1,desc:'A cuidar el cuerpo: gym o básquetbol juntos.',phrase:'En el gym, se echan porras como en las canchas.'},
     parque:{name:'Parque y canchas',scene:1,desc:'Caminar, jugar básquetbol o hacer un picnic.',phrase:'En el parque, la calle es suya: balón, risas y de la mano.'},
-    templo:{name:'Templo',scene:4,desc:'Un lugar de paz para recordar sus convenios.',phrase:'En el templo, el cielo se siente cerquita.'}
+    templo:{name:'Templo',scene:4,desc:'Un lugar de paz para recordar sus convenios.',phrase:'En el templo, el cielo se siente cerquita.'},
+    baile:{name:'El baile · FSY 2019',scene:0,desc:'El baile donde todo empezó. A bailar como en el FSY 2019.',phrase:'En el baile, un paso bastó para que empezara todo.'},
+    canchas:{name:'Las canchas',scene:1,desc:'Las canchas de Colinas de Plata, donde entrenaban básquetbol juntos.',phrase:'En las canchas, el balón siempre vuelve a sus manos.'},
+    distancia:{name:'La distancia',scene:2,desc:'Lejos, pero juntos de corazón. Cartas, llamadas y oración.',phrase:'Lejos en el mapa, cerquita en el corazón.'}
   };
-  var sceneFreePlace = {0:'comida',1:'parque',2:'casa',3:'cine',4:'casa',5:'templo'};
-  function freePlaceButton(){
-    var key = sceneFreePlace[scene] || 'casa';
-    return optionButton('🏠 Jugar este escenario en modo libre · ' + freePlaces[key].name, function(){ freeMenu(key); });
-  }
   function clampFree(){
     ['energy','hunger','love','faith'].forEach(function(k){ free[k] = Math.max(0, Math.min(100, free[k])); });
     free.money = Math.max(0, free.money);
@@ -18817,19 +18811,34 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
         add('🧺 Picnic ($100)', function(){ freeAction('picnic',100,2,{hunger:25,love:9},'Picnic en el parque, sol y amor. 🧺'); });
         add('🏀 Tirar a la canasta', function(){ freeAction('canasta',0,1,{love:6,energy:-10},'¡Canasta! Naomi y Hagot celebran. 🏀','dance'); });
       }
+      if(place === 'baile'){
+        add('♪ Bailar juntos', function(){ freeAction('bailar',0,1,{love:8,energy:-5},'Bailaron juntitos como en el FSY 2019. ♪','dance'); });
+        add('🎤 Cantar juntos', function(){ freeAction('cantar',0,1,{love:6},'Cantaron juntos en el baile. 🎤','talk'); });
+        add('💬 Hablar en el baile', function(){ freeAction('hablar',0,1,{love:4},'Platicaron entre baile y baile. ♥','talk'); });
+      }
+      if(place === 'canchas'){
+        add('🏀 Jugar básquetbol', function(){ freeAction('basquet',0,1,{energy:-15,love:8,hunger:-10},'Jugaron básquetbol como antes, en las canchas. 🏀','dance'); });
+        add('🚶 Caminar de la mano', function(){ freeAction('caminar',0,1,{love:6,energy:-5},'Caminaron de la mano por las canchas. ♥','talk'); });
+        add('🧺 Picnic en las canchas', function(){ freeAction('picnic',100,2,{hunger:25,love:9},'Picnic en las canchas, sol y amor. 🧺'); });
+      }
+      if(place === 'distancia'){
+        add('📱 Llamarse por teléfono', function(){ freeAction('llamada',0,1,{love:6},'Se llamaron y se contaron todo. 📱','talk'); });
+        add('💌 Escribirse una carta', function(){ freeAction('carta',0,1,{love:8},'Se escribieron una carta de amor. 💌','talk'); });
+        add('🙏 Orar el uno por el otro', function(){ freeAction('orar',0,1,{faith:10,love:4},'Oraron el uno por el otro a la distancia. 🙏','talk'); });
+      }
       if(place === 'templo'){
         add('🙏 Orar y meditar', function(){ freeAction('templo',0,2,{faith:15,love:6},'Sintieron paz y recordaron sus convenios eternos. 🙏'); });
         add('🤍 Servir a alguien', function(){ freeAction('servir',0,2,{faith:10,love:5,energy:-8},'Sirvieron a alguien y su corazón se llenó. 🤍'); });
       }
       add('⚔ Pelear aquí', function(){ startFreeFight(scene); });
       add('⚔ Elegir escenario para pelear', freeFightScenes);
-      add('🗺 Ir a otro lugar…', freePlacesMenu);
+      add('🎭 Elegir escenario…', freePlacesMenu);
       add('☰ Volver al menú del juego', intro);
     });
   }
   function freePlacesMenu(){
     mode = 'free'; setProgress('MODO LIBRE · ¿A DÓNDE VAN?');
-    showDialogue('Nuestra vida', freeStats() + String.fromCharCode(10) + 'Elige a dónde van Naomi y Hagot:', function(){
+    showDialogue('Nuestra vida', freeStats() + String.fromCharCode(10) + 'Elige el escenario donde juegan Naomi y Hagot:', function(){
       Object.keys(freePlaces).forEach(function(key){
         optionsEl.appendChild(optionButton('➜ ' + freePlaces[key].name, function(){ freeMenu(key); }));
       });
@@ -18965,6 +18974,57 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
       if(freeAnim==='dance'){ ctx.font='30px monospace'; ctx.fillStyle='#ffd166'; ctx.fillText('♪',300,190); ctx.fillText('♫',410,180); }
     }
   }
+  function drawScenarioDecor(t){
+    var kind = null;
+    if(mode === 'story') kind = ['baile','canchas','distancia','cine','boda'][levelIndex];
+    else if(mode === 'free'){
+      if(free.place === 'baile') kind = 'baile';
+      else if(free.place === 'canchas') kind = 'canchas';
+      else if(free.place === 'distancia') kind = 'distancia';
+      else if(free.place === 'cine') kind = 'cine';
+    }
+    else if(mode === 'freeFight') kind = [null,'canchas','distancia','cine','boda',null][scene];
+    else if(mode === 'campaign' || mode === 'special') kind = [null,'canchas','distancia','cine','boda',null][scene];
+    if(!kind) return;
+    if(kind === 'baile'){
+      ctx.fillStyle = '#d9e6ff'; ctx.beginPath(); ctx.arc(140, 70, 26, 0, 7); ctx.fill();
+      for(var d = 0; d < 9; d++) rect(124 + (d % 3) * 11, 54 + Math.floor(d / 3) * 11, 6, 6, d % 2 ? '#ffd166' : '#ff5d8f');
+      ctx.strokeStyle = 'rgba(255,209,102,.4)'; ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.moveTo(140, 96); ctx.lineTo(60, 356); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(140, 96); ctx.lineTo(260, 356); ctx.stroke();
+      for(var cx = 0; cx < 12; cx++) for(var cy = 0; cy < 2; cy++) rect(cx * 60, 356 + cy * 32, 60, 32, (cx + cy) % 2 ? '#3a2b5c' : '#ffd166');
+      ctx.font = '28px monospace'; ctx.fillStyle = '#ffd166';
+      ctx.fillText('♪', 420, 130 + Math.sin(t / 300) * 6); ctx.fillText('♫', 560, 120 + Math.cos(t / 300) * 6);
+    }
+    if(kind === 'canchas'){
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(0, 384); ctx.lineTo(W, 384); ctx.stroke();
+      ctx.beginPath(); ctx.arc(360, 384, 46, 0, 7); ctx.stroke();
+      ctx.font = '900 20px monospace'; ctx.fillStyle = '#ffd166'; ctx.textAlign = 'center';
+      ctx.fillText('COLINAS DE PLATA', 360, 120); ctx.textAlign = 'left';
+    }
+    if(kind === 'distancia'){
+      ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 4; ctx.setLineDash([12, 10]);
+      ctx.beginPath(); ctx.moveTo(150, 372); ctx.lineTo(570, 372); ctx.stroke(); ctx.setLineDash([]);
+      rect(312, 296, 96, 60, '#fff8e7'); ctx.strokeStyle = '#d6336c'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(312, 296); ctx.lineTo(360, 332); ctx.lineTo(408, 296); ctx.stroke();
+      ctx.font = '900 18px monospace'; ctx.fillStyle = '#ffb3c6'; ctx.textAlign = 'center';
+      ctx.fillText('LEJOS, PERO JUNTOS', 360, 268); ctx.textAlign = 'left';
+    }
+    if(kind === 'cine'){
+      rect(180, 44, 360, 66, '#7a1f2b'); ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 4; ctx.strokeRect(180, 44, 360, 66);
+      ctx.font = '900 26px monospace'; ctx.fillStyle = '#ffd166'; ctx.textAlign = 'center';
+      ctx.fillText('CINE · «ELIO»', 360, 86); ctx.textAlign = 'left';
+    }
+    if(kind === 'boda'){
+      ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(330, 96, 22, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.arc(366, 96, 22, 0, 7); ctx.stroke();
+      ctx.font = '900 18px monospace'; ctx.fillStyle = '#ffd166'; ctx.textAlign = 'center';
+      ctx.fillText('19 · DIC · 2026', 360, 150); ctx.textAlign = 'left';
+      heart(180, 200, 6, '#ff5d8f'); heart(540, 200, 6, '#ff5d8f');
+    }
+  }
   function draw(t){
     var skies = [['#141b3d','#26356e'],['#172447','#31517d'],['#111936','#3b3f6e'],['#13233f','#365a7a'],['#1b1d45','#5b3a6e'],['#120f2b','#33204d']];
     var g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,skies[scene][0]); g.addColorStop(1,skies[scene][1]);
@@ -18997,6 +19057,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
       ctx.fillStyle='#d62839'; ctx.beginPath(); ctx.arc(360,238,112,Math.PI,0); ctx.fill(); rect(356,232,7,76,'#25213a'); }
     if(scene===4){ ctx.strokeStyle='#ffd166'; ctx.lineWidth=8; ctx.beginPath(); ctx.arc(360,330,150,Math.PI,0); ctx.stroke();
       heart(218,206,6,'#ff5d8f'); heart(482,206,6,'#ff5d8f'); heart(348,142,7,'#ffd166'); }
+    drawScenarioDecor(t);
     drawFreeProps(t);
     drawEnemy(t);
     if(mode !== 'free'){
@@ -19018,7 +19079,8 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     var jump = jumpStart && Date.now() - jumpStart < 520 ? Math.sin((Date.now()-jumpStart)/520*Math.PI) * 52 : 0;
     var close = mode==='done' || ((freeAnim==='hug' || freeAnim==='kiss') && Date.now() < freeAnimUntil);
     if(freeAnim==='dance' && Date.now() < freeAnimUntil) jump = Math.abs(Math.sin(t/150)) * 26;
-    var hx = (close ? 292 : 258) + playerOffset, nx = (close ? 366 : 392) + playerOffset;
+    var apart = (mode === 'story' && levelIndex === 2) || (mode === 'free' && free.place === 'distancia') || (mode === 'freeFight' && scene === 2);
+    var hx = Math.max(10, (close ? 292 : (apart ? 120 : 258)) + playerOffset), nx = Math.min(640, (close ? 366 : (apart ? 540 : 392)) + playerOffset);
     drawCharacter(hx,362-jump,t,false); drawCharacter(nx,362-jump,t,true);
     if(projectile){
       var pp = Math.min(1,(Date.now()-projectile.start)/430);

@@ -8281,6 +8281,26 @@
   }
   restoreNavPos();
 
+  // --- Enlace directo a una sección: .../#diario abre «Nuestro diario de
+  // --- amor» (donde escriben su línea de cada noche), #oraciones abre
+  // --- «Nuestras oraciones» y #leamos abre «Leamos juntos». Así el aviso
+  // --- de las 9:30pm los lleva directo a escribir, sin buscar en el menú.
+  // --- El regreso sigue paso a paso por NAV_PARENT, como siempre.
+  var DEEP_LINKS = {
+    '#diario': 'screenDiarioAmor',
+    '#oraciones': 'screenNuestrasOraciones',
+    '#leamos': 'screenLeamosJuntos'
+  };
+  function openDeepLink(){
+    var target = DEEP_LINKS[(window.location.hash || '').toLowerCase()];
+    if(!target || !document.getElementById(target)) return;
+    navStack = [];
+    showScreen(target);
+    window.scrollTo(0, 0);
+  }
+  openDeepLink();
+  window.addEventListener('hashchange', openDeepLink);
+
   Array.prototype.forEach.call(document.querySelectorAll('[data-open-game]'), function(btn){
     btn.addEventListener('click', function(){
       openGame(btn.getAttribute('data-open-game'));

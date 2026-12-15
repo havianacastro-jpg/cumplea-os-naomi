@@ -7542,7 +7542,7 @@
     <div class="game-card" id="screenDragonCity">
       <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
       <h3 class="game-title">DragonCity 🐉 <span class="badge-nuevo">¡NUEVO!</span></h3>
-      <p class="game-desc">👆 Toca un dragón para alimentarlo, arrástralo de hábitat y toca edificios y hábitats con 🪙. <strong>260 especies</strong> · <strong>60 capítulos</strong> de historia · tu ciudad se guarda sola.</p>
+      <p class="game-desc">👆 Toca dos veces un dragón para abrir su menú, arrástralo de hábitat y toca edificios y hábitats con 🪙. <strong>260 especies</strong> · <strong>60 capítulos</strong> de historia · tu ciudad se guarda sola.</p>
       <div class="game-hud" aria-label="Recursos de DragonCity">
         <span class="hud-item">🪙 Oro<strong id="dcGold">0</strong></span>
         <span class="hud-item">🍎 Comida<strong id="dcFood">0</strong></span>
@@ -7557,6 +7557,7 @@
       <p class="nj-msg" id="dcMsg" role="status"></p>
 
       <div id="dcLibre">
+       <div id="dcCiudadVista">
         <div class="dc-stage">
           <canvas id="dcCanvas" aria-label="Ciudad de dragones interactiva: toca y arrastra los dragones"></canvas>
           <div class="dc-zoom">
@@ -7564,10 +7565,11 @@
             <button class="dc-zoom-btn" id="dcZoomOut" type="button" aria-label="Alejar">−</button>
           </div>
         </div>
-        <p class="dc-hint">👆 Toca un dragón · arrástralo de hábitat · toca edificios y hábitats con 🪙</p>
+        <p class="dc-hint">👆 Toca un dragón para seleccionarlo · <strong>doble toque</strong> para abrir su menú · arrástralo de hábitat · toca edificios y hábitats con 🪙</p>
         <div class="dc-selcard" id="dcSelCard" hidden></div>
         <div class="exp-chips" role="group" aria-label="Lugares de la ciudad">
           <button class="exp-chip" type="button" data-dc-win="criadero">🥚 Criadero</button>
+          <button class="exp-chip" type="button" data-dc-win="criadero">🪺 Nido</button>
           <button class="exp-chip" type="button" data-dc-win="granja">🌾 Granja</button>
           <button class="exp-chip" type="button" data-dc-win="tienda">🛒 Tienda</button>
           <button class="exp-chip" type="button" data-dc-win="arena">⚔️ Arena</button>
@@ -7575,47 +7577,57 @@
           <button class="exp-chip" type="button" data-dc-win="album">📒 Álbum</button>
           <button class="exp-chip" type="button" data-dc-win="ciudad">🏰 Hábitats y dragones</button>
         </div>
-        <div class="dc-window" data-win="ciudad" hidden>
-          <button class="dc-btn dc-win-close" type="button" data-dc-win-close>✖ Cerrar</button>
-          <h4 class="menu-group-title">🏰 Tu ciudad</h4>
+       </div><!-- /dcCiudadVista -->
+        <div class="dc-window dc-page" data-win="ciudad" hidden>
+          <button class="dc-btn dc-volver" type="button" data-dc-volver>← Volver</button>
+          <h4 class="dc-page-title">🏰 Hábitats y dragones</h4>
           <div class="dc-grid" id="dcHabitats"></div>
           <h4 class="menu-group-title">🐉 Mis dragones</h4>
           <div class="dc-grid" id="dcDragons"></div>
         </div>
-        <div class="dc-window" data-win="criadero" hidden>
-          <button class="dc-btn dc-win-close" type="button" data-dc-win-close>✖ Cerrar</button>
-          <h4 class="menu-group-title">🥚 Criadero</h4>
+        <div class="dc-window dc-page" data-win="criadero" hidden>
+          <button class="dc-btn dc-volver" type="button" data-dc-volver>← Volver</button>
+          <h4 class="dc-page-title">🥚 Criadero y nido</h4>
           <div class="dc-panel" id="dcBreed"></div>
         </div>
-        <div class="dc-window" data-win="granja" hidden>
-          <button class="dc-btn dc-win-close" type="button" data-dc-win-close>✖ Cerrar</button>
-          <h4 class="menu-group-title">🌾 Granja</h4>
+        <div class="dc-window dc-page" data-win="granja" hidden>
+          <button class="dc-btn dc-volver" type="button" data-dc-volver>← Volver</button>
+          <h4 class="dc-page-title">🌾 Granja</h4>
           <div class="dc-panel" id="dcFarm"></div>
         </div>
-        <div class="dc-window" data-win="tienda" hidden>
-          <button class="dc-btn dc-win-close" type="button" data-dc-win-close>✖ Cerrar</button>
-          <h4 class="menu-group-title">🛒 Tienda</h4>
+        <div class="dc-window dc-page" data-win="tienda" hidden>
+          <button class="dc-btn dc-volver" type="button" data-dc-volver>← Volver</button>
+          <h4 class="dc-page-title">🛒 Tienda</h4>
           <div class="dc-grid" id="dcShop"></div>
         </div>
-        <div class="dc-window" data-win="arena" hidden>
-          <button class="dc-btn dc-win-close" type="button" data-dc-win-close>✖ Cerrar</button>
-          <h4 class="menu-group-title">⚔️ Arena de batallas</h4>
+        <div class="dc-window dc-page" data-win="arena" hidden>
+          <button class="dc-btn dc-volver" type="button" data-dc-volver>← Volver</button>
+          <h4 class="dc-page-title">⚔️ Arena de batallas</h4>
           <div class="dc-panel" id="dcArena"></div>
         </div>
-        <div class="dc-window" data-win="misiones" hidden>
-          <button class="dc-btn dc-win-close" type="button" data-dc-win-close>✖ Cerrar</button>
-          <h4 class="menu-group-title">🎯 Misiones diarias y semanales</h4>
+        <div class="dc-window dc-page" data-win="misiones" hidden>
+          <button class="dc-btn dc-volver" type="button" data-dc-volver>← Volver</button>
+          <h4 class="dc-page-title">🎯 Misiones diarias y semanales</h4>
           <div class="dc-panel" id="dcMissions"></div>
         </div>
-        <div class="dc-window" data-win="album" hidden>
-          <button class="dc-btn dc-win-close" type="button" data-dc-win-close>✖ Cerrar</button>
-          <h4 class="menu-group-title">📒 Álbum de dragones</h4>
+        <div class="dc-window dc-page" data-win="album" hidden>
+          <button class="dc-btn dc-volver" type="button" data-dc-volver>← Volver</button>
+          <h4 class="dc-page-title">📒 Álbum de dragones</h4>
           <div class="dc-panel" id="dcAlbum"></div>
+        </div>
+        <div class="dc-page" id="dcDragonPage" hidden>
+          <button class="dc-btn dc-volver" type="button" data-dc-volver>← Volver</button>
+          <div id="dcDragonBody"></div>
+        </div>
+        <div class="dc-page" id="dcHabitatPage" hidden>
+          <button class="dc-btn dc-volver" type="button" data-dc-volver>← Volver</button>
+          <div id="dcHabitatBody"></div>
         </div>
       </div>
 
       <div id="dcHistoria" hidden>
-        <h4 class="menu-group-title">📖 Modo historia</h4>
+        <button class="dc-btn dc-volver" type="button" data-dc-volver>← Volver</button>
+        <h4 class="dc-page-title">📖 Modo historia</h4>
         <div class="dc-panel" id="dcStory"></div>
       </div>
     </div>
@@ -8415,6 +8427,9 @@
     var now = Date.now();
     if(now - lastCloseAt < 450) return;
     lastCloseAt = now;
+    // DragonCity tiene pantallas internas (menú del dragón, criadero, tienda…):
+    // «← Volver» y el desliz regresan primero un paso dentro del juego.
+    if(currentScreen === 'screenDragonCity' && window.__dcBackHook && window.__dcBackHook()) return;
     stopCatchGame();
     if(typeof stopAdventMusic === 'function') stopAdventMusic();
     if(currentScreen) savedScroll[currentScreen] = window.scrollY;
@@ -19842,7 +19857,26 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     box-shadow:0 6px 18px rgba(160,110,40,.18); }
   .dc-window{ position:relative; margin-top:6px; scroll-margin-top:78px; }
   #dcStory{ scroll-margin-top:78px; }
-  .dc-win-close{ float:right; }
+  /* Pantallas completas dentro de DragonCity (menú del dragón, criadero,
+     granja, tienda, arena, álbum, misiones, hábitat, historia) */
+  .dc-page{ position:relative; margin-top:6px; min-height:62vh; animation:dcPageIn .22s ease; }
+  @keyframes dcPageIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+  .dc-page-title{ font-size:1.45rem; font-weight:900; text-align:center; margin:2px 0 12px;
+    color:var(--ink, #5b2333); }
+  .dc-volver{ font-size:1rem; padding:9px 20px; margin:0 0 10px; }
+  .dc-dragon-hero{ background:linear-gradient(180deg,#bfe9ff,#e8f7ff 55%,#cdeecb);
+    border:3px solid #bfe3f5; border-radius:20px; padding:14px 10px 6px; text-align:center;
+    box-shadow:0 10px 28px rgba(60,120,160,.25); color:#4a2c10; overflow:hidden; }
+  .dc-arte-grande{ display:block; margin:0 auto; width:min(360px,86vw); height:235px; object-fit:cover; object-position:50% 46%;
+    animation:dcRespira 2.6s ease-in-out infinite; transform-origin:50% 90%; }
+  @keyframes dcRespira{ 0%,100%{ transform:scale(1.9); } 50%{ transform:scale(1.97); } }
+  .dc-dragon-hero .dc-name{ font-size:1.5rem; font-weight:900; color:#5a3410; display:block; }
+  .dc-dragon-hero .dc-sub{ color:#7a5a35; font-size:.95rem; display:block; margin:2px 0 8px; }
+  .dc-acciones{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0; }
+  .dc-acciones .dc-btn{ margin:0; padding:14px 10px; font-size:1.02rem; border-radius:16px; }
+  .dc-acciones .dc-btn small{ font-size:.78rem; }
+  .dc-selbar{ display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
+  .dc-selbar strong{ font-size:1.02rem; }
 </style>
 <style>
   /* ===== Pantalla grande: laptop y celular en horizontal =====
@@ -20401,6 +20435,10 @@ if(!dc.granjas){
 }
 dc.granja = null;
 var dcSelA = null, dcSelB = null, dcArena = null, dcModo = 'libre', dcHistoriaBatalla = null;
+/* Navegación por pantallas completas dentro de DragonCity: la ciudad es la
+   pantalla principal y cada lugar/menú es su propia página, con pila de
+   regreso paso a paso (menú -> ciudad -> Juegos reales). */
+var dcVista = 'inicio', dcPila = [], dcDragonVistaId = null, dcHabitatVistaI = null;
 function dcGuardar(){ guardar('dragoncity-v2', dc); }
 /* ---- Edificios mejorables y nido/criadero con varios espacios ---- */
 var DC_EDIFICIOS = {
@@ -20838,10 +20876,9 @@ function dcPintar(){
   $('dcGems').textContent = dc.gemas;
   $('dcCount').textContent = dc.dragones.length;
   $('dcPlayerLevel').textContent = dcNivelJugador();
-  $('dcLibre').hidden = dcModo !== 'libre';
-  $('dcHistoria').hidden = dcModo !== 'historia';
-  $('dcModoLibre').className = 'exp-chip' + (dcModo === 'libre' ? ' activo' : '');
-  $('dcModoHistoria').className = 'exp-chip' + (dcModo === 'historia' ? ' activo' : '');
+  dcMostrarVista();
+  $('dcModoLibre').className = 'exp-chip' + (dcVista !== 'historia' ? ' activo' : '');
+  $('dcModoHistoria').className = 'exp-chip' + (dcVista === 'historia' ? ' activo' : '');
 
   $('dcHabitats').innerHTML = dc.habitats.map(function(h, i){
     var dentro = dcEnHabitat(h), pendiente = dcOroPendiente(h);
@@ -20854,6 +20891,7 @@ function dcPintar(){
       ' · Produce ' + dcProduccion(h) + ' 🪙/min · Guarda hasta ' + dcTopeOro(h).toLocaleString('es-MX') + ' 🪙' +
       (h.nivel < 10 ? '<br>Nivel ' + (h.nivel+1) + ': caben ' + (3 + h.nivel) + ' dragones, guarda ' +
         (300*(h.nivel+1) + 100*h.nivel*h.nivel).toLocaleString('es-MX') + ' 🪙 y produce más' : '') + '</span>' +
+      '<button class="dc-btn" data-dc-menu-habitat="' + i + '">🏰 Abrir hábitat</button>' +
       '<button class="dc-btn oro" data-dc-oro="' + i + '"' + (pendiente < 1 ? ' disabled' : '') + '>Recoger ' + pendiente + ' 🪙</button>' +
       (h.nivel < 10 ? '<button class="dc-btn" data-dc-mejorar="' + i + '"' + (dcPuedePagar(costoMejora) ? '' : ' disabled') + '>⬆️ Mejorar (' + dcTextoCosto(costoMejora) + ')</button>' : '<span class="dc-sub">Nivel máximo ✨</span>') +
       '</div>';
@@ -20866,7 +20904,8 @@ function dcPintar(){
       '<span class="dc-sub">Nivel ' + d.nivel + ' · ' + dcEtapa(d.nivel).nombre +
       '<br>⚔️ ' + dcAtaque(d) + ' · ❤️ ' + dcVida(d) + '</span>' +
       '<button class="dc-btn" data-dc-alimentar="' + d.id + '"' + (dc.comida < costo || d.nivel >= 30 ? ' disabled' : '') + '>' +
-      (d.nivel >= 30 ? 'Nivel máximo ✨' : '🍎 Alimentar (' + costo + ')') + '</button></div>';
+      (d.nivel >= 30 ? 'Nivel máximo ✨' : '🍎 Alimentar (' + costo + ')') + '</button>' +
+      '<button class="dc-btn oro" data-dc-menu-dragon="' + d.id + '">🐉 Abrir menú</button></div>';
   }).join('');
 
   var breed = $('dcBreed');
@@ -21006,6 +21045,8 @@ function dcPintar(){
   dcPintarArena();
   dcPintarHistoria();
   dcConectar();
+  if(dcVista === 'dragon') dcPintarDragonPage();
+  if(dcVista === 'habitat') dcPintarHabitatPage();
 }
 
 /* ---- Arena libre con ligas ---- */
@@ -21578,8 +21619,8 @@ function dcPintarHistoria(){
       progreso;
   }
   var irC = $('dcIrCriadero'), irL = $('dcIrLibre'), rec = $('dcReclamarHistoria');
-  if(irC) irC.addEventListener('click', function(){ dcModo = 'libre'; dcPintar(); });
-  if(irL) irL.addEventListener('click', function(){ dcModo = 'libre'; dcPintar(); });
+  if(irC) irC.addEventListener('click', function(){ dcIrA('criadero'); });
+  if(irL) irL.addEventListener('click', function(){ dcVolverVista(); });
   if(rec) rec.addEventListener('click', function(){ dcReclamarHistoria(e); });
 }
 
@@ -21732,6 +21773,12 @@ function dcMejorarEdificio(n){
   dcPintar();
 }
 function dcConectar(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dc-menu-dragon]'), function(b){
+    b.addEventListener('click', function(){ dcAbrirMenuDragon(+b.getAttribute('data-dc-menu-dragon')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dc-menu-habitat]'), function(b){
+    b.addEventListener('click', function(){ dcAbrirHabitat(+b.getAttribute('data-dc-menu-habitat')); });
+  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-dc-mejorar-edificio]'), function(b){
     b.addEventListener('click', function(){ dcMejorarEdificio(b.getAttribute('data-dc-mejorar-edificio')); });
   });
@@ -21883,14 +21930,16 @@ function dcConectar(){
                   energia:0, energiaRival:0, escenario:dcEscenarioArena(),
                   log:'⚔️ ¡A pelear! Elige uno de tus ataques. La energía carga tu ataque especial ✨.', terminado:false };
       dcPintarArena();
-      var winArena = document.querySelector('.dc-window[data-win="arena"]');
-      if(winArena) winArena.scrollIntoView({ behavior:'smooth', block:'start' });
     });
   });
 }
 if($('dcHabitats')){
-  $('dcModoLibre').addEventListener('click', function(){ dcModo = 'libre'; dcPintar(); });
-  $('dcModoHistoria').addEventListener('click', function(){ dcModo = 'historia'; dcPintar(); });
+  $('dcModoLibre').addEventListener('click', function(){
+    dcPila = []; dcVista = 'inicio'; dcModo = 'libre'; dcPintar(); dcScrollArriba();
+  });
+  $('dcModoHistoria').addEventListener('click', function(){
+    if(dcVista !== 'historia') dcIrA('historia');
+  });
   dcPintar();
   setInterval(function(){ if(activo('screenDragonCity')) dcPintar(); }, 1000);
 }
@@ -21941,26 +21990,70 @@ function dcEscenaInit(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-dc-win]'), function(b){
     b.addEventListener('click', function(){ dcAbrirVentana(b.getAttribute('data-dc-win')); });
   });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-dc-win-close]'), function(b){
-    b.addEventListener('click', function(){
-      var w = b.closest('.dc-window'); if(w) w.hidden = true;
-    });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dc-volver]'), function(b){
+    b.addEventListener('click', function(){ dcVolverVista(); });
   });
   setInterval(function(){
-    if(activo('screenDragonCity') && dcModo === 'libre' && !dcEsc.corriendo){
+    if(activo('screenDragonCity') && dcVista === 'inicio' && !dcEsc.corriendo){
       dcEsc.corriendo = true;
       dcEscenaAjustar();
       requestAnimationFrame(dcEscFrame);
     }
   }, 400);
 }
-function dcAbrirVentana(nombre){
-  Array.prototype.forEach.call(document.querySelectorAll('.dc-window'), function(w){
-    w.hidden = w.getAttribute('data-win') !== nombre;
-  });
-  var win = document.querySelector('.dc-window[data-win="' + nombre + '"]');
-  if(win) setTimeout(function(){ win.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60);
+function dcAbrirVentana(nombre){ dcIrA(nombre); }
+/* ---------- Navegación por pantallas completas ---------- */
+function dcScrollArriba(){
+  // Al abrir una pantalla completa se sube a su inicio (su botón Volver),
+  // para que se sienta como una página nueva y no haya que bajar a buscarla.
+  var scr = $('screenDragonCity'), destino = scr;
+  if(dcVista === 'dragon') destino = $('dcDragonPage');
+  else if(dcVista === 'habitat') destino = $('dcHabitatPage');
+  else if(dcVista === 'historia') destino = $('dcHistoria');
+  else if(dcVista !== 'inicio') destino = document.querySelector('.dc-window[data-win="' + dcVista + '"]');
+  destino = destino || scr;
+  if(destino){
+    var y = destino.getBoundingClientRect().top + window.scrollY - 78;
+    window.scrollTo({ top:Math.max(0, y), behavior:'smooth' });
+  }
 }
+function dcMostrarVista(){
+  var libre = $('dcLibre'), hist = $('dcHistoria');
+  if(!libre || !hist) return;
+  libre.hidden = dcVista === 'historia';
+  hist.hidden = dcVista !== 'historia';
+  var ciudad = $('dcCiudadVista');
+  if(ciudad) ciudad.hidden = dcVista !== 'inicio';
+  Array.prototype.forEach.call(document.querySelectorAll('.dc-window'), function(w){
+    w.hidden = w.getAttribute('data-win') !== dcVista;
+  });
+  var dp = $('dcDragonPage'); if(dp) dp.hidden = dcVista !== 'dragon';
+  var hp = $('dcHabitatPage'); if(hp) hp.hidden = dcVista !== 'habitat';
+  dcModo = dcVista === 'historia' ? 'historia' : 'libre';
+}
+function dcIrA(vista, dragonId, habitatI){
+  if(dcVista === vista && vista !== 'dragon' && vista !== 'habitat') return;
+  dcPila.push({ vista:dcVista, dragonId:dcDragonVistaId, habitatI:dcHabitatVistaI, y:window.scrollY });
+  dcVista = vista;
+  if(dragonId !== undefined) dcDragonVistaId = dragonId;
+  if(habitatI !== undefined) dcHabitatVistaI = habitatI;
+  dcPintar();
+  dcScrollArriba();
+}
+function dcVolverVista(){
+  if(!dcPila.length) return false;
+  var prev = dcPila.pop();
+  dcVista = prev.vista;
+  dcDragonVistaId = prev.dragonId;
+  dcHabitatVistaI = prev.habitatI;
+  dcPintar();
+  if(dcVista === 'inicio') dcEscenaAjustar();
+  window.scrollTo(0, prev.y || 0);
+  return true;
+}
+window.__dcBackHook = function(){ return dcVolverVista(); };
+function dcAbrirMenuDragon(id){ dcEscSel(id); dcIrA('dragon', id); }
+function dcAbrirHabitat(i){ dcIrA('habitat', undefined, i); }
 function dcEscenaLayout(){
   var habs = [], cols = 4, i;
   for(i=0;i<dc.habitats.length;i++){
@@ -22027,7 +22120,7 @@ function dcEscPuntoCasa(casa){
   return { x:z.x + Math.cos(a)*z.rx*r, y:z.y + Math.sin(a)*z.ry*r - 6 };
 }
 function dcEscFrame(ts){
-  if(!activo('screenDragonCity') || dcModo !== 'libre'){ dcEsc.corriendo = false; return; }
+  if(!activo('screenDragonCity') || dcVista !== 'inicio'){ dcEsc.corriendo = false; return; }
   var dt = Math.min(0.05, (ts - (dcEsc.ultimo || ts)) / 1000);
   dcEsc.ultimo = ts; dcEsc.t += dt;
   if(ts - dcEsc.ultimoSync > 600){ dcEsc.ultimoSync = ts; dcEscSync(); }
@@ -23454,6 +23547,13 @@ function dcEscUp(ev){
     var d = dc.dragones.filter(function(x){ return x.id === drag.id; })[0];
     var e = dcEsc.ent[drag.id];
     if(!drag.movio){
+      var ahoraTap = Date.now();
+      if(dcEsc.ultimoTap && dcEsc.ultimoTap.id === drag.id && ahoraTap - dcEsc.ultimoTap.t < 480){
+        dcEsc.ultimoTap = null;
+        dcAbrirMenuDragon(drag.id); // doble toque/clic: menú-página del dragón
+        return;
+      }
+      dcEsc.ultimoTap = { id:drag.id, t:ahoraTap };
       dcEscSel(drag.id);
       if(e){ e.salto = 1; dcEscParticulas(e.x, e.y-50, '⭐', 5); }
     } else if(d && e){
@@ -23507,7 +23607,7 @@ function dcEscTap(p){
       dcEscTexto(zona.z.x, zona.z.y-110, '+' + pendiente + ' 🪙', '#8a5a00');
       dcPintar();
     } else {
-      dcEscTarjetaHabitat(zona.i);
+      dcAbrirHabitat(zona.i);
     }
     return;
   }
@@ -23568,64 +23668,156 @@ function dcEscSel(id){
   if(!id){ card.hidden = true; card.innerHTML = ''; return; }
   var d = dc.dragones.filter(function(x){ return x.id === id; })[0];
   if(!d){ card.hidden = true; return; }
-  var costo = 10 * d.nivel, casa = dcCasaDe(d);
   card.hidden = false;
   card.innerHTML =
-    '<strong>' + dcEmojis(d) + ' ' + dcNombre(d) + '</strong> · Nivel ' + d.nivel + ' · ' + dcEtapa(d.nivel).nombre +
-    ' · ⚔️ ' + dcAtaque(d) + ' · ❤️ ' + dcVida(d) +
-    '<br><small>' + (casa >= 0 ? 'Vive en el hábitat de ' + DC_ELEMENTOS[dc.habitats[casa].elemento].nombre
-                               : 'Sin hábitat: cómprale uno en la tienda') +
-    ' · Arrástralo para moverlo de hábitat</small><br>' +
-    '<button class="dc-btn oro" id="dcSelAlimentar"' + (dc.comida < costo || d.nivel >= 30 ? ' disabled' : '') + '>' +
-      (d.nivel >= 30 ? 'Nivel máximo ✨' : '🍎 Alimentar (' + costo + ')') + '</button>' +
-    '<button class="dc-btn" id="dcSelAcariciar">🤲 Acariciar</button>' +
-    '<button class="dc-btn" id="dcSelBatalla">⚔️ Batalla</button>' +
-    '<button class="dc-btn" id="dcSelCriar">💗 Criar</button>' +
-    '<button class="dc-btn" id="dcSelCerrar">✖</button>';
-  $('dcSelAlimentar').addEventListener('click', function(){
-    if(dcAlimentar(d)) dcEscSel(d.id);
+    '<div class="dc-selbar"><strong>' + dcEmojis(d) + ' ' + dcNombre(d) + '</strong>' +
+    '<span>Nivel ' + d.nivel + ' · ' + dcEtapa(d.nivel).nombre + '</span>' +
+    '<button class="dc-btn oro" id="dcSelMenu">🐉 Abrir su menú</button>' +
+    '<button class="dc-btn" id="dcSelCerrar">✖</button></div>' +
+    '<small>Toca dos veces al dragón para abrir su menú · arrástralo para moverlo de hábitat</small>';
+  $('dcSelMenu').addEventListener('click', function(){ dcAbrirMenuDragon(d.id); });
+  $('dcSelCerrar').addEventListener('click', function(){ dcEscSel(null); });
+}
+function dcEscTarjetaHabitat(i){ dcAbrirHabitat(i); }
+
+/* ---------- Menú-página del dragón (doble toque) ---------- */
+var dcDragonFirma = '';
+function dcPintarDragonPage(){
+  var body = $('dcDragonBody'); if(!body) return;
+  var d = dc.dragones.filter(function(x){ return x.id === dcDragonVistaId; })[0];
+  if(!d){ body.innerHTML = '<p class="dc-log">Este dragón ya no está en tu ciudad.</p>'; return; }
+  var costo = 10 * d.nivel, casa = dcCasaDe(d), esp = dcEspecieDe(d);
+  var firma = [d.id, d.nivel, dc.comida, dc.oro, dc.gemas, casa,
+               dc.habitats.map(function(h){ return h.nivel; }).join(',')].join('|');
+  if(firma === dcDragonFirma && body.innerHTML) return;
+  dcDragonFirma = firma;
+  var costo5 = 0, n5 = 0;
+  for(var k = 0; k < 5 && d.nivel + k < 30; k++){ costo5 += 10 * (d.nivel + k); n5++; }
+  var siguienteEtapa = d.nivel < 5 ? 'Juvenil 🌱 en el nivel 5'
+    : d.nivel < 10 ? 'Adulto 🐉 en el nivel 10'
+    : d.nivel < 20 ? 'Anciano legendario 👑 en el nivel 20' : 'Etapa máxima 👑';
+  body.innerHTML =
+    '<div class="dc-dragon-hero">' + dcArteImg(d, 'dc-arte-grande') +
+    '<span class="dc-name">' + dcEmojis(d) + ' ' + dcNombre(d) + '</span>' +
+    '<span class="dc-sub">Nivel ' + d.nivel + ' · ' + dcEtapa(d.nivel).nombre +
+    (esp && esp.rareza ? ' · ' + esp.rareza : '') + '<br>' +
+    d.elementos.map(function(e){ return DC_ELEMENTOS[e].emoji + ' ' + DC_ELEMENTOS[e].nombre; }).join(' · ') +
+    '<br>⚔️ Ataque ' + dcAtaque(d) + ' · ❤️ Vida ' + dcVida(d) +
+    '<br>' + (casa >= 0 ? '🏠 Vive en el hábitat de ' + DC_ELEMENTOS[dc.habitats[casa].elemento].nombre + ' (Nv.' + dc.habitats[casa].nivel + ')'
+                        : 'Sin hábitat: cómprale uno en la tienda') +
+    '<br>Próxima evolución: ' + siguienteEtapa +
+    (esp && esp.desc ? '<br><em>' + esp.desc + '</em>' : '') + '</span></div>' +
+    '<div class="dc-acciones">' +
+    '<button class="dc-btn oro" id="dcDragAlimentar"' + (dc.comida < costo || d.nivel >= 30 ? ' disabled' : '') + '>' +
+      (d.nivel >= 30 ? '✨ Nivel máximo' : '🍎 Alimentar<small>' + costo + ' de comida · sube al nivel ' + (d.nivel+1) + ' · tienes ' + dc.comida.toLocaleString('es-MX') + ' 🍎</small>') + '</button>' +
+    (n5 > 1 ? '<button class="dc-btn oro" id="dcDragAlimentar5"' + (dc.comida < costo5 ? ' disabled' : '') + '>🍎🍎 Alimentar ×' + n5 +
+      '<small>' + costo5.toLocaleString('es-MX') + ' de comida · hasta el nivel ' + (d.nivel+n5) + '</small></button>' : '') +
+    '<button class="dc-btn" id="dcDragAcariciar">🤲 Acariciar<small>Le encanta 💗</small></button>' +
+    '<button class="dc-btn" id="dcDragCruzar">💗 Cruzar<small>Ir al criadero con este dragón</small></button>' +
+    '<button class="dc-btn" id="dcDragPelear">⚔️ Pelear<small>Arena de batallas y ligas</small></button>' +
+    (casa >= 0 ? '<button class="dc-btn" id="dcDragHabitat">🏰 Su hábitat<small>Mejorarlo y ver quién vive ahí</small></button>' : '') +
+    '</div>' +
+    '<h4 class="menu-group-title">🏠 Cambiar de hábitat</h4>' +
+    '<div class="dc-acciones">' +
+    dc.habitats.map(function(h, i){
+      var compatible = d.elementos.indexOf(h.elemento) !== -1;
+      var ocupantes = dcEscOcupantes(i, d.id), capacidad = dcCapacidad(h);
+      var esCasa = casa === i;
+      return '<button class="dc-btn" data-dc-mover-habitat="' + i + '"' +
+        (!compatible || esCasa || ocupantes >= capacidad ? ' disabled' : '') + '>' +
+        DC_ELEMENTOS[h.elemento].emoji + ' Hábitat de ' + DC_ELEMENTOS[h.elemento].nombre + ' Nv.' + h.nivel +
+        '<small>' + (esCasa ? 'Aquí vive ahora 🏠'
+          : !compatible ? 'No es de su elemento'
+          : ocupantes >= capacidad ? 'Lleno (' + ocupantes + '/' + capacidad + ')'
+          : 'Dragones: ' + ocupantes + '/' + capacidad) + '</small></button>';
+    }).join('') + '</div>';
+  var bA = $('dcDragAlimentar');
+  if(bA) bA.addEventListener('click', function(){ dcDragonFirma = ''; dcAlimentar(d); });
+  var bA5 = $('dcDragAlimentar5');
+  if(bA5) bA5.addEventListener('click', function(){
+    dcDragonFirma = '';
+    for(var j = 0; j < n5; j++){ if(!dcAlimentar(d)) break; }
   });
-  $('dcSelAcariciar').addEventListener('click', function(){
-    var e = dcEsc.ent[d.id];
+  $('dcDragAcariciar').addEventListener('click', function(){
+    var e = dcEsc && dcEsc.ent[d.id];
     if(e){ e.salto = 1; dcEscParticulas(e.x, e.y-56, '💗', 9); }
     dcMsg('🤲 Acariciaste a ' + dcNombre(d) + '. ¡Está feliz! 💗');
+    var img = body.querySelector('.dc-arte-grande');
+    if(img){ img.style.transform = 'scale(1.08)'; setTimeout(function(){ img.style.transform = ''; }, 260); }
   });
-  $('dcSelBatalla').addEventListener('click', function(){
-    dcAbrirVentana('arena');
-    var b = document.querySelector('[data-dc-pelear="' + d.id + '"]');
-    if(b) setTimeout(function(){ b.click(); }, 80);
-  });
-  $('dcSelCriar').addEventListener('click', function(){
-    dcAbrirVentana('criadero');
+  $('dcDragCruzar').addEventListener('click', function(){
+    dcIrA('criadero');
     if(dcSelA !== d.id && dcSelB !== d.id){
       var b = document.querySelector('[data-dc-criar="' + d.id + '"]');
       if(b) setTimeout(function(){ b.click(); }, 80);
     }
   });
-  $('dcSelCerrar').addEventListener('click', function(){ dcEscSel(null); });
-}
-function dcEscTarjetaHabitat(i){
-  var h = dc.habitats[i], card = $('dcSelCard'); if(!card) return;
-  dcEsc.sel = null;
-  var costo = dcCostoHabitat(h);
-  card.hidden = false;
-  card.innerHTML =
-    '<strong>' + DC_ELEMENTOS[h.elemento].emoji + ' Hábitat de ' + DC_ELEMENTOS[h.elemento].nombre +
-    '</strong> · Nivel ' + h.nivel + '<br><small>Dragones: ' + dcEscOcupantes(i,-1) + '/' + dcCapacidad(h) +
-    ' · Produce ' + dcProduccion(h) + ' 🪙/min · Guarda hasta ' + dcTopeOro(h).toLocaleString('es-MX') + ' 🪙' +
-    (h.nivel < 10 ? '<br>Nivel ' + (h.nivel+1) + ': caben ' + (3+h.nivel) + ' dragones, guarda ' +
-      (300*(h.nivel+1) + 100*h.nivel*h.nivel).toLocaleString('es-MX') + ' 🪙 y produce más oro' : '') +
-    '<br>Toca el hábitat cuando tenga 🪙 para recoger el oro</small><br>' +
-    (h.nivel < 10
-      ? '<button class="dc-btn oro" id="dcHabMejorar"' + (dcPuedePagar(costo) ? '' : ' disabled') + '>⬆️ Mejorar (' + dcTextoCosto(costo) + ')</button>'
-      : '<span>Nivel máximo ✨</span>') +
-    '<button class="dc-btn" id="dcHabCerrar">✖</button>';
-  var bm = $('dcHabMejorar');
-  if(bm) bm.addEventListener('click', function(){
-    var b = document.querySelector('[data-dc-mejorar="' + i + '"]');
-    if(b){ b.click(); dcEscTarjetaHabitat(i); }
+  $('dcDragPelear').addEventListener('click', function(){
+    dcIrA('arena');
+    var b = document.querySelector('[data-dc-pelear="' + d.id + '"]');
+    if(b) setTimeout(function(){ b.click(); }, 80);
   });
-  $('dcHabCerrar').addEventListener('click', function(){ card.hidden = true; });
+  var bH = $('dcDragHabitat');
+  if(bH) bH.addEventListener('click', function(){ dcAbrirHabitat(casa); });
+  Array.prototype.forEach.call(body.querySelectorAll('[data-dc-mover-habitat]'), function(b){
+    b.addEventListener('click', function(){
+      var i = +b.getAttribute('data-dc-mover-habitat');
+      d.casa = i;
+      if(dcEsc && dcEsc.ent[d.id]){
+        var e = dcEsc.ent[d.id]; e.casa = i;
+        var q = dcEscPuntoCasa(i); e.tx = q.x; e.ty = q.y; e.estado = 'volver'; e.vuela = true;
+      }
+      dcGuardar(); dcDragonFirma = '';
+      dcMsg('🏠 ¡' + dcNombre(d) + ' ahora vive en el hábitat de ' + DC_ELEMENTOS[dc.habitats[i].elemento].nombre + '!');
+      dcPintar();
+    });
+  });
+}
+
+/* ---------- Página completa del hábitat ---------- */
+var dcHabitatFirma = '';
+function dcPintarHabitatPage(){
+  var body = $('dcHabitatBody'); if(!body) return;
+  var i = dcHabitatVistaI, h = dc.habitats[i];
+  if(!h){ body.innerHTML = '<p class="dc-log">Este hábitat ya no está en tu ciudad.</p>'; return; }
+  var dentro = dcEnHabitat(h), pendiente = dcOroPendiente(h), costo = dcCostoHabitat(h);
+  var firma = [i, h.nivel, pendiente, dc.oro, dc.gemas,
+               dentro.map(function(d){ return d.id + ':' + d.nivel; }).join(',')].join('|');
+  if(firma === dcHabitatFirma && body.innerHTML) return;
+  dcHabitatFirma = firma;
+  body.innerHTML =
+    '<h4 class="dc-page-title">' + DC_ELEMENTOS[h.elemento].emoji + ' Hábitat de ' + DC_ELEMENTOS[h.elemento].nombre + '</h4>' +
+    '<div class="dc-panel"><p class="dc-log">Nivel ' + h.nivel + ' · Dragones: ' + dentro.length + '/' + dcCapacidad(h) +
+    '<br>Produce ' + dcProduccion(h) + ' 🪙/min · Guarda hasta ' + dcTopeOro(h).toLocaleString('es-MX') + ' 🪙' +
+    '<br>Oro listo para recoger: <strong>' + pendiente.toLocaleString('es-MX') + ' 🪙</strong>' +
+    (h.nivel < 10 ? '<br>Nivel ' + (h.nivel+1) + ': caben ' + (3+h.nivel) + ' dragones, guarda ' +
+      (300*(h.nivel+1) + 100*h.nivel*h.nivel).toLocaleString('es-MX') + ' 🪙 y produce más oro' : '<br>Nivel máximo ✨') +
+    '</p></div>' +
+    '<div class="dc-acciones">' +
+    '<button class="dc-btn oro" id="dcHabOro"' + (pendiente < 1 ? ' disabled' : '') + '>🪙 Recoger oro<small>' + pendiente.toLocaleString('es-MX') + ' 🪙 listos</small></button>' +
+    (h.nivel < 10 ? '<button class="dc-btn" id="dcHabMejorar"' + (dcPuedePagar(costo) ? '' : ' disabled') + '>⬆️ Mejorar hábitat<small>' + dcTextoCosto(costo) + '</small></button>' : '') +
+    '</div>' +
+    '<h4 class="menu-group-title">🐉 Dragones que viven aquí</h4>' +
+    (dentro.length ? '<div class="dc-grid">' + dentro.map(function(d){
+        return '<div class="dc-card">' + dcArteImg(d) +
+          '<span class="dc-name">' + dcNombre(d) + '</span>' +
+          '<span class="dc-sub">Nivel ' + d.nivel + ' · ' + dcEtapa(d.nivel).nombre + '</span>' +
+          '<button class="dc-btn oro" data-dc-menu-dragon="' + d.id + '">🐉 Abrir menú</button></div>';
+      }).join('') + '</div>'
+      : '<p class="dc-log">Todavía no vive ningún dragón aquí. Arrastra uno compatible desde la ciudad o cómpralo en la tienda.</p>');
+  var bO = $('dcHabOro');
+  if(bO) bO.addEventListener('click', function(){
+    var b = document.querySelector('[data-dc-oro="' + i + '"]');
+    if(b){ dcHabitatFirma = ''; b.click(); }
+  });
+  var bM = $('dcHabMejorar');
+  if(bM) bM.addEventListener('click', function(){
+    var b = document.querySelector('[data-dc-mejorar="' + i + '"]');
+    if(b){ dcHabitatFirma = ''; b.click(); }
+  });
+  Array.prototype.forEach.call(body.querySelectorAll('[data-dc-menu-dragon]'), function(b){
+    b.addEventListener('click', function(){ dcAbrirMenuDragon(+b.getAttribute('data-dc-menu-dragon')); });
+  });
 }
 dcEscenaInit();
 

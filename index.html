@@ -1246,6 +1246,12 @@
   /* Ordena la escritura: fichas de palabras */
   .nj-chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:12px 0; }
   .exp-chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:12px 0 4px; }
+  .menu-filter-btn{ display:flex; align-items:center; gap:8px; width:100%; text-align:left;
+    border:2px solid var(--gold,#c9a227); background:linear-gradient(180deg,#fff8ee,#ffeedd);
+    color:var(--ink,#5b2333); border-radius:14px; padding:12px 16px; font:inherit;
+    font-weight:700; cursor:pointer; margin:10px 0 4px; touch-action:manipulation; }
+  .menu-filter-btn:active{ transform:scale(.99); }
+  .menu-filter-arrow{ margin-left:auto; }
   .exp-chip{ border:2px solid var(--rose-light,#e8a7b8); background:#fff; color:var(--ink,#5b2333);
     border-radius:999px; padding:7px 14px; font:inherit; font-size:.92rem; cursor:pointer;
     touch-action:manipulation; }
@@ -3102,6 +3108,10 @@
       <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
       <h3 class="game-title">Menú ♥</h3>
       <p class="game-desc">Aquí están todos tus apartados, mi vida. Toca el que quieras abrir.</p>
+      <button class="menu-filter-btn" type="button" data-open-game="screenExplorar">
+        <span aria-hidden="true">🔎</span> Filtrar por tipo: amor, aventura, diario, fe, Navidad…
+        <span class="menu-filter-arrow" aria-hidden="true">→</span>
+      </button>
       <div class="page-search menu-search">
         <label class="search-label" for="searchInputMenu">¿Buscas algo? Escríbelo aquí ♥</label>
         <div class="search-field">
@@ -7532,7 +7542,7 @@
     <div class="game-card" id="screenDragonCity">
       <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
       <h3 class="game-title">DragonCity 🐉 <span class="badge-nuevo">¡NUEVO!</span></h3>
-      <p class="game-desc">Construye tu ciudad de dragones: en el <strong>modo libre</strong> crea hábitats, cruza dragones, alimenta y pelea en la arena; en el <strong>modo historia</strong> avanza por <strong>60 capítulos</strong> de misiones y jefes. Hay <strong>260 especies</strong> por descubrir, incluidos 5 dragones por festividad y tu ciudad se guarda automáticamente.</p>
+      <p class="game-desc">👆 Toca un dragón para alimentarlo, arrástralo de hábitat y toca edificios y hábitats con 🪙. <strong>260 especies</strong> · <strong>60 capítulos</strong> de historia · tu ciudad se guarda sola.</p>
       <div class="game-hud" aria-label="Recursos de DragonCity">
         <span class="hud-item">🪙 Oro<strong id="dcGold">0</strong></span>
         <span class="hud-item">🍎 Comida<strong id="dcFood">0</strong></span>
@@ -7547,22 +7557,61 @@
       <p class="nj-msg" id="dcMsg" role="status"></p>
 
       <div id="dcLibre">
-        <h4 class="menu-group-title">🏰 Tu ciudad</h4>
-        <div class="dc-grid" id="dcHabitats"></div>
-        <h4 class="menu-group-title">🐉 Mis dragones</h4>
-        <div class="dc-grid" id="dcDragons"></div>
-        <h4 class="menu-group-title">🥚 Criadero</h4>
-        <div class="dc-panel" id="dcBreed"></div>
-        <h4 class="menu-group-title">🌾 Granja</h4>
-        <div class="dc-panel" id="dcFarm"></div>
-        <h4 class="menu-group-title">🛒 Tienda</h4>
-        <div class="dc-grid" id="dcShop"></div>
-        <h4 class="menu-group-title">⚔️ Arena de batallas</h4>
-        <div class="dc-panel" id="dcArena"></div>
-        <h4 class="menu-group-title">🎯 Misiones diarias y semanales</h4>
-        <div class="dc-panel" id="dcMissions"></div>
-        <h4 class="menu-group-title">📒 Álbum de dragones</h4>
-        <div class="dc-panel" id="dcAlbum"></div>
+        <div class="dc-stage">
+          <canvas id="dcCanvas" aria-label="Ciudad de dragones interactiva: toca y arrastra los dragones"></canvas>
+          <div class="dc-zoom">
+            <button class="dc-zoom-btn" id="dcZoomIn" type="button" aria-label="Acercar">+</button>
+            <button class="dc-zoom-btn" id="dcZoomOut" type="button" aria-label="Alejar">−</button>
+          </div>
+        </div>
+        <p class="dc-hint">👆 Toca un dragón · arrástralo de hábitat · toca edificios y hábitats con 🪙</p>
+        <div class="dc-selcard" id="dcSelCard" hidden></div>
+        <div class="exp-chips" role="group" aria-label="Lugares de la ciudad">
+          <button class="exp-chip" type="button" data-dc-win="criadero">🥚 Criadero</button>
+          <button class="exp-chip" type="button" data-dc-win="granja">🌾 Granja</button>
+          <button class="exp-chip" type="button" data-dc-win="tienda">🛒 Tienda</button>
+          <button class="exp-chip" type="button" data-dc-win="arena">⚔️ Arena</button>
+          <button class="exp-chip" type="button" data-dc-win="misiones">🎯 Misiones</button>
+          <button class="exp-chip" type="button" data-dc-win="album">📒 Álbum</button>
+          <button class="exp-chip" type="button" data-dc-win="ciudad">🏰 Hábitats y dragones</button>
+        </div>
+        <div class="dc-window" data-win="ciudad" hidden>
+          <button class="dc-btn dc-win-close" type="button" data-dc-win-close>✖ Cerrar</button>
+          <h4 class="menu-group-title">🏰 Tu ciudad</h4>
+          <div class="dc-grid" id="dcHabitats"></div>
+          <h4 class="menu-group-title">🐉 Mis dragones</h4>
+          <div class="dc-grid" id="dcDragons"></div>
+        </div>
+        <div class="dc-window" data-win="criadero" hidden>
+          <button class="dc-btn dc-win-close" type="button" data-dc-win-close>✖ Cerrar</button>
+          <h4 class="menu-group-title">🥚 Criadero</h4>
+          <div class="dc-panel" id="dcBreed"></div>
+        </div>
+        <div class="dc-window" data-win="granja" hidden>
+          <button class="dc-btn dc-win-close" type="button" data-dc-win-close>✖ Cerrar</button>
+          <h4 class="menu-group-title">🌾 Granja</h4>
+          <div class="dc-panel" id="dcFarm"></div>
+        </div>
+        <div class="dc-window" data-win="tienda" hidden>
+          <button class="dc-btn dc-win-close" type="button" data-dc-win-close>✖ Cerrar</button>
+          <h4 class="menu-group-title">🛒 Tienda</h4>
+          <div class="dc-grid" id="dcShop"></div>
+        </div>
+        <div class="dc-window" data-win="arena" hidden>
+          <button class="dc-btn dc-win-close" type="button" data-dc-win-close>✖ Cerrar</button>
+          <h4 class="menu-group-title">⚔️ Arena de batallas</h4>
+          <div class="dc-panel" id="dcArena"></div>
+        </div>
+        <div class="dc-window" data-win="misiones" hidden>
+          <button class="dc-btn dc-win-close" type="button" data-dc-win-close>✖ Cerrar</button>
+          <h4 class="menu-group-title">🎯 Misiones diarias y semanales</h4>
+          <div class="dc-panel" id="dcMissions"></div>
+        </div>
+        <div class="dc-window" data-win="album" hidden>
+          <button class="dc-btn dc-win-close" type="button" data-dc-win-close>✖ Cerrar</button>
+          <h4 class="menu-group-title">📒 Álbum de dragones</h4>
+          <div class="dc-panel" id="dcAlbum"></div>
+        </div>
       </div>
 
       <div id="dcHistoria" hidden>
@@ -19750,6 +19799,21 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   .dc-fighter{ min-width:130px; }
   .dc-fighter .dc-emoji{ font-size:54px; display:block; }
   .dc-log{ font-size:.9rem; color:#6b3d12; min-height:1.4em; margin:8px 0; }
+  .dc-stage{ position:relative; margin:10px 0 4px; }
+  #dcCanvas{ width:100%; height:min(66vh,580px); display:block; border-radius:18px;
+    border:3px solid #bfe3f5; background:#bfe9ff; touch-action:none; cursor:grab;
+    box-shadow:0 10px 28px rgba(60,120,160,.28); }
+  #dcCanvas:active{ cursor:grabbing; }
+  .dc-zoom{ position:absolute; top:10px; right:10px; display:flex; flex-direction:column; gap:6px; }
+  .dc-zoom-btn{ width:42px; height:42px; border-radius:50%; border:2px solid #c9a227;
+    background:rgba(255,255,255,.94); color:#6b3d12; font:inherit; font-size:22px;
+    font-weight:800; cursor:pointer; touch-action:manipulation; line-height:1; }
+  .dc-hint{ text-align:center; font-size:.88rem; color:#8a6a45; margin:4px 0 2px; }
+  .dc-selcard{ background:linear-gradient(180deg,#fff8ee,#ffeedd); border:2px solid #e8c98a;
+    border-radius:16px; padding:12px 14px; margin:8px 0; text-align:center; color:#6b3d12;
+    box-shadow:0 6px 18px rgba(160,110,40,.18); }
+  .dc-window{ position:relative; margin-top:6px; }
+  .dc-win-close{ float:right; }
 </style>
 <style>
   /* ===== Pantalla grande: laptop y celular en horizontal =====
@@ -19766,6 +19830,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     #screenMeowdoku .mw-cell{ font-size:clamp(26px, 5.5vh, 44px); }
     #cbCanvas{ width:min(62vh, 520px); }
     #screenDragonCity .dc-grid{ grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
+    #dcCanvas{ height:min(78vh,800px); }
     #screenDragonCity .game-desc, #screenMeowdoku .game-desc, #screenCoinBounce .game-desc{ max-width:820px; }
   }
   @media (orientation: landscape) and (max-height: 500px){
@@ -19780,6 +19845,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     }
     #cbCanvas{ width:min(52vh, 88vw); }
     #screenDragonCity .dc-grid{ grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); }
+    #dcCanvas{ height:calc(100vh - 215px); min-height:240px; }
     .game-title{ font-size:1.3rem; }
     .game-hud{ margin-bottom:8px; }
   }
@@ -20531,7 +20597,12 @@ function dcMultiplicador(d){
 function dcAtaque(d){ return Math.round((8 + d.nivel * 4) * dcMultiplicador(d)); }
 function dcVida(d){ return Math.round((40 + d.nivel * 15) * dcMultiplicador(d)); }
 function dcEnHabitat(h){
-  return dc.dragones.filter(function(d){ return d.elementos.indexOf(h.elemento) !== -1; });
+  var idx = dc.habitats.indexOf(h);
+  return dc.dragones.filter(function(d){
+    if(d.casa !== undefined && d.casa !== null && dc.habitats[d.casa] &&
+       d.elementos.indexOf(dc.habitats[d.casa].elemento) !== -1) return d.casa === idx;
+    return d.elementos.indexOf(h.elemento) !== -1;
+  });
 }
 function dcProduccion(h){
   return Math.round(dcEnHabitat(h).reduce(function(s,d){ return s + 4 + d.nivel * 2; }, 0) * (1 + (h.nivel-1) * 0.6));
@@ -21201,6 +21272,889 @@ if($('dcHabitats')){
   dcPintar();
   setInterval(function(){ if(activo('screenDragonCity')) dcPintar(); }, 1000);
 }
+
+/* ===== DragonCity: escena interactiva (ciudad viva en canvas) =====
+   Isla flotante con hábitats y edificios tocables, dragones animados que
+   caminan/vuelan, se pueden tocar, acariciar, alimentar y arrastrar de
+   hábitat. Arte propio dibujado con código. La mecánica y el progreso
+   guardado (dragoncity-v2) no cambian. */
+var DC_COLORES = {
+  fuego:['#e85d3d','#ffb347','#8f2d16'], agua:['#3d8be8','#9fd8ff','#1d4e89'],
+  tierra:['#a9743f','#d9b380','#5f3d1e'], planta:['#4da653','#a8e063','#27632e'],
+  electrico:['#e8b93d','#ffe97a','#9a7414'], hielo:['#6fc7e8','#dff6ff','#2e7ea6'],
+  metal:['#8a93a6','#d7dde8','#4c5468'], oscuro:['#5b4a8a','#9a86d8','#2e2350']
+};
+var dcEsc = null; // estado de la escena
+function dcCapacidad(h){ return 2 + h.nivel; }
+function dcCasaDe(d){
+  if(d.casa !== undefined && d.casa !== null && dc.habitats[d.casa] &&
+     d.elementos.indexOf(dc.habitats[d.casa].elemento) !== -1) return d.casa;
+  for(var i=0;i<dc.habitats.length;i++)
+    if(d.elementos.indexOf(dc.habitats[i].elemento) !== -1) return i;
+  return -1;
+}
+function dcEscenaInit(){
+  var cv = $('dcCanvas');
+  if(!cv || dcEsc) return;
+  dcEsc = { cv:cv, ctx:cv.getContext('2d'), cam:{x:750,y:490,z:1,zFit:1},
+    ent:{}, parts:[], textos:[], sel:null, drag:null, pan:null, pinch:null,
+    punteros:{}, corriendo:false, t:0, nubes:[], layout:null, ultimoSync:0 };
+  for(var i=0;i<14;i++) dcEsc.nubes.push({ x:Math.random()*1700-100, y:20+Math.random()*180,
+    s:.6+Math.random()*1.1, v:2+Math.random()*5 });
+  window.__dcEsc = dcEsc; // gancho de prueba
+  dcEscenaLayout();
+  dcEscenaAjustar();
+  window.addEventListener('resize', dcEscenaAjustar);
+  cv.addEventListener('pointerdown', dcEscDown);
+  cv.addEventListener('pointermove', dcEscMove);
+  cv.addEventListener('pointerup', dcEscUp);
+  cv.addEventListener('pointercancel', dcEscUp);
+  cv.addEventListener('wheel', function(e){
+    e.preventDefault();
+    dcEscZoom(e.deltaY < 0 ? 1.12 : 0.89);
+  }, { passive:false });
+  var zin = $('dcZoomIn'), zout = $('dcZoomOut');
+  if(zin) zin.addEventListener('click', function(){ dcEscZoom(1.25); });
+  if(zout) zout.addEventListener('click', function(){ dcEscZoom(0.8); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dc-win]'), function(b){
+    b.addEventListener('click', function(){ dcAbrirVentana(b.getAttribute('data-dc-win')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dc-win-close]'), function(b){
+    b.addEventListener('click', function(){
+      var w = b.closest('.dc-window'); if(w) w.hidden = true;
+    });
+  });
+  setInterval(function(){
+    if(activo('screenDragonCity') && dcModo === 'libre' && !dcEsc.corriendo){
+      dcEsc.corriendo = true;
+      dcEscenaAjustar();
+      requestAnimationFrame(dcEscFrame);
+    }
+  }, 400);
+}
+function dcAbrirVentana(nombre){
+  Array.prototype.forEach.call(document.querySelectorAll('.dc-window'), function(w){
+    w.hidden = w.getAttribute('data-win') !== nombre;
+  });
+  var win = document.querySelector('.dc-window[data-win="' + nombre + '"]');
+  if(win) setTimeout(function(){ win.scrollIntoView({ behavior:'smooth', block:'nearest' }); }, 60);
+}
+function dcEscenaLayout(){
+  var habs = [], cols = 4, i;
+  for(i=0;i<dc.habitats.length;i++){
+    var col = i % cols, fila = Math.floor(i / cols);
+    habs.push({ i:i, x:215 + col*360, y:520 + fila*310, rx:165, ry:88 });
+  }
+  var filas = Math.max(1, Math.ceil(dc.habitats.length / cols));
+  dcEsc.layout = {
+    W:1500, H:520 + filas*310 - 60,
+    edificios:[
+      { id:'criadero', x:235, y:225, rx:130, ry:72, nombre:'Criadero' },
+      { id:'nido',     x:480, y:225, rx:110, ry:66, nombre:'Nido' },
+      { id:'granja',   x:720, y:225, rx:125, ry:70, nombre:'Granja' },
+      { id:'tienda',   x:960, y:225, rx:125, ry:70, nombre:'Tienda' },
+      { id:'arena',    x:1215, y:225, rx:140, ry:76, nombre:'Arena' }
+    ],
+    plaza:{ x:750, y:395, rx:150, ry:60 },
+    habs:habs
+  };
+}
+function dcEscenaAjustar(){
+  if(!dcEsc) return;
+  var cv = dcEsc.cv, r = cv.getBoundingClientRect();
+  if(r.width < 10) return;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(r.width * dpr);
+  cv.height = Math.round(r.height * dpr);
+  dcEsc.dpr = dpr; dcEsc.cw = r.width; dcEsc.ch = r.height;
+  var L = dcEsc.layout;
+  dcEsc.cam.zFit = Math.min(r.width / L.W, r.height / L.H);
+  if(!dcEsc.cam.unaVez){
+    // En vertical se acerca para que los dragones se vean grandes y se
+    // recorre la ciudad arrastrando el cielo; en pantallas anchas cabe todo.
+    dcEsc.cam.z = Math.min(dcEsc.cam.zFit*3.2, Math.max(dcEsc.cam.zFit, r.height / L.H));
+    dcEsc.cam.x = Math.min(L.W/2, (r.width/2) / dcEsc.cam.z + 30);
+    dcEsc.cam.y = Math.min(L.H/2, (r.height/2) / dcEsc.cam.z);
+    dcEsc.cam.unaVez = true;
+  }
+}
+function dcEscZoom(f){
+  var c = dcEsc.cam;
+  c.z = Math.max(c.zFit*0.7, Math.min(c.zFit*3.2, c.z*f));
+}
+function dcEscSync(){
+  if(!dcEsc) return;
+  if(dcEsc.layout.habs.length !== dc.habitats.length){ dcEscenaLayout(); dcEscenaAjustar(); }
+  var vistos = {};
+  dc.dragones.forEach(function(d){
+    vistos[d.id] = 1;
+    if(!dcEsc.ent[d.id]){
+      var casa = dcCasaDe(d), p = dcEscPuntoCasa(casa);
+      dcEsc.ent[d.id] = { id:d.id, x:p.x, y:p.y, tx:p.x, ty:p.y, casa:casa,
+        estado:'idle', t:Math.random()*2, face:Math.random()<.5?-1:1,
+        fase:Math.random()*6.28, vuela:Math.random()<.35, salto:0, come:0 };
+    }
+  });
+  Object.keys(dcEsc.ent).forEach(function(id){ if(!vistos[id]) delete dcEsc.ent[id]; });
+  if(dcEsc.sel && !dc.dragones.some(function(d){ return d.id === dcEsc.sel; })) dcEscSel(null);
+}
+function dcEscPuntoCasa(casa){
+  var L = dcEsc.layout;
+  var z = casa >= 0 ? L.habs[casa] : L.plaza;
+  var a = Math.random()*6.28, r = Math.random()*0.55;
+  return { x:z.x + Math.cos(a)*z.rx*r, y:z.y + Math.sin(a)*z.ry*r - 6 };
+}
+function dcEscFrame(ts){
+  if(!activo('screenDragonCity') || dcModo !== 'libre'){ dcEsc.corriendo = false; return; }
+  var dt = Math.min(0.05, (ts - (dcEsc.ultimo || ts)) / 1000);
+  dcEsc.ultimo = ts; dcEsc.t += dt;
+  if(ts - dcEsc.ultimoSync > 600){ dcEsc.ultimoSync = ts; dcEscSync(); }
+  dcEscActualizar(dt);
+  dcEscDibujar();
+  requestAnimationFrame(dcEscFrame);
+}
+function dcEscActualizar(dt){
+  var t = dcEsc.t;
+  dcEsc.nubes.forEach(function(n){ n.x += n.v*dt; if(n.x > 1650) n.x = -160; });
+  dc.dragones.forEach(function(d){
+    var e = dcEsc.ent[d.id]; if(!e) return;
+    if(dcEsc.drag && dcEsc.drag.id === d.id) return;
+    e.t -= dt;
+    var casa = dcCasaDe(d);
+    if(casa !== e.casa && e.estado !== 'volver'){ e.casa = casa; var p = dcEscPuntoCasa(casa); e.tx = p.x; e.ty = p.y; e.estado = 'ir'; }
+    if(e.salto > 0) e.salto = Math.max(0, e.salto - dt*2.2);
+    if(e.come > 0) e.come = Math.max(0, e.come - dt);
+    if(e.estado === 'idle' && e.t <= 0){
+      var q = dcEscPuntoCasa(e.casa);
+      e.tx = q.x; e.ty = q.y; e.estado = 'ir';
+      e.vuela = Math.random() < 0.35;
+    }
+    if(e.estado === 'ir' || e.estado === 'volver'){
+      var dx = e.tx - e.x, dy = e.ty - e.y, dist = Math.hypot(dx, dy);
+      var vel = e.estado === 'volver' ? 420 : (e.vuela ? 95 : 55);
+      if(dist < 6){ e.estado = 'idle'; e.t = 1.5 + Math.random()*3.5; }
+      else {
+        e.x += dx/dist*vel*dt; e.y += dy/dist*vel*dt;
+        if(Math.abs(dx) > 4) e.face = dx > 0 ? 1 : -1;
+      }
+    }
+  });
+  dcEsc.parts = dcEsc.parts.filter(function(p){
+    p.t += dt; p.x += p.vx*dt; p.y += p.vy*dt; p.vy += (p.grav||0)*dt;
+    return p.t < p.vida;
+  });
+  dcEsc.textos = dcEsc.textos.filter(function(p){ p.t += dt; p.y -= 34*dt; return p.t < 1.6; });
+}
+function dcEscParticulas(x, y, tipo, n){
+  for(var i=0;i<n;i++){
+    var a = Math.random()*6.28, v = 26+Math.random()*70;
+    dcEsc.parts.push({ x:x, y:y, vx:Math.cos(a)*v, vy:-40-Math.random()*80,
+      grav:60, t:0, vida:.9+Math.random()*.7, tipo:tipo, s:13+Math.random()*12 });
+  }
+}
+function dcEscMonedas(x, y, n){
+  for(var i=0;i<n;i++){
+    dcEsc.parts.push({ x:x+(Math.random()-.5)*70, y:y-30, vx:(Math.random()-.5)*60,
+      vy:-120-Math.random()*90, grav:230, t:0, vida:1.1, tipo:'🪙', s:17+Math.random()*9 });
+  }
+}
+function dcEscTexto(x, y, txt, color){
+  dcEsc.textos.push({ x:x, y:y, txt:txt, color:color||'#6b3d12', t:0 });
+}
+/* ---------- Dibujo ---------- */
+function dcEscDibujar(){
+  var ctx = dcEsc.ctx, c = dcEsc.cam, L = dcEsc.layout, t = dcEsc.t;
+  ctx.setTransform(dcEsc.dpr,0,0,dcEsc.dpr,0,0);
+  var cielo = ctx.createLinearGradient(0,0,0,dcEsc.ch);
+  cielo.addColorStop(0,'#8fd4ff'); cielo.addColorStop(.55,'#c9ecff'); cielo.addColorStop(1,'#eaf9ff');
+  ctx.fillStyle = cielo; ctx.fillRect(0,0,dcEsc.cw,dcEsc.ch);
+  ctx.save();
+  ctx.translate(dcEsc.cw/2, dcEsc.ch/2); ctx.scale(c.z, c.z); ctx.translate(-c.x, -c.y);
+  // sol y nubes
+  ctx.fillStyle = '#fff3b0';
+  ctx.beginPath(); ctx.arc(1380, 90, 52, 0, 6.29); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.92)';
+  dcEsc.nubes.forEach(function(n){
+    ctx.beginPath();
+    ctx.ellipse(n.x, n.y, 62*n.s, 22*n.s, 0, 0, 6.29);
+    ctx.ellipse(n.x-38*n.s, n.y+7*n.s, 40*n.s, 16*n.s, 0, 0, 6.29);
+    ctx.ellipse(n.x+40*n.s, n.y+7*n.s, 44*n.s, 17*n.s, 0, 0, 6.29);
+    ctx.fill();
+  });
+  // plaza central
+  dcEscIsla(L.plaza.x, L.plaza.y, L.plaza.rx, L.plaza.ry, '#8fd07a', '#5da34c');
+  ctx.font = '700 21px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = '#2e5b26';
+  ctx.fillText('⛲ Plaza', L.plaza.x, L.plaza.y + L.plaza.ry + 30);
+  // edificios
+  L.edificios.forEach(function(ed){ dcEscEdificio(ed, t); });
+  // hábitats
+  L.habs.forEach(function(z){
+    var h = dc.habitats[z.i]; if(!h) return;
+    dcEscHabitat(z, h, t);
+  });
+  // resaltado al arrastrar
+  if(dcEsc.drag){
+    var d = dc.dragones.filter(function(x){ return x.id === dcEsc.drag.id; })[0];
+    L.habs.forEach(function(z){
+      var h = dc.habitats[z.i];
+      var ok = d && d.elementos.indexOf(h.elemento) !== -1 && dcEscOcupantes(z.i, d.id) < dcCapacidad(h);
+      ctx.strokeStyle = ok ? '#3fae4a' : 'rgba(220,60,60,.55)';
+      ctx.lineWidth = ok ? 7 : 3; ctx.setLineDash([14,10]);
+      ctx.beginPath(); ctx.ellipse(z.x, z.y, z.rx+8, z.ry+8, 0, 0, 6.29); ctx.stroke();
+      ctx.setLineDash([]);
+    });
+  }
+  // dragones ordenados por y
+  var lista = dc.dragones.slice().sort(function(a,b){
+    return (dcEsc.ent[a.id]||{y:0}).y - (dcEsc.ent[b.id]||{y:0}).y;
+  });
+  lista.forEach(function(d){ dcEscDragon(d, t); });
+  // partículas y textos
+  dcEsc.parts.forEach(function(p){
+    ctx.globalAlpha = Math.max(0, 1 - p.t/p.vida);
+    ctx.font = p.s + 'px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText(p.tipo, p.x, p.y);
+  });
+  ctx.globalAlpha = 1;
+  dcEsc.textos.forEach(function(p){
+    ctx.globalAlpha = Math.max(0, 1 - p.t/1.6);
+    ctx.font = '800 25px system-ui'; ctx.textAlign = 'center';
+    ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.9)';
+    ctx.strokeText(p.txt, p.x, p.y);
+    ctx.fillStyle = p.color; ctx.fillText(p.txt, p.x, p.y);
+  });
+  ctx.globalAlpha = 1;
+  ctx.restore();
+}
+function dcEscOcupantes(idx, excluirId){
+  return dc.dragones.filter(function(d){ return d.id !== excluirId && dcCasaDe(d) === idx; }).length;
+}
+function dcEscIsla(x, y, rx, ry, pasto, pastoOscuro){
+  var ctx = dcEsc.ctx;
+  // roca flotante
+  ctx.fillStyle = '#9a7a5c';
+  ctx.beginPath();
+  ctx.moveTo(x-rx*.92, y+ry*.25);
+  ctx.quadraticCurveTo(x-rx*.5, y+ry*1.9, x, y+ry*2.25);
+  ctx.quadraticCurveTo(x+rx*.5, y+ry*1.9, x+rx*.92, y+ry*.25);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.13)';
+  ctx.beginPath();
+  ctx.moveTo(x, y+ry*2.25);
+  ctx.quadraticCurveTo(x+rx*.5, y+ry*1.9, x+rx*.92, y+ry*.25);
+  ctx.lineTo(x+rx*.3, y+ry*.3);
+  ctx.quadraticCurveTo(x+rx*.25, y+ry*1.5, x, y+ry*2.25);
+  ctx.fill();
+  // pasto
+  var g = ctx.createRadialGradient(x, y-ry*.3, rx*.2, x, y, rx);
+  g.addColorStop(0, pasto); g.addColorStop(1, pastoOscuro);
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, 6.29); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(x, y-2, rx-3, ry-3, 0, 3.4, 6.0); ctx.stroke();
+}
+function dcEscHabitat(z, h, t){
+  var ctx = dcEsc.ctx, el = h.elemento;
+  var pastos = { fuego:['#f2a65a','#d97b36'], agua:['#7ec8e8','#4a9ec9'], tierra:['#c9a86a','#a37f45'],
+    planta:['#8fd07a','#5da34c'], electrico:['#f2d06b','#d9ae36'], hielo:['#dff4fc','#a8d8ea'],
+    metal:['#c3cbd8','#93a0b5'], oscuro:['#8a7ab8','#5f4f94'] };
+  dcEscIsla(z.x, z.y, z.rx, z.ry, pastos[el][0], pastos[el][1]);
+  ctx.save();
+  ctx.beginPath(); ctx.ellipse(z.x, z.y, z.rx, z.ry, 0, 0, 6.29); ctx.clip();
+  var bx = z.x - z.rx*.55, by = z.y - z.ry*.25;
+  if(el === 'fuego'){
+    ctx.fillStyle = '#7a4a35';
+    ctx.beginPath(); ctx.moveTo(bx-52, by+34); ctx.lineTo(bx-14, by-58); ctx.lineTo(bx+16, by-58);
+    ctx.lineTo(bx+54, by+34); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ff7a2f';
+    ctx.beginPath(); ctx.ellipse(bx+1, by-56, 17, 7+Math.sin(t*6)*2, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle = 'rgba(255,150,50,.85)';
+    ctx.beginPath(); ctx.moveTo(bx-4, by-52);
+    ctx.quadraticCurveTo(bx+14, by-16, bx+6, by+34); ctx.lineTo(bx-8, by+34);
+    ctx.quadraticCurveTo(bx-14, by-14, bx-4, by-52); ctx.fill();
+  } else if(el === 'agua'){
+    ctx.fillStyle = '#3d9be8';
+    ctx.beginPath(); ctx.ellipse(z.x+18, z.y+8, z.rx*.62, z.ry*.55, 0, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 3;
+    for(var i=0;i<3;i++){
+      ctx.beginPath();
+      ctx.ellipse(z.x+18, z.y+8, z.rx*(.2+.16*i)+Math.sin(t*2+i)*4, z.ry*(.16+.13*i), 0, .4, 2.6);
+      ctx.stroke();
+    }
+    ctx.font = '30px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('🪸', bx+8, by+22);
+  } else if(el === 'tierra'){
+    ctx.fillStyle = '#8a6a4a';
+    [[-46,16,34],[2,-12,46],[48,18,30]].forEach(function(r){
+      ctx.beginPath();
+      ctx.moveTo(bx+r[0]-r[2], by+r[1]+26); ctx.lineTo(bx+r[0]-r[2]*.3, by+r[1]-r[2]);
+      ctx.lineTo(bx+r[0]+r[2]*.5, by+r[1]-r[2]*.6); ctx.lineTo(bx+r[0]+r[2], by+r[1]+26);
+      ctx.closePath(); ctx.fill();
+    });
+    ctx.font = '26px system-ui'; ctx.textAlign = 'center'; ctx.fillText('🌵', z.x+z.rx*.55, z.y+26);
+  } else if(el === 'planta'){
+    [[-58,8,1],[-16,-16,1.25],[34,4,.9]].forEach(function(a){
+      ctx.fillStyle = '#7a4a2e'; ctx.fillRect(bx+a[0]-5, by+a[1], 10, 34);
+      ctx.fillStyle = '#3f9142';
+      ctx.beginPath(); ctx.arc(bx+a[0], by+a[1]-16*a[2], 30*a[2], 0, 6.29); ctx.fill();
+      ctx.fillStyle = '#57b25e';
+      ctx.beginPath(); ctx.arc(bx+a[0]-14*a[2], by+a[1]-4, 20*a[2], 0, 6.29); ctx.fill();
+    });
+    ctx.font = '22px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('🌸', z.x+z.rx*.5, z.y+30); ctx.fillText('🌼', z.x-z.rx*.2, z.y+z.ry*.62);
+  } else if(el === 'electrico'){
+    ctx.fillStyle = '#6b7280';
+    ctx.beginPath(); ctx.moveTo(bx-6, by+34); ctx.lineTo(bx-6, by-64); ctx.lineTo(bx+8, by-64);
+    ctx.lineTo(bx+8, by+34); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#f6c945';
+    ctx.beginPath(); ctx.arc(bx+1, by-72, 15+Math.sin(t*7)*2.5, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = 'rgba(246,201,69,.8)'; ctx.lineWidth = 3;
+    for(var j=0;j<4;j++){
+      var ang = t*2 + j*1.57;
+      ctx.beginPath();
+      ctx.moveTo(bx+1+Math.cos(ang)*20, by-72+Math.sin(ang)*14);
+      ctx.lineTo(bx+1+Math.cos(ang)*34, by-72+Math.sin(ang)*24);
+      ctx.stroke();
+    }
+  } else if(el === 'hielo'){
+    ctx.fillStyle = 'rgba(255,255,255,.92)';
+    [[-48,20,52],[-4,-6,74],[44,22,44]].forEach(function(r){
+      ctx.beginPath();
+      ctx.moveTo(bx+r[0]-r[2]*.55, by+r[1]+24); ctx.lineTo(bx+r[0], by+r[1]-r[2]);
+      ctx.lineTo(bx+r[0]+r[2]*.55, by+r[1]+24); ctx.closePath(); ctx.fill();
+    });
+    ctx.fillStyle = 'rgba(160,220,245,.8)';
+    ctx.beginPath(); ctx.ellipse(z.x+z.rx*.42, z.y+z.ry*.4, 52, 16, 0, 0, 6.29); ctx.fill();
+  } else if(el === 'metal'){
+    ctx.fillStyle = '#7d879c';
+    ctx.fillRect(bx-52, by-38, 78, 72);
+    ctx.fillStyle = '#98a4ba'; ctx.fillRect(bx-52, by-38, 78, 14);
+    ctx.fillStyle = '#5c6579';
+    ctx.beginPath(); ctx.arc(bx-13, by-2, 19, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#c9d2e0';
+    for(var k=0;k<6;k++){
+      var a2 = t*.8 + k*1.047;
+      ctx.beginPath(); ctx.arc(bx-13+Math.cos(a2)*19, by-2+Math.sin(a2)*19, 6, 0, 6.29); ctx.fill();
+    }
+    ctx.font = '26px system-ui'; ctx.textAlign = 'center'; ctx.fillText('⚙️', z.x+z.rx*.55, z.y+28);
+  } else if(el === 'oscuro'){
+    ctx.fillStyle = '#3a2f5e';
+    ctx.beginPath(); ctx.moveTo(bx-58, by+36); ctx.lineTo(bx-30, by-58); ctx.lineTo(bx-2, by-16);
+    ctx.lineTo(bx+26, by-70); ctx.lineTo(bx+56, by+36); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffe9a8';
+    ctx.beginPath(); ctx.arc(z.x+z.rx*.48, z.y-z.ry*.55, 17, 0, 6.29); ctx.fill();
+    ctx.fillStyle = pastos[el][0];
+    ctx.beginPath(); ctx.arc(z.x+z.rx*.48+10, z.y-z.ry*.62, 14, 0, 6.29); ctx.fill();
+    ctx.font = '20px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('✨', bx-34, by-34); ctx.fillText('✨', bx+40, by-20);
+  }
+  ctx.restore();
+  // letrero y oro listo
+  ctx.font = '800 21px system-ui'; ctx.textAlign = 'center';
+  ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.85)';
+  var etiqueta = DC_ELEMENTOS[el].emoji + ' ' + DC_ELEMENTOS[el].nombre + ' · Nv.' + h.nivel +
+    ' · ' + dcEscOcupantes(z.i, -1) + '/' + dcCapacidad(h);
+  ctx.strokeText(etiqueta, z.x, z.y + z.ry + 32);
+  ctx.fillStyle = '#4a3220'; ctx.fillText(etiqueta, z.x, z.y + z.ry + 32);
+  var pendiente = dcOroPendiente(h);
+  if(pendiente >= 1){
+    var yy = z.y - z.ry - 26 + Math.sin(t*3.4 + z.i)*6;
+    ctx.font = '38px system-ui'; ctx.fillText('🪙', z.x, yy);
+    ctx.font = '800 20px system-ui';
+    ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.9)';
+    ctx.strokeText(pendiente, z.x, yy+24);
+    ctx.fillStyle = '#8a5a00'; ctx.fillText(pendiente, z.x, yy+24);
+  }
+}
+function dcEscEdificio(ed, t){
+  var ctx = dcEsc.ctx;
+  dcEscIsla(ed.x, ed.y, ed.rx, ed.ry, '#93d17e', '#63a852');
+  var x = ed.x, y = ed.y;
+  ctx.textAlign = 'center';
+  if(ed.id === 'criadero'){
+    ctx.fillStyle = '#fff1f4'; ctx.fillRect(x-56, y-58, 112, 78);
+    ctx.fillStyle = '#e86a8a';
+    ctx.beginPath(); ctx.moveTo(x-68, y-56); ctx.lineTo(x, y-102); ctx.lineTo(x+68, y-56);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#8a4a5e'; ctx.fillRect(x-17, y-22, 34, 42);
+    ctx.font = (30+Math.sin(t*4)*3) + 'px system-ui'; ctx.fillText('💗', x, y-64);
+    if(dc.crianza){
+      var f = dc.crianza.listo - Date.now();
+      dcEscReloj(x, y-118, f > 0 ? dcSegundos(f) + ' s' : '¡Listo! 🥚');
+    }
+  } else if(ed.id === 'nido'){
+    ctx.fillStyle = '#a9743f';
+    ctx.beginPath(); ctx.ellipse(x, y+12, 62, 26, 0, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = '#7a4f27'; ctx.lineWidth = 5;
+    for(var i=0;i<5;i++){
+      ctx.beginPath(); ctx.ellipse(x, y+6+i*5, 62-i*5, 24-i*2, 0, .3, 2.85); ctx.stroke();
+    }
+    if(dc.huevo){
+      var fh = dc.huevo.listo - Date.now();
+      var wob = fh <= 0 ? Math.sin(t*14)*.14 : Math.sin(t*3)*.04;
+      ctx.save(); ctx.translate(x, y-22); ctx.rotate(wob);
+      var cols = dc.huevo.elementos.map(function(e){ return DC_COLORES[e][0]; });
+      ctx.fillStyle = '#fff8ee';
+      ctx.beginPath(); ctx.ellipse(0, 0, 30, 40, 0, 0, 6.29); ctx.fill();
+      ctx.fillStyle = cols[0];
+      ctx.beginPath(); ctx.ellipse(-11, -12, 11, 14, .5, 0, 6.29); ctx.fill();
+      ctx.fillStyle = cols[1] || cols[0];
+      ctx.beginPath(); ctx.ellipse(13, 8, 10, 13, -.4, 0, 6.29); ctx.fill();
+      ctx.restore();
+      dcEscReloj(x, y-88, fh > 0 ? dcSegundos(fh) + ' s' : '¡Tócame! 🐣');
+    } else {
+      ctx.font = '30px system-ui'; ctx.fillText('🪺', x, y-8);
+    }
+  } else if(ed.id === 'granja'){
+    ctx.fillStyle = '#8a5a33';
+    ctx.beginPath(); ctx.ellipse(x, y+14, 86, 34, 0, 0, 6.29); ctx.fill();
+    var listo = dc.granja && dc.granja.listo <= Date.now();
+    var crece = dc.granja ? Math.min(1, 1 - (dc.granja.listo - Date.now())/15000) : 0;
+    for(var r=0;r<3;r++) for(var cix=0;cix<5;cix++){
+      var px = x-62+cix*31, py = y-2+r*17;
+      ctx.font = (dc.granja ? 15+crece*19 : 17) + 'px system-ui';
+      ctx.fillText(dc.granja ? (listo ? '🍎' : '🌱') : '🌾', px, py);
+    }
+    if(dc.granja){
+      var fg = dc.granja.listo - Date.now();
+      dcEscReloj(x, y-58, fg > 0 ? dcSegundos(fg) + ' s' : '¡Cosecha! 🍎');
+    }
+  } else if(ed.id === 'tienda'){
+    ctx.fillStyle = '#fff6e0'; ctx.fillRect(x-58, y-46, 116, 66);
+    for(var s=0;s<6;s++){
+      ctx.fillStyle = s%2 ? '#e86a8a' : '#fff';
+      ctx.beginPath();
+      ctx.moveTo(x-66+s*22, y-46); ctx.lineTo(x-44+s*22, y-46);
+      ctx.lineTo(x-50+s*22, y-72); ctx.lineTo(x-72+s*22, y-72);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.fillStyle = '#8a4a2e'; ctx.fillRect(x-16, y-16, 32, 36);
+    ctx.font = '30px system-ui'; ctx.fillText('🥚', x-38, y+2); ctx.fillText('🐉', x+40, y+2);
+  } else if(ed.id === 'arena'){
+    ctx.fillStyle = '#d9c8a8';
+    ctx.beginPath(); ctx.ellipse(x, y+8, 92, 40, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#b8a078';
+    [-78,-40,0,40,78].forEach(function(dx){
+      ctx.fillRect(x+dx-8, y-52-Math.abs(dx)*-.18, 16, 58);
+      ctx.fillRect(x+dx-12, y-60-Math.abs(dx)*-.18, 24, 10);
+    });
+    ctx.font = '36px system-ui'; ctx.fillText('⚔️', x, y+16);
+    ctx.font = '22px system-ui';
+    ctx.fillText(dcLiga(), x, y-74);
+  }
+  ctx.font = '800 21px system-ui';
+  ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.85)';
+  ctx.strokeText(ed.nombre, x, y + ed.ry + 30);
+  ctx.fillStyle = '#4a3220'; ctx.fillText(ed.nombre, x, y + ed.ry + 30);
+}
+function dcEscReloj(x, y, txt){
+  var ctx = dcEsc.ctx;
+  ctx.font = '800 20px system-ui'; ctx.textAlign = 'center';
+  var w = ctx.measureText(txt).width + 22;
+  ctx.fillStyle = 'rgba(255,255,255,.94)';
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(x-w/2, y-24, w, 32, 16); else ctx.rect(x-w/2, y-24, w, 32);
+  ctx.fill();
+  ctx.fillStyle = '#6b3d12'; ctx.fillText(txt, x, y);
+}
+function dcEscDragon(d, t){
+  var e = dcEsc.ent[d.id]; if(!e) return;
+  var ctx = dcEsc.ctx;
+  var arrastrado = dcEsc.drag && dcEsc.drag.id === d.id;
+  var escala = (0.62 + Math.min(d.nivel, 30) * 0.022) * (arrastrado ? 1.18 : 1);
+  var volando = (e.vuela && e.estado === 'ir') || arrastrado;
+  var bob = volando ? Math.sin(t*7 + e.fase)*7 - 26 : Math.sin(t*3.2 + e.fase)*2.5;
+  var saltoY = e.salto > 0 ? -Math.sin(e.salto*Math.PI)*34 : 0;
+  var x = e.x, y = e.y + bob + saltoY;
+  // sombra
+  ctx.fillStyle = 'rgba(0,0,0,.18)';
+  ctx.beginPath(); ctx.ellipse(e.x, e.y+30*escala, 34*escala, 9*escala, 0, 0, 6.29); ctx.fill();
+  if(dcEsc.sel === d.id){
+    ctx.strokeStyle = '#f6c945'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.ellipse(e.x, e.y+30*escala, 46*escala, 14*escala, 0, 0, 6.29); ctx.stroke();
+  }
+  var c1 = DC_COLORES[d.elementos[0]], c2 = DC_COLORES[d.elementos[1] || d.elementos[0]];
+  if(d.legendario) c1 = ['#f2c53d','#ffe97a','#9a7414'];
+  ctx.save();
+  ctx.translate(x, y); ctx.scale(e.face*escala, escala);
+  var flap = Math.sin(t*(volando?16:6) + e.fase);
+  // cola
+  ctx.strokeStyle = c1[0]; ctx.lineWidth = 13; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-30, 8);
+  ctx.quadraticCurveTo(-58, 2+Math.sin(t*4+e.fase)*6, -66, -16+Math.sin(t*4+e.fase)*8);
+  ctx.stroke();
+  ctx.fillStyle = c1[1];
+  ctx.beginPath(); ctx.moveTo(-66,-28+Math.sin(t*4+e.fase)*8); ctx.lineTo(-52,-12); ctx.lineTo(-76,-8);
+  ctx.closePath(); ctx.fill();
+  // ala trasera
+  dcEscAla(ctx, -6, -18, flap, c2[0], .8);
+  // patas
+  var paso = e.estado === 'ir' && !volando ? Math.sin(t*11+e.fase)*7 : 0;
+  ctx.fillStyle = c1[2];
+  ctx.beginPath(); ctx.ellipse(-16+paso, 30, 10, 13, 0, 0, 6.29); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(16-paso, 30, 10, 13, 0, 0, 6.29); ctx.fill();
+  // cuerpo
+  var g = ctx.createLinearGradient(0,-34,0,36);
+  g.addColorStop(0, c1[1]); g.addColorStop(.45, c1[0]); g.addColorStop(1, c1[2]);
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(0, 2, 38, 32, 0, 0, 6.29); ctx.fill();
+  // panza
+  ctx.fillStyle = 'rgba(255,248,225,.92)';
+  ctx.beginPath(); ctx.ellipse(9, 13, 21, 19, 0, 0, 6.29); ctx.fill();
+  ctx.strokeStyle = 'rgba(160,120,70,.5)'; ctx.lineWidth = 2;
+  [-2,7,16].forEach(function(dy){
+    ctx.beginPath(); ctx.moveTo(-6, dy+8); ctx.quadraticCurveTo(9, dy+13, 24, dy+8); ctx.stroke();
+  });
+  // espinas del lomo
+  ctx.fillStyle = c2[0];
+  [[-26,-20],[-12,-30],[3,-33]].forEach(function(p){
+    ctx.beginPath(); ctx.moveTo(p[0]-8, p[1]+8); ctx.lineTo(p[0], p[1]-9); ctx.lineTo(p[0]+9, p[1]+8);
+    ctx.closePath(); ctx.fill();
+  });
+  // ala delantera
+  dcEscAla(ctx, 2, -14, flap, c2[0], 1);
+  // cabeza
+  var come = e.come > 0 ? Math.abs(Math.sin(t*16))*.5 : 0;
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(34, -26, 24, 0, 6.29); ctx.fill();
+  // hocico
+  ctx.beginPath(); ctx.ellipse(53, -18+come*6, 15, 11, 0, 0, 6.29); ctx.fill();
+  ctx.fillStyle = 'rgba(255,248,225,.9)';
+  ctx.beginPath(); ctx.ellipse(53, -13+come*8, 12, 7, 0, 0, 6.29); ctx.fill();
+  ctx.fillStyle = c1[2];
+  ctx.beginPath(); ctx.arc(61, -22+come*6, 2.6, 0, 6.29); ctx.fill();
+  // diente
+  ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.moveTo(50, -10+come*8); ctx.lineTo(54, -10+come*8); ctx.lineTo(52, -3+come*8);
+  ctx.closePath(); ctx.fill();
+  // cuernos
+  ctx.fillStyle = '#fff3d6';
+  ctx.beginPath(); ctx.moveTo(20,-44); ctx.quadraticCurveTo(10,-62,2,-64);
+  ctx.quadraticCurveTo(12,-50,14,-40); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(36,-47); ctx.quadraticCurveTo(32,-66,24,-70);
+  ctx.quadraticCurveTo(34,-54,32,-43); ctx.closePath(); ctx.fill();
+  // oreja/aleta
+  ctx.fillStyle = c2[0];
+  ctx.beginPath(); ctx.moveTo(14,-30); ctx.lineTo(-4,-38); ctx.lineTo(10,-16);
+  ctx.closePath(); ctx.fill();
+  // ojo (parpadea)
+  var parpadeo = (t + e.fase) % 3.7 < 0.12;
+  if(parpadeo){
+    ctx.strokeStyle = '#33241a'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(36,-30); ctx.lineTo(48,-30); ctx.stroke();
+  } else {
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(42, -30, 8.5, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#33241a';
+    ctx.beginPath(); ctx.arc(44.5, -30, 4.6, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(46, -32, 1.8, 0, 6.29); ctx.fill();
+  }
+  // cachete
+  ctx.fillStyle = 'rgba(255,140,160,.55)';
+  ctx.beginPath(); ctx.ellipse(34, -16, 7, 4.5, 0, 0, 6.29); ctx.fill();
+  // brazo
+  ctx.strokeStyle = c1[0]; ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.moveTo(24, 8);
+  ctx.quadraticCurveTo(38, 16+Math.sin(t*5+e.fase)*3, 42, 26); ctx.stroke();
+  if(d.legendario){
+    ctx.font = '30px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('👑', 30, -62);
+  }
+  ctx.restore();
+  // insignia de especie especial/festiva y nivel
+  if(d.especial && dcInfoEspecial(d.especial)){
+    ctx.font = '24px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText(dcInfoEspecial(d.especial).emoji, x+34*escala, y-58*escala);
+  }
+  ctx.font = '800 17px system-ui'; ctx.textAlign = 'center';
+  ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.9)';
+  var nv = 'Nv.' + d.nivel;
+  ctx.strokeText(nv, x, e.y + 52*escala);
+  ctx.fillStyle = '#5a3a1a'; ctx.fillText(nv, x, e.y + 52*escala);
+  if(dcEsc.sel === d.id){
+    ctx.font = '800 21px system-ui';
+    ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.92)';
+    ctx.strokeText(dcNombre(d), x, y - 82*escala);
+    ctx.fillStyle = '#6b3d12'; ctx.fillText(dcNombre(d), x, y - 82*escala);
+  }
+}
+function dcEscAla(ctx, x, y, flap, color, s){
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(-.25 - flap*.55);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.quadraticCurveTo(-16,-38,-46,-46);
+  ctx.quadraticCurveTo(-34,-26,-40,-14);
+  ctx.quadraticCurveTo(-26,-20,-24,-6);
+  ctx.quadraticCurveTo(-12,-12,0,4);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.quadraticCurveTo(-18,-30,-44,-44); ctx.stroke();
+  ctx.restore();
+}
+/* ---------- Interacción ---------- */
+function dcEscMundo(ev){
+  var r = dcEsc.cv.getBoundingClientRect(), c = dcEsc.cam;
+  var sx = ev.clientX - r.left, sy = ev.clientY - r.top;
+  return { x:c.x + (sx - dcEsc.cw/2)/c.z, y:c.y + (sy - dcEsc.ch/2)/c.z, sx:sx, sy:sy };
+}
+function dcEscDragonEn(p){
+  var mejor = null, mejorY = -1e9;
+  dc.dragones.forEach(function(d){
+    var e = dcEsc.ent[d.id]; if(!e) return;
+    var esc = 0.62 + Math.min(d.nivel,30)*0.022;
+    if(Math.abs(p.x - e.x) < 58*esc && p.y > e.y - 95*esc && p.y < e.y + 46*esc && e.y > mejorY){
+      mejor = d; mejorY = e.y;
+    }
+  });
+  return mejor;
+}
+function dcEscZonaEn(p){
+  var L = dcEsc.layout, i;
+  for(i=L.habs.length-1;i>=0;i--){
+    var z = L.habs[i];
+    if(((p.x-z.x)/z.rx)*((p.x-z.x)/z.rx) + ((p.y-z.y)/z.ry)*((p.y-z.y)/z.ry) <= 1)
+      return { tipo:'habitat', i:z.i, z:z };
+  }
+  for(i=0;i<L.edificios.length;i++){
+    var ed = L.edificios[i];
+    if(((p.x-ed.x)/ed.rx)*((p.x-ed.x)/ed.rx) + ((p.y-ed.y)/(ed.ry+46))*((p.y-ed.y)/(ed.ry+46)) <= 1)
+      return { tipo:ed.id, z:ed };
+  }
+  return null;
+}
+function dcEscDown(ev){
+  ev.preventDefault();
+  dcEsc.cv.setPointerCapture(ev.pointerId);
+  var p = dcEscMundo(ev);
+  dcEsc.punteros[ev.pointerId] = { x:ev.clientX, y:ev.clientY };
+  var n = Object.keys(dcEsc.punteros).length;
+  if(n === 2){
+    var pts = Object.keys(dcEsc.punteros).map(function(k){ return dcEsc.punteros[k]; });
+    dcEsc.pinch = { d:Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y), z:dcEsc.cam.z };
+    dcEsc.drag = null; dcEsc.pan = null;
+    return;
+  }
+  var d = dcEscDragonEn(p);
+  if(d){
+    var e = dcEsc.ent[d.id];
+    dcEsc.drag = { id:d.id, dx:p.x-e.x, dy:p.y-e.y, movio:false, x0:ev.clientX, y0:ev.clientY };
+  } else {
+    dcEsc.pan = { x:ev.clientX, y:ev.clientY, cx:dcEsc.cam.x, cy:dcEsc.cam.y, movio:false, p:p };
+  }
+}
+function dcEscMove(ev){
+  if(!dcEsc.punteros[ev.pointerId]) return;
+  dcEsc.punteros[ev.pointerId] = { x:ev.clientX, y:ev.clientY };
+  if(dcEsc.pinch && Object.keys(dcEsc.punteros).length === 2){
+    var pts = Object.keys(dcEsc.punteros).map(function(k){ return dcEsc.punteros[k]; });
+    var dist = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
+    var c = dcEsc.cam;
+    c.z = Math.max(c.zFit*0.7, Math.min(c.zFit*3.2, dcEsc.pinch.z * dist / dcEsc.pinch.d));
+    return;
+  }
+  var p = dcEscMundo(ev);
+  if(dcEsc.drag){
+    if(Math.hypot(ev.clientX-dcEsc.drag.x0, ev.clientY-dcEsc.drag.y0) > 9) dcEsc.drag.movio = true;
+    if(dcEsc.drag.movio){
+      var e = dcEsc.ent[dcEsc.drag.id];
+      e.x = p.x - dcEsc.drag.dx; e.y = p.y - dcEsc.drag.dy;
+      e.face = (p.x - dcEsc.drag.ultX || 0) >= 0 ? e.face : -e.face;
+      dcEsc.drag.ultX = p.x;
+    }
+  } else if(dcEsc.pan){
+    var dx = ev.clientX - dcEsc.pan.x, dy = ev.clientY - dcEsc.pan.y;
+    if(Math.hypot(dx, dy) > 7) dcEsc.pan.movio = true;
+    if(dcEsc.pan.movio){
+      dcEsc.cam.x = dcEsc.pan.cx - dx/dcEsc.cam.z;
+      dcEsc.cam.y = dcEsc.pan.cy - dy/dcEsc.cam.z;
+      var L = dcEsc.layout;
+      dcEsc.cam.x = Math.max(120, Math.min(L.W-120, dcEsc.cam.x));
+      dcEsc.cam.y = Math.max(80, Math.min(L.H-40, dcEsc.cam.y));
+    }
+  }
+}
+function dcEscUp(ev){
+  delete dcEsc.punteros[ev.pointerId];
+  if(dcEsc.pinch){ if(!Object.keys(dcEsc.punteros).length) dcEsc.pinch = null; return; }
+  var p = dcEscMundo(ev);
+  if(dcEsc.drag){
+    var drag = dcEsc.drag; dcEsc.drag = null;
+    var d = dc.dragones.filter(function(x){ return x.id === drag.id; })[0];
+    var e = dcEsc.ent[drag.id];
+    if(!drag.movio){
+      dcEscSel(drag.id);
+      if(e){ e.salto = 1; dcEscParticulas(e.x, e.y-50, '⭐', 5); }
+    } else if(d && e){
+      var zona = dcEscZonaEn({ x:e.x, y:e.y+20 });
+      if(zona && zona.tipo === 'habitat'){
+        var h = dc.habitats[zona.i];
+        if(d.elementos.indexOf(h.elemento) === -1){
+          dcMsg('🚫 ' + dcNombre(d) + ' no puede vivir en el hábitat de ' +
+            DC_ELEMENTOS[h.elemento].nombre + ' (necesita ' +
+            d.elementos.map(function(x){ return DC_ELEMENTOS[x].nombre; }).join(' o ') + ').');
+          dcEscRegresar(d, e);
+        } else if(dcEscOcupantes(zona.i, d.id) >= dcCapacidad(h)){
+          dcMsg('🚫 El hábitat de ' + DC_ELEMENTOS[h.elemento].nombre + ' está lleno (' +
+            dcCapacidad(h) + ' dragones). Mejóralo para que quepan más.');
+          dcEscRegresar(d, e);
+        } else {
+          d.casa = zona.i; e.casa = zona.i;
+          var q = dcEscPuntoCasa(zona.i); e.tx = q.x; e.ty = q.y; e.estado = 'ir';
+          dcGuardar();
+          dcMsg('🏠 ¡' + dcNombre(d) + ' ahora vive en el hábitat de ' + DC_ELEMENTOS[h.elemento].nombre + '!');
+          dcEscParticulas(e.x, e.y-40, '💗', 8);
+          dcEscSel(d.id);
+          dcPintar();
+        }
+      } else {
+        dcEscRegresar(d, e);
+      }
+    }
+    return;
+  }
+  if(dcEsc.pan){
+    var pan = dcEsc.pan; dcEsc.pan = null;
+    if(!pan.movio) dcEscTap(p);
+  }
+}
+function dcEscRegresar(d, e){
+  var q = dcEscPuntoCasa(dcCasaDe(d));
+  e.tx = q.x; e.ty = q.y; e.estado = 'volver'; e.vuela = true;
+}
+function dcEscTap(p){
+  var zona = dcEscZonaEn(p);
+  if(!zona){ dcEscSel(null); return; }
+  if(zona.tipo === 'habitat'){
+    var h = dc.habitats[zona.i], pendiente = dcOroPendiente(h);
+    if(pendiente >= 1){
+      dc.oro += pendiente; h.oro = 0; h.desde = Date.now();
+      dcGanarXp(2); dc.contadores.oro += pendiente;
+      dcGuardar();
+      dcMsg('🪙 Recogiste ' + pendiente + ' de oro del hábitat de ' + DC_ELEMENTOS[h.elemento].nombre + '.');
+      dcEscMonedas(zona.z.x, zona.z.y-40, 12);
+      dcEscTexto(zona.z.x, zona.z.y-110, '+' + pendiente + ' 🪙', '#8a5a00');
+      dcPintar();
+    } else {
+      dcEscTarjetaHabitat(zona.i);
+    }
+    return;
+  }
+  if(zona.tipo === 'criadero'){
+    if(dc.crianza && dc.crianza.listo <= Date.now()){
+      var b = $('dcPonerHuevo'); if(b){ b.click(); dcEscParticulas(zona.z.x, zona.z.y-70, '💗', 10); return; }
+    }
+    dcAbrirVentana('criadero'); return;
+  }
+  if(zona.tipo === 'nido'){
+    if(dc.huevo && dc.huevo.listo <= Date.now()){
+      var antes = dc.dragones.length;
+      var be = $('dcEclosionar');
+      if(be){
+        be.click();
+        dcEscParticulas(zona.z.x, zona.z.y-40, '✨', 16);
+        dcEscParticulas(zona.z.x, zona.z.y-40, '⭐', 8);
+        if(dc.dragones.length > antes){
+          var nuevo = dc.dragones[dc.dragones.length-1];
+          dcEscSync();
+          var e = dcEsc.ent[nuevo.id];
+          if(e){ e.x = zona.z.x; e.y = zona.z.y-30; e.salto = 1; e.estado = 'volver';
+            var q = dcEscPuntoCasa(dcCasaDe(nuevo)); e.tx = q.x; e.ty = q.y; }
+          dcEscSel(nuevo.id);
+        }
+        return;
+      }
+    }
+    dcAbrirVentana('criadero'); return;
+  }
+  if(zona.tipo === 'granja'){
+    if(dc.granja && dc.granja.listo <= Date.now()){
+      var bc = $('dcCosechar');
+      if(bc){ bc.click(); dcEscParticulas(zona.z.x, zona.z.y-50, '🍎', 10);
+        dcEscTexto(zona.z.x, zona.z.y-110, '+60 🍎', '#3f7a2e'); return; }
+    }
+    dcAbrirVentana('granja'); return;
+  }
+  if(zona.tipo === 'tienda'){ dcAbrirVentana('tienda'); return; }
+  if(zona.tipo === 'arena'){ dcAbrirVentana('arena'); return; }
+}
+/* ---------- Tarjeta del dragón / hábitat seleccionado ---------- */
+function dcEscSel(id){
+  dcEsc.sel = id;
+  var card = $('dcSelCard'); if(!card) return;
+  if(!id){ card.hidden = true; card.innerHTML = ''; return; }
+  var d = dc.dragones.filter(function(x){ return x.id === id; })[0];
+  if(!d){ card.hidden = true; return; }
+  var costo = 10 * d.nivel, casa = dcCasaDe(d);
+  card.hidden = false;
+  card.innerHTML =
+    '<strong>' + dcEmojis(d) + ' ' + dcNombre(d) + '</strong> · Nivel ' + d.nivel +
+    ' · ⚔️ ' + dcAtaque(d) + ' · ❤️ ' + dcVida(d) +
+    '<br><small>' + (casa >= 0 ? 'Vive en el hábitat de ' + DC_ELEMENTOS[dc.habitats[casa].elemento].nombre
+                               : 'Sin hábitat: cómprale uno en la tienda') +
+    ' · Arrástralo para moverlo de hábitat</small><br>' +
+    '<button class="dc-btn oro" id="dcSelAlimentar"' + (dc.comida < costo || d.nivel >= 30 ? ' disabled' : '') + '>' +
+      (d.nivel >= 30 ? 'Nivel máximo ✨' : '🍎 Alimentar (' + costo + ')') + '</button>' +
+    '<button class="dc-btn" id="dcSelAcariciar">🤲 Acariciar</button>' +
+    '<button class="dc-btn" id="dcSelBatalla">⚔️ Batalla</button>' +
+    '<button class="dc-btn" id="dcSelCriar">💗 Criar</button>' +
+    '<button class="dc-btn" id="dcSelCerrar">✖</button>';
+  $('dcSelAlimentar').addEventListener('click', function(){
+    var c2 = 10 * d.nivel;
+    if(dc.comida < c2 || d.nivel >= 30) return;
+    dc.comida -= c2; d.nivel++; dcGanarXp(5); dc.contadores.alimentaciones++;
+    dcGuardar();
+    dcMsg('🍎 ¡' + dcNombre(d) + ' subió al nivel ' + d.nivel + '! 🐉✨');
+    var e = dcEsc.ent[d.id];
+    if(e){ e.come = 1.2; e.salto = 1;
+      dcEscParticulas(e.x, e.y-46, '🍎', 6);
+      dcEscParticulas(e.x, e.y-60, '💗', 6);
+      dcEscTexto(e.x, e.y-110, '¡Nivel ' + d.nivel + '!', '#3f7a2e');
+    }
+    dcPintar(); dcEscSel(d.id);
+  });
+  $('dcSelAcariciar').addEventListener('click', function(){
+    var e = dcEsc.ent[d.id];
+    if(e){ e.salto = 1; dcEscParticulas(e.x, e.y-56, '💗', 9); }
+    dcMsg('🤲 Acariciaste a ' + dcNombre(d) + '. ¡Está feliz! 💗');
+  });
+  $('dcSelBatalla').addEventListener('click', function(){
+    dcAbrirVentana('arena');
+    var b = document.querySelector('[data-dc-pelear="' + d.id + '"]');
+    if(b) setTimeout(function(){ b.click(); }, 80);
+  });
+  $('dcSelCriar').addEventListener('click', function(){
+    dcAbrirVentana('criadero');
+    if(dcSelA !== d.id && dcSelB !== d.id){
+      var b = document.querySelector('[data-dc-criar="' + d.id + '"]');
+      if(b) setTimeout(function(){ b.click(); }, 80);
+    }
+  });
+  $('dcSelCerrar').addEventListener('click', function(){ dcEscSel(null); });
+}
+function dcEscTarjetaHabitat(i){
+  var h = dc.habitats[i], card = $('dcSelCard'); if(!card) return;
+  dcEsc.sel = null;
+  var costo = 300 * h.nivel * h.nivel;
+  card.hidden = false;
+  card.innerHTML =
+    '<strong>' + DC_ELEMENTOS[h.elemento].emoji + ' Hábitat de ' + DC_ELEMENTOS[h.elemento].nombre +
+    '</strong> · Nivel ' + h.nivel + '<br><small>Dragones: ' + dcEscOcupantes(i,-1) + '/' + dcCapacidad(h) +
+    ' · Produce ' + dcProduccion(h) + ' 🪙/min · Toca el hábitat cuando tenga 🪙 para recoger el oro</small><br>' +
+    (h.nivel < 5
+      ? '<button class="dc-btn oro" id="dcHabMejorar"' + (dc.oro < costo ? ' disabled' : '') + '>⬆️ Mejorar (' + costo + ' 🪙)</button>'
+      : '<span>Nivel máximo ✨</span>') +
+    '<button class="dc-btn" id="dcHabCerrar">✖</button>';
+  var bm = $('dcHabMejorar');
+  if(bm) bm.addEventListener('click', function(){
+    var b = document.querySelector('[data-dc-mejorar="' + i + '"]');
+    if(b){ b.click(); dcEscTarjetaHabitat(i); }
+  });
+  $('dcHabCerrar').addEventListener('click', function(){ card.hidden = true; });
+}
+dcEscenaInit();
+
 })();
 </script>
 

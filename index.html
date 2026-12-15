@@ -3232,7 +3232,7 @@
         <button class="game-menu-card" type="button" data-open-game="screenDragonCity" data-nuevo-until="2026-12-21">
           <span class="game-menu-icon" aria-hidden="true">🐉</span>
           <span class="game-menu-title">DragonCity <span class="badge-nuevo">¡NUEVO!</span></span>
-          <span class="game-menu-desc">Ciudad de dragones: modo libre y modo historia de 60 capítulos, hábitats, cruzas, granja, ligas y álbum de 260 especies.</span>
+          <span class="game-menu-desc">Ciudad de dragones: modo libre e historia de 60 capítulos, hábitats y edificios mejorables, cruzas con nido amplio, granja, ligas y álbum de 260 especies.</span>
           <span class="game-menu-play">Entrar a mi ciudad ♥</span>
         </button>
         <button class="game-menu-card" type="button" data-open-game="screenAventuraPixel" data-nuevo-until="2026-12-12">
@@ -3581,7 +3581,7 @@
         <button class="game-menu-card" type="button" data-open-game="screenDragonCity">
           <span class="game-menu-icon" aria-hidden="true">🐉</span>
           <span class="game-menu-title">DragonCity <span class="badge-nuevo">¡NUEVO!</span></span>
-          <span class="game-menu-desc">Ciudad de dragones: modo libre y modo historia de 60 capítulos, hábitats, cruzas, granja, ligas y álbum de 260 especies.</span>
+          <span class="game-menu-desc">Ciudad de dragones: modo libre e historia de 60 capítulos, hábitats y edificios mejorables, cruzas con nido amplio, granja, ligas y álbum de 260 especies.</span>
           <span class="game-menu-play">Entrar a mi ciudad ♥</span>
         </button>
         <button class="game-menu-card" type="button" data-open-game="screenTacosCafe">
@@ -3811,7 +3811,7 @@
         <button class="map-entry sub" type="button" data-open-game="screenMenuReales"><span><span class="map-entry-name">Juegos reales</span><span class="map-entry-desc">Carpeta nueva en Recreación: Meowdoku, Coin Bounce, DragonCity, tacos y café.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenMeowdoku"><span><span class="map-entry-name">Meowdoku</span><span class="map-entry-desc">Rompecabezas de gatitos: un gato por fila, columna y zona de color, sin tocarse ni en diagonal.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenCoinBounce"><span><span class="map-entry-name">Coin Bounce</span><span class="map-entry-desc">La moneda pixelada rebota en el trampolín rojo: muévelo con tu dedo y atrapa estrellitas.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
-        <button class="map-entry sub" type="button" data-open-game="screenDragonCity"><span><span class="map-entry-name">DragonCity</span><span class="map-entry-desc">Ciudad de dragones: hábitats con oro, criadero, granja, tienda, arena y álbum de 260 especies.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenDragonCity"><span><span class="map-entry-name">DragonCity</span><span class="map-entry-desc">Ciudad de dragones: hábitats y edificios mejorables, criadero y nido con varios huevos, granja, tienda, arena y álbum de 260 especies.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenTacosCafe"><span><span class="map-entry-name">Tacos y café: atiende el local</span><span class="map-entry-desc">Nuestro local pixel: atiende detrás del mostrador y sirve tacos y cafés.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenBebidaPerfecta"><span><span class="map-entry-name">La bebida perfecta para Naomi</span><span class="map-entry-desc">Combina ingredientes hasta dar con su favorita.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenCatch"><span><span class="map-entry-name">Atrapa corazones</span><span class="map-entry-desc">Corazones que caen por 30 segundos: atrapa todos los que puedas.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
@@ -20372,8 +20372,105 @@ if(!dc || !dc.dragones){
 if(dc.gemas === undefined) dc.gemas = 15;
 if(!dc.contadores) dc.contadores = { oro:0, eclosiones:0, cruzas:0, batallas:0, alimentaciones:0, mejoras:0 };
 if(!dc.misiones) dc.misiones = {};
+/* Migración: varias parejas en el criadero, varios huevos en el nido
+   (con cola) y niveles de edificios, sin perder la partida guardada. */
+if(!dc.edificios) dc.edificios = { granja:1, criadero:1, nido:1, tienda:1, arena:1 };
+['granja','criadero','nido','tienda','arena'].forEach(function(n){
+  if(!dc.edificios[n]) dc.edificios[n] = 1;
+});
+if(!dc.crianzas){ dc.crianzas = dc.crianza ? [dc.crianza] : []; }
+if(!dc.huevos){
+  dc.huevos = dc.huevo ? [dc.huevo] : [];
+  dc.huevos.forEach(function(h){
+    if(!h.duracion) h.duracion = Math.max(5, Math.ceil(((h.listo||Date.now()) - Date.now())/1000));
+  });
+}
+dc.crianza = null; dc.huevo = null;
+if(dc.granja && !dc.granja.cantidad){ dc.granja.cantidad = 60; dc.granja.duracion = 15; }
+if(!dc.granjas){
+  dc.granjas = dc.granja ? [{ cultivo:'semillas', listo:dc.granja.listo,
+    cantidad:dc.granja.cantidad || 60, duracion:dc.granja.duracion || 15 }] : [];
+}
+dc.granja = null;
 var dcSelA = null, dcSelB = null, dcArena = null, dcModo = 'libre', dcHistoriaBatalla = null;
 function dcGuardar(){ guardar('dragoncity-v2', dc); }
+/* ---- Edificios mejorables y nido/criadero con varios espacios ---- */
+var DC_EDIFICIOS = {
+  criadero:{ icono:'💗', nombre:'Criadero' }, nido:{ icono:'🪺', nombre:'Nido' },
+  granja:{ icono:'🌾', nombre:'Granja' }, tienda:{ icono:'🛒', nombre:'Tienda' },
+  arena:{ icono:'⚔️', nombre:'Arena' }
+};
+function dcEdif(n){ return (dc.edificios && dc.edificios[n]) || 1; }
+function dcCapNido(){ return 2 + (dcEdif('nido') - 1); }        /* Nv.1: 2 huevos … Nv.10: 11 */
+function dcCapCriadero(){ return 1 + dcEdif('criadero'); }      /* Nv.1: 2 parejas … Nv.10: 11 */
+function dcCostoEdificio(n){
+  var l = dcEdif(n);
+  return { oro:400*l*l, gemas:(l >= 5 ? (l-3)*3 : 0) };
+}
+function dcCostoHabitat(h){
+  return { oro:300*h.nivel*h.nivel, gemas:(h.nivel >= 5 ? (h.nivel-4)*5 : 0) };
+}
+function dcTextoCosto(c){ return c.oro.toLocaleString('es-MX') + ' 🪙' + (c.gemas ? ' + ' + c.gemas + ' 💎' : ''); }
+function dcPuedePagar(c){ return dc.oro >= c.oro && dc.gemas >= c.gemas; }
+function dcPagar(c){ dc.oro -= c.oro; dc.gemas -= c.gemas; }
+function dcBeneficioEdificio(n, l){
+  if(n === 'criadero') return (1+l) + ' parejas a la vez · cruzas ' + Math.round((1-Math.pow(.92,l-1))*100) + '% más rápidas · +' + (l-1) + '% de especie rara';
+  if(n === 'nido') return (2+(l-1)) + ' huevos incubando a la vez · incubación ' + Math.round((1-Math.pow(.92,l-1))*100) + '% más rápida';
+  if(n === 'granja') return (1+Math.floor((l-1)/2)) + ' parcela(s) · +' + (10*(l-1)) + '% de comida por cosecha · cultivos hasta nivel ' + l;
+  if(n === 'tienda') return Math.round(3*(l-1)) + '% de descuento · bolsa de ' + (1000+200*(l-1)).toLocaleString('es-MX') + ' 🪙';
+  if(n === 'arena') return '+' + (10*(l-1)) + '% de oro al ganar batallas';
+  return '';
+}
+function dcTarjetaMejora(n){
+  var l = dcEdif(n), info = DC_EDIFICIOS[n];
+  if(l >= 10) return '<p class="dc-log">' + info.icono + ' <strong>' + info.nombre +
+    ' · Nivel ' + l + '</strong> ✨ Nivel máximo<br><small>' + dcBeneficioEdificio(n,l) + '</small></p>';
+  var c = dcCostoEdificio(n);
+  return '<p class="dc-log">' + info.icono + ' <strong>' + info.nombre + ' · Nivel ' + l + '</strong>' +
+    '<br><small>Ahora: ' + dcBeneficioEdificio(n,l) + '<br>Nivel ' + (l+1) + ': ' + dcBeneficioEdificio(n,l+1) + '</small><br>' +
+    '<button class="dc-btn oro" data-dc-mejorar-edificio="' + n + '"' + (dcPuedePagar(c) ? '' : ' disabled') +
+    '>⬆️ Mejorar ' + info.nombre + ' (' + dcTextoCosto(c) + ')</button></p>';
+}
+function dcHuevosIncubando(){ return dc.huevos.filter(function(h){ return h.listo; }).length; }
+function dcPromoverHuevos(){
+  var cambio = false;
+  dc.huevos.forEach(function(h){
+    if(!h.listo && dcHuevosIncubando() < dcCapNido()){
+      h.listo = Date.now() + (h.duracion || 20) * 1000; cambio = true;
+    }
+  });
+  return cambio;
+}
+function dcAgregarHuevo(huevo){
+  if(!huevo.duracion) huevo.duracion = 20;
+  huevo.listo = null;
+  dc.huevos.push(huevo);
+  dcPromoverHuevos();
+  return !huevo.listo; /* true si quedó en cola */
+}
+function dcPrecioTienda(base){ return Math.round(base * (1 - .03*(dcEdif('tienda')-1))); }
+/* Cultivos del granero: costo en oro, tiempo y comida que dan.
+   Los lentos rinden más comida por oro. Se desbloquean con el nivel. */
+var DC_CULTIVOS = [
+  { id:'semillas',   nombre:'Semillas rápidas',   emoji:'🌱', costo:50,    segundos:15,   comida:60,    nivel:1 },
+  { id:'manzanas',   nombre:'Manzanas dulces',    emoji:'🍎', costo:120,   segundos:45,   comida:170,   nivel:1 },
+  { id:'zanahorias', nombre:'Zanahorias',         emoji:'🥕', costo:250,   segundos:120,  comida:400,   nivel:2 },
+  { id:'calabazas',  nombre:'Calabazas',          emoji:'🎃', costo:600,   segundos:300,  comida:1100,  nivel:3 },
+  { id:'sandias',    nombre:'Sandías gigantes',   emoji:'🍉', costo:1500,  segundos:900,  comida:3200,  nivel:5 },
+  { id:'doradas',    nombre:'Frutas doradas',     emoji:'🍍', costo:4000,  segundos:2700, comida:10000, nivel:7 },
+  { id:'banquete',   nombre:'Banquete de dragón', emoji:'🍖', costo:10000, segundos:7200, comida:30000, nivel:9 }
+];
+function dcCultivo(id){
+  for(var i=0;i<DC_CULTIVOS.length;i++) if(DC_CULTIVOS[i].id === id) return DC_CULTIVOS[i];
+  return DC_CULTIVOS[0];
+}
+function dcParcelas(){ return 1 + Math.floor((dcEdif('granja')-1)/2); } /* Nv.1-2:1 … Nv.9-10:5 */
+function dcComidaCultivo(c){ return Math.round(c.comida * (1 + .10*(dcEdif('granja')-1))); }
+function dcTiempoTexto(seg){
+  if(seg < 60) return seg + ' s';
+  if(seg < 3600) return Math.round(seg/60) + ' min';
+  return (seg/3600) + ' h';
+}
 function dcNivelJugador(){ return Math.floor(Math.sqrt(dc.xp / 100)) + 1; }
 function dcGanarXp(n){
   var antes = dcNivelJugador();
@@ -20636,9 +20733,10 @@ function dcEnHabitat(h){
 function dcProduccion(h){
   return Math.round(dcEnHabitat(h).reduce(function(s,d){ return s + 4 + d.nivel * 2; }, 0) * (1 + (h.nivel-1) * 0.6));
 }
+function dcTopeOro(h){ return 300*h.nivel + 100*(h.nivel-1)*(h.nivel-1); }
 function dcOroPendiente(h){
   var minutos = (Date.now() - h.desde) / 60000;
-  return Math.min(300 * h.nivel, Math.floor(h.oro + dcProduccion(h) * minutos));
+  return Math.min(300*h.nivel + 100*(h.nivel-1)*(h.nivel-1), Math.floor(h.oro + dcProduccion(h) * minutos));
 }
 function dcMsg(t){ $('dcMsg').textContent = t; }
 function dcSegundos(ms){ return Math.max(0, Math.ceil(ms/1000)); }
@@ -20658,6 +20756,7 @@ function dcTotalAlbum(){
 
 function dcPintar(){
   if(!$('dcHabitats')) return;
+  if(dcPromoverHuevos()) dcGuardar();
   $('dcGold').textContent = dc.oro;
   $('dcFood').textContent = dc.comida;
   $('dcGems').textContent = dc.gemas;
@@ -20670,14 +20769,17 @@ function dcPintar(){
 
   $('dcHabitats').innerHTML = dc.habitats.map(function(h, i){
     var dentro = dcEnHabitat(h), pendiente = dcOroPendiente(h);
-    var costoMejora = 300 * h.nivel * h.nivel;
+    var costoMejora = dcCostoHabitat(h);
     return '<div class="dc-card" style="background:linear-gradient(180deg,#fff8ee,' + DC_ELEMENTOS[h.elemento].color + ')">' +
       '<span class="dc-emoji">' + DC_ELEMENTOS[h.elemento].emoji + '🏰</span>' +
       '<span class="dc-name">Hábitat de ' + DC_ELEMENTOS[h.elemento].nombre + ' · Nv.' + h.nivel + '</span>' +
       '<span class="dc-sub">' + (dentro.length ? dentro.map(function(d){ return '🐉 Nv.' + d.nivel; }).join(' · ') : 'Vacío') +
-      '<br>Produce ' + dcProduccion(h) + ' 🪙/min</span>' +
+      '<br>Dragones: ' + dentro.length + '/' + (2 + h.nivel) +
+      ' · Produce ' + dcProduccion(h) + ' 🪙/min · Guarda hasta ' + dcTopeOro(h).toLocaleString('es-MX') + ' 🪙' +
+      (h.nivel < 10 ? '<br>Nivel ' + (h.nivel+1) + ': caben ' + (3 + h.nivel) + ' dragones, guarda ' +
+        (300*(h.nivel+1) + 100*h.nivel*h.nivel).toLocaleString('es-MX') + ' 🪙 y produce más' : '') + '</span>' +
       '<button class="dc-btn oro" data-dc-oro="' + i + '"' + (pendiente < 1 ? ' disabled' : '') + '>Recoger ' + pendiente + ' 🪙</button>' +
-      (h.nivel < 5 ? '<button class="dc-btn" data-dc-mejorar="' + i + '"' + (dc.oro < costoMejora ? ' disabled' : '') + '>⬆️ Mejorar (' + costoMejora + ' 🪙)</button>' : '<span class="dc-sub">Nivel máximo ✨</span>') +
+      (h.nivel < 10 ? '<button class="dc-btn" data-dc-mejorar="' + i + '"' + (dcPuedePagar(costoMejora) ? '' : ' disabled') + '>⬆️ Mejorar (' + dcTextoCosto(costoMejora) + ')</button>' : '<span class="dc-sub">Nivel máximo ✨</span>') +
       '</div>';
   }).join('') || '<p class="game-desc">Aún no tienes hábitats. Compra uno en la tienda.</p>';
 
@@ -20691,48 +20793,78 @@ function dcPintar(){
   }).join('');
 
   var breed = $('dcBreed');
-  if(dc.crianza){
-    var falta = dc.crianza.listo - Date.now();
-    breed.innerHTML = '<span style="font-size:40px">💗🐉💗</span><p class="dc-log">' +
-      (falta > 0 ? 'Tus dragones están en el criadero… faltan ' + dcSegundos(falta) + ' s.'
-                 : '¡Ya hay un huevito! 🥚') + '</p>' +
-      (falta <= 0 ? '<button class="dc-btn oro" id="dcPonerHuevo">Poner el huevo 🥚</button>'
-                  : '<button class="dc-btn" id="dcAcelerarCrianza"' + (dc.gemas < 2 ? ' disabled' : '') + '>💎 Acelerar (2 gemas)</button>');
-  } else if(dc.huevo){
-    var faltaH = dc.huevo.listo - Date.now();
-    breed.innerHTML = '<span style="font-size:48px">🥚</span><p class="dc-log">' +
-      (faltaH > 0 ? 'El huevo se está incubando… faltan ' + dcSegundos(faltaH) + ' s. ¡Qué emoción!'
-                  : '¡El huevo ya quiere salir! 🐣') + '</p>' +
-      (faltaH <= 0 ? '<button class="dc-btn oro" id="dcEclosionar">¡Eclosionar! 🐣</button>'
-                   : '<button class="dc-btn" id="dcAcelerarHuevo"' + (dc.gemas < 2 ? ' disabled' : '') + '>💎 Acelerar (2 gemas)</button>');
-  } else {
-    breed.innerHTML = '<p class="dc-log">Elige dos dragones para cruzarlos y descubrir híbridos (¡y con suerte un legendario! 👑):</p>' +
+  var breedHTML = dcTarjetaMejora('criadero') + dcTarjetaMejora('nido');
+  breedHTML += '<p class="dc-log">💗 <strong>Criadero:</strong> ' + dc.crianzas.length + '/' + dcCapCriadero() +
+    ' parejas · 🪺 <strong>Nido:</strong> ' + dcHuevosIncubando() + '/' + dcCapNido() + ' huevos incubando' +
+    (dc.huevos.length > dcHuevosIncubando() ? ' · ' + (dc.huevos.length - dcHuevosIncubando()) + ' en cola' : '') + '</p>';
+  dc.crianzas.forEach(function(c, i){
+    var falta = c.listo - Date.now();
+    var da = dc.dragones.filter(function(x){ return x.id === c.a; })[0];
+    var db = dc.dragones.filter(function(x){ return x.id === c.b; })[0];
+    breedHTML += '<p class="dc-log">💗🐉💗 ' + (da ? dcNombre(da) : 'Dragón') + ' + ' + (db ? dcNombre(db) : 'Dragón') + ': ' +
+      (falta > 0 ? 'en el criadero… faltan ' + dcSegundos(falta) + ' s.' : '¡Ya hay un huevito! 🥚') + '<br>' +
+      (falta <= 0 ? '<button class="dc-btn oro" data-dc-poner="' + i + '">Poner el huevo en el nido 🥚</button>'
+                  : '<button class="dc-btn" data-dc-acelerar-crianza="' + i + '"' + (dc.gemas < 2 ? ' disabled' : '') + '>💎 Acelerar (2 gemas)</button>') + '</p>';
+  });
+  dc.huevos.forEach(function(hv, i){
+    if(!hv.listo){
+      breedHTML += '<p class="dc-log">🥚 Huevo ' + hv.elementos.map(function(e){ return DC_ELEMENTOS[e].emoji; }).join('') +
+        ' en cola: entra al nido en cuanto se libere un espacio (o mejora el Nido 🪺).</p>';
+      return;
+    }
+    var faltaH = hv.listo - Date.now();
+    breedHTML += '<p class="dc-log"><span style="font-size:34px">🥚</span> Huevo ' +
+      hv.elementos.map(function(e){ return DC_ELEMENTOS[e].emoji; }).join('') + ': ' +
+      (faltaH > 0 ? 'incubando… faltan ' + dcSegundos(faltaH) + ' s. ¡Qué emoción!' : '¡Ya quiere salir! 🐣') + '<br>' +
+      (faltaH <= 0 ? '<button class="dc-btn oro" data-dc-eclosionar="' + i + '">¡Eclosionar! 🐣</button>'
+                   : '<button class="dc-btn" data-dc-acelerar-huevo="' + i + '"' + (dc.gemas < 2 ? ' disabled' : '') + '>💎 Acelerar (2 gemas)</button>') + '</p>';
+  });
+  if(dc.crianzas.length < dcCapCriadero()){
+    breedHTML += '<p class="dc-log">Elige dos dragones para cruzarlos y descubrir híbridos (¡y con suerte un legendario! 👑). ' +
+      'Puedes criar aunque el nido esté ocupado: los huevos hacen cola. 🪺</p>' +
       dc.dragones.map(function(d){
         var sel = (dcSelA === d.id || dcSelB === d.id) ? ' sel' : '';
         return '<button class="dc-btn' + sel + '" data-dc-criar="' + d.id + '">🐉 ' + dcNombre(d) + ' ' + dcEmojis(d) + ' Nv.' + d.nivel + '</button>';
       }).join('') +
       '<br><button class="dc-btn oro" id="dcCruzar"' + (dcSelA && dcSelB ? '' : ' disabled') + '>💗 Cruzar dragones</button>';
+  } else {
+    breedHTML += '<p class="dc-log">El criadero está lleno (' + dcCapCriadero() + ' parejas). Mejora el Criadero 💗 para cruzar más parejas a la vez.</p>';
   }
+  breed.innerHTML = breedHTML;
 
   var farm = $('dcFarm');
-  if(dc.granja){
-    var faltaG = dc.granja.listo - Date.now();
-    farm.innerHTML = '<span style="font-size:40px">🌱</span><p class="dc-log">' +
-      (faltaG > 0 ? 'Tu comida está creciendo… faltan ' + dcSegundos(faltaG) + ' s.'
-                  : '¡La cosecha está lista! 🍎') + '</p>' +
-      (faltaG <= 0 ? '<button class="dc-btn oro" id="dcCosechar">Cosechar 60 🍎</button>'
-                   : '<button class="dc-btn" id="dcAcelerarGranja"' + (dc.gemas < 1 ? ' disabled' : '') + '>💎 Acelerar (1 gema)</button>');
+  var farmHTML = dcTarjetaMejora('granja');
+  farmHTML += '<p class="dc-log">🌾 <strong>Parcelas:</strong> ' + dc.granjas.length + '/' + dcParcelas() +
+    ' sembradas. Toca la granja en la ciudad para cosechar cuando esté lista. 🍎</p>';
+  dc.granjas.forEach(function(g, i){
+    var c = dcCultivo(g.cultivo), faltaG = g.listo - Date.now();
+    farmHTML += '<p class="dc-log">' + c.emoji + ' <strong>' + c.nombre + '</strong>: ' +
+      (faltaG > 0 ? 'creciendo… faltan ' + dcTiempoTexto(dcSegundos(faltaG)) + '.'
+                  : '¡lista para cosechar! 🍎') + '<br>' +
+      (faltaG <= 0 ? '<button class="dc-btn oro" data-dc-cosechar-parcela="' + i + '">Cosechar ' + g.cantidad + ' 🍎</button>'
+                   : '<button class="dc-btn" data-dc-acelerar-parcela="' + i + '"' + (dc.gemas < 1 ? ' disabled' : '') + '>💎 Acelerar (1 gema)</button>') + '</p>';
+  });
+  if(dc.granjas.length < dcParcelas()){
+    farmHTML += '<p class="dc-log">Elige qué sembrar (los cultivos lentos rinden más comida por oro):</p>' +
+      DC_CULTIVOS.map(function(c){
+        var desbloqueado = dcEdif('granja') >= c.nivel;
+        return '<button class="dc-btn' + (desbloqueado ? '' : '') + '" data-dc-sembrar="' + c.id + '"' +
+          (desbloqueado && dc.oro >= c.costo ? '' : ' disabled') + '>' + c.emoji + ' ' + c.nombre +
+          '<small>' + (desbloqueado
+            ? c.costo.toLocaleString('es-MX') + ' 🪙 · ' + dcTiempoTexto(c.segundos) + ' → ' + dcComidaCultivo(c).toLocaleString('es-MX') + ' 🍎'
+            : '🔒 Granja nivel ' + c.nivel) + '</small></button>';
+      }).join('');
   } else {
-    farm.innerHTML = '<p class="dc-log">Siembra comida para alimentar a tus dragones:</p>' +
-      '<button class="dc-btn" id="dcSembrar"' + (dc.oro < 50 ? ' disabled' : '') + '>🌾 Sembrar (50 🪙 → 60 🍎)</button>';
+    farmHTML += '<p class="dc-log">Todas tus parcelas están sembradas. Mejora la Granja 🌾 para tener más parcelas y cultivos mejores.</p>';
   }
+  farm.innerHTML = farmHTML;
 
   var tienda = Object.keys(DC_ELEMENTOS).map(function(el){
     var tieneHabitat = dc.habitats.some(function(h){ return h.elemento === el; });
     return '<div class="dc-card"><span class="dc-emoji">🐉' + DC_ELEMENTOS[el].emoji + '</span>' +
       '<span class="dc-name">Dragón de ' + DC_ELEMENTOS[el].nombre + '</span>' +
       '<span class="dc-sub">' + (tieneHabitat ? 'Tiene hábitat en tu ciudad' : 'Necesita hábitat de ' + DC_ELEMENTOS[el].nombre) + '</span>' +
-      '<button class="dc-btn oro" data-dc-comprar="' + el + '"' + (dc.oro < DC_PRECIO_DRAGON[el] || !tieneHabitat ? ' disabled' : '') + '>Comprar ' + DC_PRECIO_DRAGON[el] + ' 🪙</button></div>';
+      '<button class="dc-btn oro" data-dc-comprar="' + el + '"' + (dc.oro < dcPrecioTienda(DC_PRECIO_DRAGON[el]) || !tieneHabitat ? ' disabled' : '') + '>Comprar ' + dcPrecioTienda(DC_PRECIO_DRAGON[el]) + ' 🪙</button></div>';
   }).join('');
   tienda += Object.keys(DC_ELEMENTOS).filter(function(el){
     return !dc.habitats.some(function(h){ return h.elemento === el; });
@@ -20741,16 +20873,17 @@ function dcPintar(){
       '<span class="dc-emoji">' + DC_ELEMENTOS[el].emoji + '🏰</span>' +
       '<span class="dc-name">Hábitat de ' + DC_ELEMENTOS[el].nombre + '</span>' +
       '<span class="dc-sub">Para dragones de ' + DC_ELEMENTOS[el].nombre + ' y sus híbridos</span>' +
-      '<button class="dc-btn oro" data-dc-habitat="' + el + '"' + (dc.oro < DC_PRECIO_HABITAT ? ' disabled' : '') + '>Comprar ' + DC_PRECIO_HABITAT + ' 🪙</button></div>';
+      '<button class="dc-btn oro" data-dc-habitat="' + el + '"' + (dc.oro < dcPrecioTienda(DC_PRECIO_HABITAT) ? ' disabled' : '') + '>Comprar ' + dcPrecioTienda(DC_PRECIO_HABITAT) + ' 🪙</button></div>';
   }).join('');
   tienda += '<div class="dc-card"><span class="dc-emoji">🥚👑</span>' +
     '<span class="dc-name">Huevo legendario</span>' +
-    '<span class="dc-sub">Eclosiona un dragón legendario, mítico o especial seguro</span>' +
-    '<button class="dc-btn oro" id="dcHuevoLegendario"' + (dc.gemas < 50 || dc.huevo ? ' disabled' : '') + '>Comprar 50 💎</button></div>' +
+    '<span class="dc-sub">Eclosiona un dragón legendario, mítico o especial seguro (va al nido o a la cola)</span>' +
+    '<button class="dc-btn oro" id="dcHuevoLegendario"' + (dc.gemas < 50 ? ' disabled' : '') + '>Comprar 50 💎</button></div>' +
     '<div class="dc-card"><span class="dc-emoji">💎🪙</span>' +
     '<span class="dc-name">Bolsa de oro</span>' +
-    '<span class="dc-sub">Cambia gemas por 1,000 de oro</span>' +
-    '<button class="dc-btn oro" id="dcBolsaOro"' + (dc.gemas < 5 ? ' disabled' : '') + '>Cambiar 5 💎</button></div>';
+    '<span class="dc-sub">Cambia gemas por ' + (1000 + 200*(dcEdif('tienda')-1)).toLocaleString('es-MX') + ' de oro</span>' +
+    '<button class="dc-btn oro" id="dcBolsaOro"' + (dc.gemas < 5 ? ' disabled' : '') + '>Cambiar 5 💎</button></div>' +
+    '<div class="dc-card">' + dcTarjetaMejora('tienda') + '</div>';
   $('dcShop').innerHTML = tienda;
 
   var especies = dcEspecies();
@@ -20927,7 +21060,10 @@ function dcPintarArena(){
       dcTablaElementosHTML() +
       dc.dragones.map(function(d){
         return '<button class="dc-btn" data-dc-pelear="' + d.id + '">⚔️ ' + dcNombre(d) + ' ' + dcEmojis(d) + ' Nv.' + d.nivel + '</button>';
-      }).join('');
+      }).join('') + dcTarjetaMejora('arena');
+    Array.prototype.forEach.call(arena.querySelectorAll('[data-dc-mejorar-edificio]'), function(b){
+      b.addEventListener('click', function(){ dcMejorarEdificio(b.getAttribute('data-dc-mejorar-edificio')); });
+    });
     return;
   }
   var a = dcArena;
@@ -20940,7 +21076,7 @@ function dcPintarArena(){
   Array.prototype.forEach.call(arena.querySelectorAll('[data-dc-ataque]'), function(b){
     b.addEventListener('click', function(){ dcAtacar(dcArena, b.getAttribute('data-dc-ataque'), dcPintarArena, function(gano){
       if(gano){
-        var premio = 80 + dcArena.rival.nivel * 40;
+        var premio = Math.round((80 + dcArena.rival.nivel * 40) * (1 + .10*(dcEdif('arena')-1)));
         dc.oro += premio; dc.victorias++; dcGanarXp(15); dc.contadores.batallas++; dc.contadores.oro += premio;
         dcArena.log += ' 🎉 ¡Ganaste! +' + premio + ' 🪙 · Liga ' + dcLiga();
       } else {
@@ -21287,11 +21423,11 @@ function dcPintarHistoria(){
           if(gano){
             dc.contadores.batallas++;
             dcHistoriaBatalla.log += ' 🎉 ¡Victoria!';
-            if(etapa.esJefe && !dc.huevo){
+            if(etapa.esJefe){
               var els = Object.keys(DC_ELEMENTOS);
               var e1 = els[Math.floor(Math.random()*els.length)], e2 = els[Math.floor(Math.random()*els.length)];
-              dc.huevo = { elementos: e1 === e2 ? [e1] : [e1,e2], listo: Date.now() + 20000 };
-              dcHistoriaBatalla.log += ' 🥚 ¡Y un huevo de recompensa en tu criadero!';
+              var enCola = dcAgregarHuevo({ elementos: e1 === e2 ? [e1] : [e1,e2], duracion:20 });
+              dcHistoriaBatalla.log += ' 🥚 ¡Y un huevo de recompensa en tu ' + (enCola ? 'cola del nido' : 'nido') + '!';
             }
             dc.oro += etapa.premioOro; dc.comida += etapa.premioComida; dc.gemas += etapa.premioGemas;
             dc.contadores.oro += etapa.premioOro; dcGanarXp(25);
@@ -21433,7 +21569,94 @@ function dcPintarMisiones(){
   });
 }
 
+function dcPonerHuevoDe(idx){
+  var c = dc.crianzas[idx]; if(!c || c.listo > Date.now()) return;
+  var a = dc.dragones.filter(function(x){ return x.id === c.a; })[0];
+  var b = dc.dragones.filter(function(x){ return x.id === c.b; })[0];
+  if(!a || !b){ dc.crianzas.splice(idx,1); dcGuardar(); dcPintar(); return; }
+  var pool = [];
+  a.elementos.concat(b.elementos).forEach(function(e){ if(pool.indexOf(e) === -1) pool.push(e); });
+  var els = [];
+  [a.elementos[Math.floor(Math.random()*a.elementos.length)],
+   b.elementos[Math.floor(Math.random()*b.elementos.length)]].forEach(function(e){
+    if(els.indexOf(e) === -1) els.push(e);
+  });
+  /* Probabilidad de tercer elemento (raro) y cuarto (épico);
+     el nivel del criadero suma +1% por nivel a la de raro. */
+  if(Math.random() < 0.14 + .01*(dcEdif('criadero')-1)){
+    var candidatos = pool.filter(function(e){ return els.indexOf(e) === -1; });
+    if(!candidatos.length) candidatos = Object.keys(DC_ELEMENTOS).filter(function(e){ return els.indexOf(e) === -1; });
+    els.push(candidatos[Math.floor(Math.random()*candidatos.length)]);
+    if(Math.random() < 0.30){
+      var candidatos4 = pool.filter(function(e){ return els.indexOf(e) === -1; });
+      if(!candidatos4.length) candidatos4 = Object.keys(DC_ELEMENTOS).filter(function(e){ return els.indexOf(e) === -1; });
+      els.push(candidatos4[Math.floor(Math.random()*candidatos4.length)]);
+    }
+    els.sort();
+  }
+  var segundos = Math.round(Math.min(180, 15 + (a.nivel + b.nivel) * 4) * Math.pow(.92, dcEdif('nido')-1));
+  dc.crianzas.splice(idx,1);
+  var enCola = dcAgregarHuevo({ elementos:els, duracion:segundos });
+  dcGanarXp(10);
+  dcGuardar();
+  dcMsg(enCola ? '🥚 ¡Huevito nuevo! El nido está lleno, así que espera en la cola. 🪺'
+               : '🥚 ¡Un huevito nuevo en el nido! A incubarlo…');
+  dcPintar();
+}
+function dcEclosionarHuevo(idx){
+  var huevo = dc.huevos[idx];
+  if(!huevo || !huevo.listo || huevo.listo > Date.now()) return;
+    var suerte = Math.random();
+    var legendario = suerte < 0.05;
+    var especial = null;
+    if(huevo.legendarioSeguro){
+      if(Math.random() < 0.30) especial = true; else legendario = true;
+    } else if(!legendario && suerte < 0.08){
+      especial = true; // 3% de especie especial en cruza normal
+    }
+    if(especial){
+      // Especiales y festivos; los festivos de este mes pesan 6 veces más.
+      var mesActual = new Date().getMonth() + 1;
+      var poolEsp = Object.keys(DC_ESPECIALES);
+      Object.keys(DC_FESTIVOS).forEach(function(k){
+        poolEsp.push(k);
+        if(DC_FESTIVOS[k].mes === mesActual) for(var w=0; w<5; w++) poolEsp.push(k);
+      });
+      especial = poolEsp[Math.floor(Math.random()*poolEsp.length)];
+      legendario = false;
+    }
+    var mitico = null;
+    if(legendario && Math.random() < 0.35){
+      var miticos = ['fuego','agua','oscuro','hielo','electrico'];
+      mitico = miticos[Math.floor(Math.random()*miticos.length)];
+    }
+    var nuevo = { id:dc.siguienteId++,
+              elementos: especial ? dcInfoEspecial(especial).elementos.slice()
+                         : legendario ? ['oscuro','metal'] : huevo.elementos,
+              nivel:1, legendario:legendario, mitico:mitico, especial:especial };
+    dc.dragones.push(nuevo); dc.huevos.splice(idx,1); dcPromoverHuevos(); dc.contadores.eclosiones++;
+    dcRegistrarAlbum(nuevo); dcGanarXp(legendario ? 100 : especial ? 60 : 20);
+    var tieneHabitat = dc.habitats.some(function(h){ return nuevo.elementos.indexOf(h.elemento) !== -1; });
+    dcGuardar();
+    dcMsg('🐣 ¡Nació un ' + dcNombre(nuevo) + ' ' + dcEmojis(nuevo) + '!' +
+      (legendario ? ' 👑 ¡Es LEGENDARIO, qué suerte!' : especial ? (especial.indexOf('fest-') === 0 ? ' 🎉 ¡Es un dragón de FESTIVIDAD!' : ' ✨ ¡Es una especie ESPECIAL!') : '') +
+      (tieneHabitat ? ' Ya produce oro en su hábitat. 🪙' : ' Cómprale un hábitat en la tienda para que produzca oro.'));
+    dcPintar();
+}
+function dcMejorarEdificio(n){
+  var l = dcEdif(n); if(l >= 10) return;
+  var c = dcCostoEdificio(n);
+  if(!dcPuedePagar(c)){ dcMsg('🪙 Te falta oro o gemas para mejorar ' + DC_EDIFICIOS[n].nombre + '.'); return; }
+  dcPagar(c); dc.edificios[n] = l + 1; dcGanarXp(20); dc.contadores.mejoras++;
+  dcPromoverHuevos();
+  dcGuardar();
+  dcMsg('⬆️ ¡' + DC_EDIFICIOS[n].nombre + ' nivel ' + (l+1) + '! ' + dcBeneficioEdificio(n, l+1) + '.');
+  dcPintar();
+}
 function dcConectar(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dc-mejorar-edificio]'), function(b){
+    b.addEventListener('click', function(){ dcMejorarEdificio(b.getAttribute('data-dc-mejorar-edificio')); });
+  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-dc-oro]'), function(b){
     b.addEventListener('click', function(){
       var h = dc.habitats[+b.getAttribute('data-dc-oro')];
@@ -21446,10 +21669,12 @@ function dcConectar(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-dc-mejorar]'), function(b){
     b.addEventListener('click', function(){
       var h = dc.habitats[+b.getAttribute('data-dc-mejorar')];
-      var costo = 300 * h.nivel * h.nivel;
-      if(dc.oro < costo || h.nivel >= 5) return;
-      dc.oro -= costo; h.oro = dcOroPendiente(h); h.desde = Date.now(); h.nivel++; dcGanarXp(20); dc.contadores.mejoras++;
-      dcGuardar(); dcMsg('⬆️ ¡Hábitat de ' + DC_ELEMENTOS[h.elemento].nombre + ' nivel ' + h.nivel + '! Produce más oro.');
+      var costo = dcCostoHabitat(h);
+      if(!dcPuedePagar(costo) || h.nivel >= 10) return;
+      dcPagar(costo); h.oro = dcOroPendiente(h); h.desde = Date.now(); h.nivel++;
+      dcGanarXp(20); dc.contadores.mejoras++;
+      dcGuardar(); dcMsg('⬆️ ¡Hábitat de ' + DC_ELEMENTOS[h.elemento].nombre + ' nivel ' + h.nivel +
+        '! Caben ' + (2+h.nivel) + ' dragones y produce más oro.');
       dcPintar();
     });
   });
@@ -21476,111 +21701,72 @@ function dcConectar(){
   });
   var cruzar = $('dcCruzar');
   if(cruzar) cruzar.addEventListener('click', function(){
-    if(!dcSelA || !dcSelB) return;
+    if(!dcSelA || !dcSelB || dc.crianzas.length >= dcCapCriadero()) return;
     var a = dc.dragones.filter(function(x){ return x.id === dcSelA; })[0];
     var b = dc.dragones.filter(function(x){ return x.id === dcSelB; })[0];
-    var segundos = Math.min(180, 15 + (a.nivel + b.nivel) * 4);
-    dc.crianza = { a:dcSelA, b:dcSelB, listo:Date.now() + segundos * 1000 }; dc.contadores.cruzas++;
+    var segundos = Math.round(Math.min(180, 15 + (a.nivel + b.nivel) * 4) * Math.pow(.92, dcEdif('criadero')-1));
+    dc.crianzas.push({ a:dcSelA, b:dcSelB, listo:Date.now() + segundos * 1000 });
+    dc.contadores.cruzas++;
     dcSelA = dcSelB = null;
-    dcGuardar(); dcMsg('💗 Tus dragones están en el criadero…');
+    dcGuardar(); dcMsg('💗 Tus dragones están en el criadero… (' + dc.crianzas.length + '/' + dcCapCriadero() + ' parejas)');
     dcPintar();
   });
-  var poner = $('dcPonerHuevo');
-  if(poner) poner.addEventListener('click', function(){
-    var a = dc.dragones.filter(function(x){ return x.id === dc.crianza.a; })[0];
-    var b = dc.dragones.filter(function(x){ return x.id === dc.crianza.b; })[0];
-    var pool = [];
-    a.elementos.concat(b.elementos).forEach(function(e){ if(pool.indexOf(e) === -1) pool.push(e); });
-    var els = [];
-    [a.elementos[Math.floor(Math.random()*a.elementos.length)],
-     b.elementos[Math.floor(Math.random()*b.elementos.length)]].forEach(function(e){
-      if(els.indexOf(e) === -1) els.push(e);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dc-poner]'), function(btn){
+    btn.addEventListener('click', function(){ dcPonerHuevoDe(+btn.getAttribute('data-dc-poner')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dc-eclosionar]'), function(btn){
+    btn.addEventListener('click', function(){ dcEclosionarHuevo(+btn.getAttribute('data-dc-eclosionar')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dc-acelerar-crianza]'), function(btn){
+    btn.addEventListener('click', function(){
+      var c = dc.crianzas[+btn.getAttribute('data-dc-acelerar-crianza')];
+      if(!c || dc.gemas < 2) return;
+      dc.gemas -= 2; c.listo = Date.now();
+      dcGuardar(); dcMsg('💎 ¡Crianza lista al instante!'); dcPintar();
     });
-    // 14% de probabilidad de un tercer elemento: especie rara de 3 elementos;
-    // si sale, 30% de un cuarto elemento: especie épica de 4 elementos.
-    if(Math.random() < 0.14){
-      var candidatos = pool.filter(function(e){ return els.indexOf(e) === -1; });
-      if(!candidatos.length) candidatos = Object.keys(DC_ELEMENTOS).filter(function(e){ return els.indexOf(e) === -1; });
-      els.push(candidatos[Math.floor(Math.random()*candidatos.length)]);
-      if(Math.random() < 0.30){
-    var candidatos4 = pool.filter(function(e){ return els.indexOf(e) === -1; });
-    if(!candidatos4.length) candidatos4 = Object.keys(DC_ELEMENTOS).filter(function(e){ return els.indexOf(e) === -1; });
-    els.push(candidatos4[Math.floor(Math.random()*candidatos4.length)]);
-      }
-      els.sort();
-    }
-    var segundos = Math.min(180, 15 + (a.nivel + b.nivel) * 4);
-    dc.huevo = { elementos:els, listo:Date.now() + segundos * 1000 };
-    dc.crianza = null; dcGanarXp(10);
-    dcGuardar(); dcMsg('🥚 ¡Un huevito nuevo! A incubarlo…');
-    dcPintar();
   });
-  var eclosionar = $('dcEclosionar');
-  if(eclosionar) eclosionar.addEventListener('click', function(){
-    var suerte = Math.random();
-    var legendario = suerte < 0.05;
-    var especial = null;
-    if(dc.huevo.legendarioSeguro){
-      if(Math.random() < 0.30) especial = true; else legendario = true;
-    } else if(!legendario && suerte < 0.08){
-      especial = true; // 3% de especie especial en cruza normal
-    }
-    if(especial){
-      // Especiales y festivos; los festivos de este mes pesan 6 veces más.
-      var mesActual = new Date().getMonth() + 1;
-      var poolEsp = Object.keys(DC_ESPECIALES);
-      Object.keys(DC_FESTIVOS).forEach(function(k){
-        poolEsp.push(k);
-        if(DC_FESTIVOS[k].mes === mesActual) for(var w=0; w<5; w++) poolEsp.push(k);
-      });
-      especial = poolEsp[Math.floor(Math.random()*poolEsp.length)];
-      legendario = false;
-    }
-    var mitico = null;
-    if(legendario && Math.random() < 0.35){
-      var miticos = ['fuego','agua','oscuro','hielo','electrico'];
-      mitico = miticos[Math.floor(Math.random()*miticos.length)];
-    }
-    var nuevo = { id:dc.siguienteId++,
-              elementos: especial ? dcInfoEspecial(especial).elementos.slice()
-                         : legendario ? ['oscuro','metal'] : dc.huevo.elementos,
-              nivel:1, legendario:legendario, mitico:mitico, especial:especial };
-    dc.dragones.push(nuevo); dc.huevo = null; dc.contadores.eclosiones++;
-    dcRegistrarAlbum(nuevo); dcGanarXp(legendario ? 100 : especial ? 60 : 20);
-    var tieneHabitat = dc.habitats.some(function(h){ return nuevo.elementos.indexOf(h.elemento) !== -1; });
-    dcGuardar();
-    dcMsg('🐣 ¡Nació un ' + dcNombre(nuevo) + ' ' + dcEmojis(nuevo) + '!' +
-      (legendario ? ' 👑 ¡Es LEGENDARIO, qué suerte!' : especial ? (especial.indexOf('fest-') === 0 ? ' 🎉 ¡Es un dragón de FESTIVIDAD!' : ' ✨ ¡Es una especie ESPECIAL!') : '') +
-      (tieneHabitat ? ' Ya produce oro en su hábitat. 🪙' : ' Cómprale un hábitat en la tienda para que produzca oro.'));
-    dcPintar();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dc-acelerar-huevo]'), function(btn){
+    btn.addEventListener('click', function(){
+      var hv = dc.huevos[+btn.getAttribute('data-dc-acelerar-huevo')];
+      if(!hv || !hv.listo || dc.gemas < 2) return;
+      dc.gemas -= 2; hv.listo = Date.now();
+      dcGuardar(); dcMsg('💎 ¡Huevo listo al instante!'); dcPintar();
+    });
   });
-  [['dcAcelerarCrianza','crianza',2],['dcAcelerarHuevo','huevo',2],['dcAcelerarGranja','granja',1]].forEach(function(cfg){
-    var btn = $(cfg[0]);
-    if(btn) btn.addEventListener('click', function(){
-      if(dc.gemas < cfg[2] || !dc[cfg[1]]) return;
-      dc.gemas -= cfg[2]; dc[cfg[1]].listo = Date.now();
-      dcGuardar(); dcMsg('💎 ¡Listo al instante!');
+  var poner = null;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dc-sembrar]'), function(btn){
+    btn.addEventListener('click', function(){
+      var c = dcCultivo(btn.getAttribute('data-dc-sembrar'));
+      if(dc.oro < c.costo || dcEdif('granja') < c.nivel || dc.granjas.length >= dcParcelas()) return;
+      dc.oro -= c.costo;
+      dc.granjas.push({ cultivo:c.id, listo:Date.now() + c.segundos*1000,
+        cantidad:dcComidaCultivo(c), duracion:c.segundos });
+      dcGuardar(); dcMsg(c.emoji + ' Sembraste ' + c.nombre + '. Lista en ' + dcTiempoTexto(c.segundos) + '.');
       dcPintar();
     });
   });
-  var sembrar = $('dcSembrar');
-  if(sembrar) sembrar.addEventListener('click', function(){
-    if(dc.oro < 50) return;
-    dc.oro -= 50; dc.granja = { listo:Date.now() + 15000 };
-    dcGuardar(); dcMsg('🌾 Sembraste comida. Crece rapidito.');
-    dcPintar();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dc-cosechar-parcela]'), function(btn){
+    btn.addEventListener('click', function(){
+      var i = +btn.getAttribute('data-dc-cosechar-parcela'), g = dc.granjas[i];
+      if(!g || g.listo > Date.now()) return;
+      dc.comida += g.cantidad; dc.granjas.splice(i,1); dcGanarXp(3);
+      dcGuardar(); dcMsg('🍎 Cosechaste ' + g.cantidad.toLocaleString('es-MX') + ' de comida.');
+      dcPintar();
+    });
   });
-  var cosechar = $('dcCosechar');
-  if(cosechar) cosechar.addEventListener('click', function(){
-    dc.comida += 60; dc.granja = null; dcGanarXp(3);
-    dcGuardar(); dcMsg('🍎 Cosechaste 60 de comida.');
-    dcPintar();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dc-acelerar-parcela]'), function(btn){
+    btn.addEventListener('click', function(){
+      var g = dc.granjas[+btn.getAttribute('data-dc-acelerar-parcela')];
+      if(!g || dc.gemas < 1) return;
+      dc.gemas -= 1; g.listo = Date.now();
+      dcGuardar(); dcMsg('💎 ¡Cosecha lista al instante!'); dcPintar();
+    });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-dc-comprar]'), function(b){
     b.addEventListener('click', function(){
       var el = b.getAttribute('data-dc-comprar');
-      if(dc.oro < DC_PRECIO_DRAGON[el]) return;
-      dc.oro -= DC_PRECIO_DRAGON[el];
+      if(dc.oro < dcPrecioTienda(DC_PRECIO_DRAGON[el])) return;
+      dc.oro -= dcPrecioTienda(DC_PRECIO_DRAGON[el]);
       var nuevo = { id:dc.siguienteId++, elementos:[el], nivel:1 };
       dc.dragones.push(nuevo); dcRegistrarAlbum(nuevo); dcGanarXp(10);
       dcGuardar(); dcMsg('🐉 ¡Bienvenido, ' + dcNombre(nuevo) + '!');
@@ -21590,8 +21776,8 @@ function dcConectar(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-dc-habitat]'), function(b){
     b.addEventListener('click', function(){
       var el = b.getAttribute('data-dc-habitat');
-      if(dc.oro < DC_PRECIO_HABITAT) return;
-      dc.oro -= DC_PRECIO_HABITAT;
+      if(dc.oro < dcPrecioTienda(DC_PRECIO_HABITAT)) return;
+      dc.oro -= dcPrecioTienda(DC_PRECIO_HABITAT);
       dc.habitats.push({ elemento:el, nivel:1, oro:0, desde:Date.now() }); dcGanarXp(15);
       dcGuardar(); dcMsg('🏰 Nuevo hábitat de ' + DC_ELEMENTOS[el].nombre + '. ¡Tu ciudad crece!');
       dcPintar();
@@ -21599,17 +21785,19 @@ function dcConectar(){
   });
   var huevoLeg = $('dcHuevoLegendario');
   if(huevoLeg) huevoLeg.addEventListener('click', function(){
-    if(dc.gemas < 50 || dc.huevo) return;
+    if(dc.gemas < 50) return;
     dc.gemas -= 50;
-    dc.huevo = { elementos:['oscuro','metal'], listo:Date.now() + 30000, legendarioSeguro:true };
-    dcGuardar(); dcMsg('🥚👑 Tu huevo legendario está en el criadero.');
+    var enCola = dcAgregarHuevo({ elementos:['oscuro','metal'], duracion:30, legendarioSeguro:true });
+    dcGuardar(); dcMsg(enCola ? '🥚👑 Tu huevo legendario espera en la cola del nido.'
+                              : '🥚👑 Tu huevo legendario está en el nido.');
     dcPintar();
   });
   var bolsa = $('dcBolsaOro');
   if(bolsa) bolsa.addEventListener('click', function(){
     if(dc.gemas < 5) return;
-    dc.gemas -= 5; dc.oro += 1000;
-    dcGuardar(); dcMsg('🪙 +1,000 de oro.');
+    var monto = 1000 + 200*(dcEdif('tienda')-1);
+    dc.gemas -= 5; dc.oro += monto;
+    dcGuardar(); dcMsg('🪙 +' + monto.toLocaleString('es-MX') + ' de oro.');
     dcPintar();
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-dc-pelear]'), function(b){
@@ -22016,6 +22204,14 @@ function dcEscHabitat(z, h, t){
     ' · ' + dcEscOcupantes(z.i, -1) + '/' + dcCapacidad(h);
   ctx.strokeText(etiqueta, z.x, z.y + z.ry + 32);
   ctx.fillStyle = '#4a3220'; ctx.fillText(etiqueta, z.x, z.y + z.ry + 32);
+  /* insignia de nivel del hábitat (crece con las mejoras) */
+  ctx.fillStyle = '#f6c945'; ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(z.x + z.rx*.78, z.y - z.ry*.72, 20, 0, 6.29); ctx.fill(); ctx.stroke();
+  ctx.font = '800 20px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = '#6b3d12';
+  ctx.fillText(h.nivel, z.x + z.rx*.78, z.y - z.ry*.72 + 7);
+  if(h.nivel >= 4){ ctx.font = '20px system-ui'; ctx.fillText('⭐', z.x - z.rx*.78, z.y - z.ry*.6); }
+  if(h.nivel >= 7){ ctx.font = '20px system-ui'; ctx.fillText('⭐', z.x - z.rx*.62, z.y - z.ry*.82); }
+  if(h.nivel >= 10){ ctx.font = '24px system-ui'; ctx.fillText('👑', z.x, z.y - z.ry - 34); }
   var pendiente = dcOroPendiente(h);
   if(pendiente >= 1){
     var yy = z.y - z.ry - 26 + Math.sin(t*3.4 + z.i)*6;
@@ -22038,9 +22234,10 @@ function dcEscEdificio(ed, t){
     ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#8a4a5e'; ctx.fillRect(x-17, y-22, 34, 42);
     ctx.font = (30+Math.sin(t*4)*3) + 'px system-ui'; ctx.fillText('💗', x, y-64);
-    if(dc.crianza){
-      var f = dc.crianza.listo - Date.now();
-      dcEscReloj(x, y-118, f > 0 ? dcSegundos(f) + ' s' : '¡Listo! 🥚');
+    if(dc.crianzas.length){
+      var listosC = dc.crianzas.filter(function(c){ return c.listo <= Date.now(); }).length;
+      var f = Math.min.apply(null, dc.crianzas.map(function(c){ return c.listo; })) - Date.now();
+      dcEscReloj(x, y-118, listosC ? '¡Listo! 🥚' : dc.crianzas.length + ' 💗 · ' + dcSegundos(f) + ' s');
     }
   } else if(ed.id === 'nido'){
     ctx.fillStyle = '#a9743f';
@@ -22049,35 +22246,57 @@ function dcEscEdificio(ed, t){
     for(var i=0;i<5;i++){
       ctx.beginPath(); ctx.ellipse(x, y+6+i*5, 62-i*5, 24-i*2, 0, .3, 2.85); ctx.stroke();
     }
-    if(dc.huevo){
-      var fh = dc.huevo.listo - Date.now();
-      var wob = fh <= 0 ? Math.sin(t*14)*.14 : Math.sin(t*3)*.04;
-      ctx.save(); ctx.translate(x, y-22); ctx.rotate(wob);
-      var cols = dc.huevo.elementos.map(function(e){ return DC_COLORES[e][0]; });
-      ctx.fillStyle = '#fff8ee';
-      ctx.beginPath(); ctx.ellipse(0, 0, 30, 40, 0, 0, 6.29); ctx.fill();
-      ctx.fillStyle = cols[0];
-      ctx.beginPath(); ctx.ellipse(-11, -12, 11, 14, .5, 0, 6.29); ctx.fill();
-      ctx.fillStyle = cols[1] || cols[0];
-      ctx.beginPath(); ctx.ellipse(13, 8, 10, 13, -.4, 0, 6.29); ctx.fill();
-      ctx.restore();
-      dcEscReloj(x, y-88, fh > 0 ? dcSegundos(fh) + ' s' : '¡Tócame! 🐣');
+    if(dc.huevos.length){
+      var incubando = dc.huevos.filter(function(h){ return h.listo; });
+      var enCola = dc.huevos.length - incubando.length;
+      var posHuevos = [[-34,2],[0,-8],[34,2],[-18,-24],[18,-24],[0,-38],[-44,-18],[44,-18]];
+      incubando.slice(0,8).forEach(function(hv, hi){
+        var fh2 = hv.listo - Date.now();
+        var wob = fh2 <= 0 ? Math.sin(t*14+hi)*.14 : Math.sin(t*3+hi)*.04;
+        var esc = hi === 0 ? 1 : .72;
+        ctx.save(); ctx.translate(x+posHuevos[hi][0], y-22+posHuevos[hi][1]); ctx.rotate(wob); ctx.scale(esc,esc);
+        var cols = hv.elementos.map(function(e){ return DC_COLORES[e][0]; });
+        ctx.fillStyle = '#fff8ee';
+        ctx.beginPath(); ctx.ellipse(0, 0, 30, 40, 0, 0, 6.29); ctx.fill();
+        ctx.fillStyle = cols[0];
+        ctx.beginPath(); ctx.ellipse(-11, -12, 11, 14, .5, 0, 6.29); ctx.fill();
+        ctx.fillStyle = cols[1] || cols[0];
+        ctx.beginPath(); ctx.ellipse(13, 8, 10, 13, -.4, 0, 6.29); ctx.fill();
+        if(hv.legendarioSeguro){ ctx.font = '24px system-ui'; ctx.fillText('👑', 0, -34); }
+        ctx.restore();
+      });
+      var listosH = incubando.filter(function(h){ return h.listo <= Date.now(); }).length;
+      var fh = incubando.length ? Math.min.apply(null, incubando.map(function(h){ return h.listo; })) - Date.now() : 0;
+      dcEscReloj(x, y-104, listosH ? '¡Tócame! 🐣' :
+        incubando.length + '/' + dcCapNido() + ' 🥚' + (enCola ? ' +' + enCola + ' en cola' : '') +
+        (incubando.length ? ' · ' + dcSegundos(fh) + ' s' : ''));
     } else {
       ctx.font = '30px system-ui'; ctx.fillText('🪺', x, y-8);
     }
   } else if(ed.id === 'granja'){
     ctx.fillStyle = '#8a5a33';
     ctx.beginPath(); ctx.ellipse(x, y+14, 86, 34, 0, 0, 6.29); ctx.fill();
-    var listo = dc.granja && dc.granja.listo <= Date.now();
-    var crece = dc.granja ? Math.min(1, 1 - (dc.granja.listo - Date.now())/15000) : 0;
-    for(var r=0;r<3;r++) for(var cix=0;cix<5;cix++){
-      var px = x-62+cix*31, py = y-2+r*17;
-      ctx.font = (dc.granja ? 15+crece*19 : 17) + 'px system-ui';
-      ctx.fillText(dc.granja ? (listo ? '🍎' : '🌱') : '🌾', px, py);
-    }
-    if(dc.granja){
-      var fg = dc.granja.listo - Date.now();
-      dcEscReloj(x, y-58, fg > 0 ? dcSegundos(fg) + ' s' : '¡Cosecha! 🍎');
+    if(dc.granjas.length){
+      dc.granjas.slice(0,5).forEach(function(g, gi){
+        var c = dcCultivo(g.cultivo);
+        var listoG = g.listo <= Date.now();
+        var creceG = Math.min(1, 1 - (g.listo - Date.now())/((g.duracion||15)*1000));
+        var cols = dc.granjas.length === 1 ? [0] : [-56,-28,0,28,56];
+        var px = x + cols[gi];
+        for(var r=0;r<3;r++){
+          ctx.font = (14+creceG*20) + 'px system-ui';
+          ctx.fillText(listoG ? c.emoji : (creceG > .45 ? '🌿' : '🌱'), px, y-6+r*17);
+        }
+      });
+      var listas = dc.granjas.filter(function(g){ return g.listo <= Date.now(); }).length;
+      var faltaMin = Math.min.apply(null, dc.granjas.map(function(g){ return g.listo; })) - Date.now();
+      dcEscReloj(x, y-58, listas ? '¡Cosecha! 🍎' :
+        dc.granjas.length + '/' + dcParcelas() + ' 🌾 · ' + dcTiempoTexto(dcSegundos(faltaMin)));
+    } else {
+      for(var r2=0;r2<3;r2++) for(var cix=0;cix<5;cix++){
+        ctx.font = '17px system-ui';
+        ctx.fillText('🌾', x-62+cix*31, y-2+r2*17);
+      }
     }
   } else if(ed.id === 'tienda'){
     ctx.fillStyle = '#fff6e0'; ctx.fillRect(x-58, y-46, 116, 66);
@@ -22104,8 +22323,14 @@ function dcEscEdificio(ed, t){
   }
   ctx.font = '800 21px system-ui';
   ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.85)';
-  ctx.strokeText(ed.nombre, x, y + ed.ry + 30);
-  ctx.fillStyle = '#4a3220'; ctx.fillText(ed.nombre, x, y + ed.ry + 30);
+  var etiquetaEd = ed.nombre + ' · Nv.' + dcEdif(ed.id);
+  ctx.strokeText(etiquetaEd, x, y + ed.ry + 30);
+  ctx.fillStyle = '#4a3220'; ctx.fillText(etiquetaEd, x, y + ed.ry + 30);
+  /* insignia de nivel del edificio */
+  ctx.fillStyle = '#f6c945'; ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(x + ed.rx*.72, y - ed.ry*.78, 19, 0, 6.29); ctx.fill(); ctx.stroke();
+  ctx.font = '800 19px system-ui'; ctx.fillStyle = '#6b3d12';
+  ctx.fillText(dcEdif(ed.id), x + ed.rx*.72, y - ed.ry*.78 + 7);
 }
 function dcEscReloj(x, y, txt){
   var ctx = dcEsc.ctx;
@@ -22410,37 +22635,49 @@ function dcEscTap(p){
     return;
   }
   if(zona.tipo === 'criadero'){
-    if(dc.crianza && dc.crianza.listo <= Date.now()){
-      var b = $('dcPonerHuevo'); if(b){ b.click(); dcEscParticulas(zona.z.x, zona.z.y-70, '💗', 10); return; }
+    var idxListo = -1;
+    dc.crianzas.forEach(function(c, i){ if(idxListo < 0 && c.listo <= Date.now()) idxListo = i; });
+    if(idxListo >= 0){
+      dcPonerHuevoDe(idxListo);
+      dcEscParticulas(zona.z.x, zona.z.y-70, '💗', 10);
+      return;
     }
     dcAbrirVentana('criadero'); return;
   }
   if(zona.tipo === 'nido'){
-    if(dc.huevo && dc.huevo.listo <= Date.now()){
+    var idxHuevo = -1;
+    dc.huevos.forEach(function(h, i){ if(idxHuevo < 0 && h.listo && h.listo <= Date.now()) idxHuevo = i; });
+    if(idxHuevo >= 0){
       var antes = dc.dragones.length;
-      var be = $('dcEclosionar');
-      if(be){
-        be.click();
-        dcEscParticulas(zona.z.x, zona.z.y-40, '✨', 16);
-        dcEscParticulas(zona.z.x, zona.z.y-40, '⭐', 8);
-        if(dc.dragones.length > antes){
-          var nuevo = dc.dragones[dc.dragones.length-1];
-          dcEscSync();
-          var e = dcEsc.ent[nuevo.id];
-          if(e){ e.x = zona.z.x; e.y = zona.z.y-30; e.salto = 1; e.estado = 'volver';
-            var q = dcEscPuntoCasa(dcCasaDe(nuevo)); e.tx = q.x; e.ty = q.y; }
-          dcEscSel(nuevo.id);
-        }
-        return;
+      dcEclosionarHuevo(idxHuevo);
+      dcEscParticulas(zona.z.x, zona.z.y-40, '✨', 16);
+      dcEscParticulas(zona.z.x, zona.z.y-40, '⭐', 8);
+      if(dc.dragones.length > antes){
+        var nuevo = dc.dragones[dc.dragones.length-1];
+        dcEscSync();
+        var e = dcEsc.ent[nuevo.id];
+        if(e){ e.x = zona.z.x; e.y = zona.z.y-30; e.salto = 1; e.estado = 'volver';
+          var q = dcEscPuntoCasa(dcCasaDe(nuevo)); e.tx = q.x; e.ty = q.y; }
+        dcEscSel(nuevo.id);
       }
+      return;
     }
     dcAbrirVentana('criadero'); return;
   }
   if(zona.tipo === 'granja'){
-    if(dc.granja && dc.granja.listo <= Date.now()){
-      var bc = $('dcCosechar');
-      if(bc){ bc.click(); dcEscParticulas(zona.z.x, zona.z.y-50, '🍎', 10);
-        dcEscTexto(zona.z.x, zona.z.y-110, '+60 🍎', '#3f7a2e'); return; }
+    var idxParcela = -1;
+    dc.granjas.forEach(function(g, i){ if(idxParcela < 0 && g.listo <= Date.now()) idxParcela = i; });
+    if(idxParcela >= 0){
+      var cantidadG = dc.granjas[idxParcela].cantidad;
+      var bc = document.querySelector('[data-dc-cosechar-parcela="' + idxParcela + '"]');
+      if(bc){ bc.click(); }
+      else {
+        dc.comida += cantidadG; dc.granjas.splice(idxParcela,1); dcGanarXp(3); dcGuardar(); dcPintar();
+        dcMsg('🍎 Cosechaste ' + cantidadG.toLocaleString('es-MX') + ' de comida.');
+      }
+      dcEscParticulas(zona.z.x, zona.z.y-50, '🍎', 10);
+      dcEscTexto(zona.z.x, zona.z.y-110, '+' + cantidadG.toLocaleString('es-MX') + ' 🍎', '#3f7a2e');
+      return;
     }
     dcAbrirVentana('granja'); return;
   }
@@ -22504,14 +22741,17 @@ function dcEscSel(id){
 function dcEscTarjetaHabitat(i){
   var h = dc.habitats[i], card = $('dcSelCard'); if(!card) return;
   dcEsc.sel = null;
-  var costo = 300 * h.nivel * h.nivel;
+  var costo = dcCostoHabitat(h);
   card.hidden = false;
   card.innerHTML =
     '<strong>' + DC_ELEMENTOS[h.elemento].emoji + ' Hábitat de ' + DC_ELEMENTOS[h.elemento].nombre +
     '</strong> · Nivel ' + h.nivel + '<br><small>Dragones: ' + dcEscOcupantes(i,-1) + '/' + dcCapacidad(h) +
-    ' · Produce ' + dcProduccion(h) + ' 🪙/min · Toca el hábitat cuando tenga 🪙 para recoger el oro</small><br>' +
-    (h.nivel < 5
-      ? '<button class="dc-btn oro" id="dcHabMejorar"' + (dc.oro < costo ? ' disabled' : '') + '>⬆️ Mejorar (' + costo + ' 🪙)</button>'
+    ' · Produce ' + dcProduccion(h) + ' 🪙/min · Guarda hasta ' + dcTopeOro(h).toLocaleString('es-MX') + ' 🪙' +
+    (h.nivel < 10 ? '<br>Nivel ' + (h.nivel+1) + ': caben ' + (3+h.nivel) + ' dragones, guarda ' +
+      (300*(h.nivel+1) + 100*h.nivel*h.nivel).toLocaleString('es-MX') + ' 🪙 y produce más oro' : '') +
+    '<br>Toca el hábitat cuando tenga 🪙 para recoger el oro</small><br>' +
+    (h.nivel < 10
+      ? '<button class="dc-btn oro" id="dcHabMejorar"' + (dcPuedePagar(costo) ? '' : ' disabled') + '>⬆️ Mejorar (' + dcTextoCosto(costo) + ')</button>'
       : '<span>Nivel máximo ✨</span>') +
     '<button class="dc-btn" id="dcHabCerrar">✖</button>';
   var bm = $('dcHabMejorar');

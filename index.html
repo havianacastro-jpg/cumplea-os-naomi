@@ -1252,7 +1252,7 @@
     font-weight:700; cursor:pointer; margin:10px 0 4px; touch-action:manipulation; }
   .menu-filter-btn:active{ transform:scale(.99); }
   .menu-filter-arrow{ margin-left:auto; }
-  .exp-chip{ border:2px solid var(--rose-light,#e8a7b8); background:#fff; color:var(--ink,#5b2333);
+  .exp-chip{ border:2px solid var(--rose-light,#e8a7b8); background:#fff; color:#5b2333;
     border-radius:999px; padding:7px 14px; font:inherit; font-size:.92rem; cursor:pointer;
     touch-action:manipulation; }
   .exp-chip.activo{ background:var(--rose,#d94f70); border-color:var(--rose,#d94f70); color:#fff; font-weight:700; }
@@ -19779,12 +19779,17 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   /* ===== DragonCity ===== */
   .dc-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin:10px 0 18px; }
   .dc-card{ background:linear-gradient(180deg,#fff8ee,#ffeedd); border:2px solid #e8c98a; border-radius:16px;
-    padding:12px 10px; text-align:center; box-shadow:0 4px 12px rgba(160,110,40,.14); }
+    padding:12px 10px; text-align:center; box-shadow:0 4px 12px rgba(160,110,40,.14); color:#5a3410; }
   .dc-card .dc-emoji{ font-size:42px; line-height:1.1; display:block; }
   .dc-card .dc-name{ font-weight:800; color:#6b3d12; display:block; margin-top:4px; }
-  .dc-card .dc-sub{ font-size:.82rem; color:#8a6a45; display:block; margin:2px 0 8px; }
+  .dc-card .dc-sub{ font-size:.82rem; color:#7a5a35; display:block; margin:2px 0 8px; }
+  /* Paneles crema: texto oscuro siempre, legible en modo claro y oscuro */
   .dc-panel{ background:linear-gradient(180deg,#fff8ee,#ffeedd); border:2px solid #e8c98a; border-radius:16px;
-    padding:14px; margin:10px 0 18px; text-align:center; }
+    padding:14px; margin:10px 0 18px; text-align:center; color:#5a3410; }
+  .dc-panel .dc-name{ font-weight:800; color:#6b3d12; display:block; }
+  .dc-panel .dc-sub{ font-size:.85rem; color:#7a5a35; display:block; }
+  .dc-panel small{ color:#7a5a35; }
+  .dc-panel strong{ color:#5a3410; }
   .dc-btn{ border:2px solid #c9a227; background:#fff; color:#6b3d12; border-radius:999px;
     padding:7px 14px; font:inherit; font-size:.9rem; font-weight:700; cursor:pointer; margin:3px;
     touch-action:manipulation; }
@@ -19793,11 +19798,32 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   .dc-btn.sel{ background:#d94f70; border-color:#d94f70; color:#fff; }
   .dc-btn.oro{ background:#f6c945; border-color:#c9a227; }
   .dc-bar{ height:10px; background:#f0ddba; border-radius:99px; overflow:hidden; margin:6px 0; }
-  .dc-bar i{ display:block; height:100%; background:linear-gradient(90deg,#7cb668,#4e9a3d); border-radius:99px; }
+  .dc-bar i{ display:block; height:100%; background:linear-gradient(90deg,#7cb668,#4e9a3d); border-radius:99px; transition:width .65s ease; }
   .dc-bar.vida i{ background:linear-gradient(90deg,#e86a8a,#d94f70); }
   .dc-vs{ display:flex; align-items:center; justify-content:space-around; gap:8px; flex-wrap:wrap; }
   .dc-fighter{ min-width:130px; }
   .dc-fighter .dc-emoji{ font-size:54px; display:block; }
+  /* Batalla: escenario en canvas, info arriba y ataques en su franja */
+  .dc-battle-head{ display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:start; text-align:left; }
+  .dc-battle-head .dc-fighter{ min-width:0; }
+  .dc-battle-head .dc-fighter.rival{ text-align:right; }
+  .dc-battle-head .dc-name{ font-size:.98rem; line-height:1.2; }
+  .dc-vs-badge{ font-weight:900; color:#a02c4e; background:#ffe3ec; border:2px solid #e8a7b8;
+    border-radius:999px; padding:4px 12px; margin-top:8px; letter-spacing:.06em; }
+  .dc-battle-canvas{ width:100%; height:clamp(235px,44vh,370px); display:block; border-radius:14px;
+    border:2px solid #d9b380; margin:8px 0 4px; background:#3a2450; }
+  .dc-bar.energia{ height:8px; background:#e8dcc0; margin:4px 0 2px; }
+  .dc-bar.energia i{ background:linear-gradient(90deg,#f6c945,#ff9d2f); }
+  .dc-battle-btns{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px; }
+  .dc-battle-btns .dc-btn{ margin:0; }
+  .dc-btn small{ display:block; font-size:.72rem; font-weight:700; opacity:.85; }
+  .dc-btn.especial{ background:linear-gradient(180deg,#ffe97a,#f6c945); border-color:#c9a227; color:#6b3d12; }
+  .dc-btn.especial:disabled{ background:#f0e2c0; color:#9a7a45; }
+  .dc-btn.fuerte{ border-color:#3fae4a; background:#e7f6e3; color:#245c2a; }
+  .dc-btn.debil{ border-color:#d98a8a; background:#f9e8e8; color:#7a3a3a; }
+  .dc-tabla-el{ text-align:left; margin:10px 0 4px; color:#5a3410; }
+  .dc-tabla-el summary{ cursor:pointer; font-weight:800; color:#6b3d12; padding:6px 2px; }
+  .dc-tabla-el p{ margin:5px 0; font-size:.92rem; }
   .dc-log{ font-size:.9rem; color:#6b3d12; min-height:1.4em; margin:8px 0; }
   .dc-stage{ position:relative; margin:10px 0 4px; }
   #dcCanvas{ width:100%; height:min(66vh,580px); display:block; border-radius:18px;
@@ -19808,11 +19834,12 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
   .dc-zoom-btn{ width:42px; height:42px; border-radius:50%; border:2px solid #c9a227;
     background:rgba(255,255,255,.94); color:#6b3d12; font:inherit; font-size:22px;
     font-weight:800; cursor:pointer; touch-action:manipulation; line-height:1; }
-  .dc-hint{ text-align:center; font-size:.88rem; color:#8a6a45; margin:4px 0 2px; }
+  .dc-hint{ text-align:center; font-size:.88rem; color:var(--ink-soft); margin:4px 0 2px; }
   .dc-selcard{ background:linear-gradient(180deg,#fff8ee,#ffeedd); border:2px solid #e8c98a;
     border-radius:16px; padding:12px 14px; margin:8px 0; text-align:center; color:#6b3d12;
     box-shadow:0 6px 18px rgba(160,110,40,.18); }
-  .dc-window{ position:relative; margin-top:6px; }
+  .dc-window{ position:relative; margin-top:6px; scroll-margin-top:78px; }
+  #dcStory{ scroll-margin-top:78px; }
   .dc-win-close{ float:right; }
 </style>
 <style>
@@ -19831,6 +19858,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     #cbCanvas{ width:min(62vh, 520px); }
     #screenDragonCity .dc-grid{ grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
     #dcCanvas{ height:min(78vh,800px); }
+    .dc-battle-canvas{ height:min(54vh,480px); }
     #screenDragonCity .game-desc, #screenMeowdoku .game-desc, #screenCoinBounce .game-desc{ max-width:820px; }
   }
   @media (orientation: landscape) and (max-height: 500px){
@@ -19846,6 +19874,7 @@ function doy(){ var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(),
     #cbCanvas{ width:min(52vh, 88vw); }
     #screenDragonCity .dc-grid{ grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); }
     #dcCanvas{ height:calc(100vh - 215px); min-height:240px; }
+    .dc-battle-canvas{ height:max(195px, calc(100vh - 305px)); }
     .game-title{ font-size:1.3rem; }
     .game-hud{ margin-bottom:8px; }
   }
@@ -20727,7 +20756,8 @@ function dcPintar(){
   var especies = dcEspecies();
   var descubiertos = especies.filter(function(e){ return dc.album[e.clave]; }).length;
   var albumHTML = '<p class="dc-log">Has descubierto <strong>' + descubiertos + ' de ' +
-    especies.length + '</strong> especies. Cruza dragones para descubrir las que faltan. 📒</p>';
+    especies.length + '</strong> especies. Cruza dragones para descubrir las que faltan. 📒</p>' +
+    dcTablaElementosHTML();
   ['Común','Híbrido','Raro ⭐','Épico 💠','Especial ✨','Legendario 👑'].forEach(function(rareza){
     var grupo = especies.filter(function(e){ return e.rareza === rareza; });
     if(!grupo.length) return;
@@ -20777,24 +20807,124 @@ function dcEnemigo(nivelBase){
   d.vida = dcVida(d); d.vidaMax = d.vida;
   return d;
 }
+/* ---- Batalla: escenario en canvas, varios ataques y especial cargado ---- */
+var DC_ATAQUES = {
+  fuego:     { nombre:'Llamarada',             poder:1.0 },
+  agua:      { nombre:'Chorro a presión',      poder:0.95 },
+  tierra:    { nombre:'Terremoto',             poder:1.1 },
+  planta:    { nombre:'Látigo de enredaderas', poder:0.95 },
+  electrico: { nombre:'Rayo',                  poder:1.05 },
+  hielo:     { nombre:'Aliento helado',        poder:1.0 },
+  metal:     { nombre:'Garras de acero',       poder:1.05 },
+  oscuro:    { nombre:'Sombra voraz',          poder:1.1 }
+};
+/* Ventajas entre elementos: cada elemento es fuerte contra dos y débil
+   contra dos. Contra dragones de varios elementos se suman: si un elemento
+   del rival te favorece y otro te perjudica, se cancelan. */
+var DC_VENTAJA = {
+  fuego:     { fuerte:['planta','hielo'],     debil:['agua','tierra'] },
+  agua:      { fuerte:['fuego','tierra'],     debil:['planta','electrico'] },
+  planta:    { fuerte:['agua','tierra'],      debil:['fuego','hielo'] },
+  tierra:    { fuerte:['electrico','fuego'],  debil:['agua','planta'] },
+  electrico: { fuerte:['agua','metal'],       debil:['tierra','planta'] },
+  hielo:     { fuerte:['planta','tierra'],    debil:['fuego','metal'] },
+  metal:     { fuerte:['hielo','oscuro'],     debil:['fuego','electrico'] },
+  oscuro:    { fuerte:['metal','electrico'],  debil:['planta','hielo'] }
+};
+function dcVentaja(elemento, defensor){
+  var v = DC_VENTAJA[elemento]; if(!v) return 1;
+  var puntos = 0;
+  defensor.elementos.forEach(function(el){
+    if(v.fuerte.indexOf(el) !== -1) puntos++;
+    if(v.debil.indexOf(el) !== -1) puntos--;
+  });
+  return puntos > 0 ? 1.6 : puntos < 0 ? 0.65 : 1;
+}
+function dcTablaElementosHTML(){
+  return '<details class="dc-tabla-el"><summary>📊 Tabla de elementos: quién hace más daño a quién</summary>' +
+    Object.keys(DC_ELEMENTOS).map(function(el){
+      var v = DC_VENTAJA[el];
+      function lista(arr){ return arr.map(function(e){
+        return DC_ELEMENTOS[e].emoji + ' ' + DC_ELEMENTOS[e].nombre; }).join(' y '); }
+      return '<p>' + DC_ELEMENTOS[el].emoji + ' <strong>' + DC_ELEMENTOS[el].nombre + '</strong>: ' +
+        '▲ hace más daño a ' + lista(v.fuerte) + ' · ▼ hace menos daño a ' + lista(v.debil) + '</p>';
+    }).join('') +
+    '<p>En batalla, los botones con ▲ verde pegan más fuerte contra ese rival y los de ▼ rojo pegan más débil.</p></details>';
+}
+function dcDano(atacante, defensor, elemento, poder){
+  var mult = dcVentaja(elemento, defensor);
+  var base = dcAtaque(atacante) * (poder || 1);
+  return { dano: Math.max(2, Math.round(base * mult * (0.85 + Math.random()*0.3))), mult: mult };
+}
+function dcEscenarioArena(){
+  var idx = 0;
+  DC_LIGAS.forEach(function(l, i){ if(dc.victorias >= l[0]) idx = i; });
+  return ['coliseo','coliseo','volcan','bosque','hielo','noche'][idx] || 'coliseo';
+}
+function dcEscenarioHistoria(capitulo, esJefe){
+  if(esJefe) return 'noche';
+  return ['coliseo','bosque','volcan','hielo'][(capitulo - 1) % 4];
+}
+function dcBatallaInfo(d, nombre, vida, vidaMax, energia, esRival, a){
+  var prev = esRival ? (a._prevRival !== undefined ? a._prevRival : vida)
+                     : (a._prevMio !== undefined ? a._prevMio : vida);
+  var pctPrev = Math.max(0, Math.min(100, prev / vidaMax * 100));
+  var pct = Math.max(0, Math.min(100, vida / vidaMax * 100));
+  return '<div class="dc-fighter' + (esRival ? ' rival' : '') + '">' +
+    '<span class="dc-name">' + nombre + ' · Nv.' + d.nivel + '</span>' +
+    '<span class="dc-sub">' + d.elementos.map(function(e){
+        return DC_ELEMENTOS[e].emoji + ' ' + DC_ELEMENTOS[e].nombre; }).join(' · ') + '</span>' +
+    '<div class="dc-bar vida"><i data-dc-barra="' + pct + '" style="width:' + pctPrev + '%"></i></div>' +
+    '<span class="dc-sub">❤️ ' + Math.max(0, vida) + ' / ' + vidaMax + '</span>' +
+    '<div class="dc-bar energia"><i style="width:' + Math.min(100, energia || 0) + '%"></i></div>' +
+    '<span class="dc-sub">✨ Energía ' + Math.min(100, Math.round(energia || 0)) + '%</span></div>';
+}
 function dcBatallaHTML(a){
-  return '<div class="dc-vs">' +
-      '<div class="dc-fighter"><span class="dc-emoji">🐉' + dcEmojis(a.mio) + '</span>' +
-        '<span class="dc-name">' + dcNombre(a.mio) + ' Nv.' + a.mio.nivel + '</span>' +
-        '<div class="dc-bar vida"><i style="width:' + Math.max(0, a.vida/a.vidaMax*100) + '%"></i></div>' +
-        '<span class="dc-sub">❤️ ' + Math.max(0,a.vida) + '/' + a.vidaMax + '</span></div>' +
-      '<strong>VS</strong>' +
-      '<div class="dc-fighter"><span class="dc-emoji">🐲' + dcEmojis(a.rival) + '</span>' +
-        '<span class="dc-name">' + (a.rivalNombre || dcNombre(a.rival)) + ' Nv.' + a.rival.nivel + '</span>' +
-        '<div class="dc-bar vida"><i style="width:' + Math.max(0, a.rival.vida/a.rival.vidaMax*100) + '%"></i></div>' +
-        '<span class="dc-sub">❤️ ' + Math.max(0,a.rival.vida) + '/' + a.rival.vidaMax + '</span></div>' +
-    '</div><p class="dc-log">' + a.log + '</p>';
+  return '<div class="dc-battle-head">' +
+      dcBatallaInfo(a.mio, dcNombre(a.mio), a.vida, a.vidaMax, a.energia, false, a) +
+      '<span class="dc-vs-badge">VS</span>' +
+      dcBatallaInfo(a.rival, a.rivalNombre || dcNombre(a.rival), a.rival.vida, a.rival.vidaMax, a.energiaRival, true, a) +
+    '</div>' +
+    '<canvas class="dc-battle-canvas" aria-label="Arena de batalla con los dos dragones frente a frente"></canvas>' +
+    '<p class="dc-log">' + a.log + '</p>';
+}
+function dcBatallaBotones(a, attr){
+  var botones = a.mio.elementos.map(function(el){
+    var vent = dcVentaja(el, a.rival);
+    var pista = vent > 1 ? '▲ ¡Más daño contra este rival!'
+              : vent < 1 ? '▼ Menos daño contra este rival'
+              : '● Daño normal';
+    var clase = vent > 1 ? ' fuerte' : vent < 1 ? ' debil' : '';
+    return '<button class="dc-btn' + clase + '" ' + attr + '="' + el + '"' + (a.animando ? ' disabled' : '') + '>' +
+      DC_ELEMENTOS[el].emoji + ' ' + DC_ATAQUES[el].nombre +
+      '<small>' + DC_ELEMENTOS[el].nombre + ' · ' + pista + '</small></button>';
+  }).join('');
+  var llena = (a.energia || 0) >= 100;
+  botones += '<button class="dc-btn especial" ' + attr + '="especial"' +
+    (a.animando || !llena ? ' disabled' : '') + '>✨ Furia de ' +
+    DC_ELEMENTOS[a.mio.elementos[0]].nombre +
+    '<small>Ataque especial · ' + (llena ? '¡Listo! Daño enorme' : 'Energía ' +
+      Math.round(a.energia || 0) + '%') + '</small></button>';
+  return '<div class="dc-battle-btns">' + botones + '</div>';
+}
+function dcBatallaTrasPintar(panel, a){
+  a._domListo = true; a._sucio = false;
+  // barras de vida animadas desde el valor anterior
+  requestAnimationFrame(function(){
+    Array.prototype.forEach.call(panel.querySelectorAll('[data-dc-barra]'), function(i){
+      i.style.width = i.getAttribute('data-dc-barra') + '%';
+    });
+  });
+  a._prevMio = a.vida; a._prevRival = a.rival.vida;
+  dcBatallaLoop(panel, a);
 }
 function dcPintarArena(){
   var arena = $('dcArena'); if(!arena) return;
+  if(dcArena && dcArena._domListo && !dcArena._sucio){ dcBatallaLoop(arena, dcArena); return; }
   if(!dcArena){
     arena.innerHTML = '<p class="dc-log">Liga <strong>' + dcLiga() + '</strong> · ' + dc.victorias +
-      ' victorias. Pelea por turnos y gana oro. Elige a tu campeón:</p>' +
+      ' victorias. Pelea por turnos con varios ataques y gana oro. Elige a tu campeón:</p>' +
+      dcTablaElementosHTML() +
       dc.dragones.map(function(d){
         return '<button class="dc-btn" data-dc-pelear="' + d.id + '">⚔️ ' + dcNombre(d) + ' ' + dcEmojis(d) + ' Nv.' + d.nivel + '</button>';
       }).join('');
@@ -20803,10 +20933,8 @@ function dcPintarArena(){
   var a = dcArena;
   arena.innerHTML = dcBatallaHTML(a) +
     (a.terminado
-      ? '<button class="dc-btn oro" id="dcArenaFin">Volver a la arena</button>'
-      : a.mio.elementos.map(function(el){
-          return '<button class="dc-btn" data-dc-ataque="' + el + '">' + DC_ELEMENTOS[el].emoji + ' Ataque de ' + DC_ELEMENTOS[el].nombre + '</button>';
-        }).join(''));
+      ? '<div class="dc-battle-btns"><button class="dc-btn oro" id="dcArenaFin">Volver a la arena</button></div>'
+      : dcBatallaBotones(a, 'data-dc-ataque'));
   var fin = $('dcArenaFin');
   if(fin) fin.addEventListener('click', function(){ dcArena = null; dcPintar(); });
   Array.prototype.forEach.call(arena.querySelectorAll('[data-dc-ataque]'), function(b){
@@ -20821,27 +20949,259 @@ function dcPintarArena(){
       dcGuardar();
     }); });
   });
+  dcBatallaTrasPintar(arena, a);
 }
-var DC_FUERTE = { fuego:'planta', planta:'tierra', tierra:'electrico', electrico:'agua',
-                  agua:'fuego', hielo:'planta', metal:'hielo', oscuro:'metal' };
-function dcDano(atacante, defensor, elemento){
-  var base = dcAtaque(atacante), mult = 1;
-  if(DC_FUERTE[elemento] === defensor.elementos[0]) mult = 1.6;
-  if(DC_FUERTE[defensor.elementos[0]] === elemento) mult = 0.65;
-  return { dano: Math.max(2, Math.round(base * mult * (0.85 + Math.random()*0.3))), mult: mult };
+function dcAtacar(a, ataque, repintar, alTerminar){
+  if(!a || a.terminado || a.animando) return;
+  var especial = ataque === 'especial';
+  var elemento = especial ? a.mio.elementos[0] : ataque;
+  if(especial && (a.energia || 0) < 100) return;
+  a.animando = true;
+  a.anim = { quien:'mio', elemento:elemento, especial:especial, t0:performance.now() };
+  a._sucio = true; repintar();
+  setTimeout(function(){
+    var golpe = dcDano(a.mio, a.rival, elemento, especial ? 2.2 : DC_ATAQUES[elemento].poder);
+    a.anim.dano = golpe.dano; a.anim.mult = golpe.mult;
+    a.rival.vida -= golpe.dano;
+    a.energia = especial ? 0 : Math.min(100, (a.energia || 0) + 30);
+    a.energiaRival = Math.min(100, (a.energiaRival || 0) + 30);
+    a.log = (especial ? '✨ ¡Furia de ' + DC_ELEMENTOS[elemento].nombre + '!'
+                      : DC_ELEMENTOS[elemento].emoji + ' ¡' + DC_ATAQUES[elemento].nombre + '!') +
+      ' ' + golpe.dano + ' de daño.' +
+      (golpe.mult > 1 ? ' ¡Es súper efectivo!' : golpe.mult < 1 ? ' No fue muy efectivo…' : '');
+    a._sucio = true; repintar();
+    if(a.rival.vida <= 0){
+      a.terminado = true; a.animando = false; alTerminar(true);
+      a._sucio = true; repintar(); return;
+    }
+    setTimeout(function(){
+      // el rival elige entre sus ataques (y su especial si cargó)
+      var espRival = (a.energiaRival || 0) >= 100;
+      var elRival = a.rival.elementos[0];
+      a.rival.elementos.forEach(function(el){
+        if(dcVentaja(el, a.mio) > dcVentaja(elRival, a.mio)) elRival = el;
+      });
+      if(!espRival && a.rival.elementos.length > 1 && Math.random() < 0.35)
+        elRival = a.rival.elementos[Math.floor(Math.random() * a.rival.elementos.length)];
+      a.anim = { quien:'rival', elemento:elRival, especial:espRival, t0:performance.now() };
+      a._sucio = true; repintar();
+      setTimeout(function(){
+        var contra = dcDano(a.rival, a.mio, elRival, espRival ? 2.2 : DC_ATAQUES[elRival].poder);
+        a.anim.dano = contra.dano; a.anim.mult = contra.mult;
+        a.vida -= contra.dano;
+        a.energiaRival = espRival ? 0 : Math.min(100, (a.energiaRival || 0) + 30);
+        a.energia = Math.min(100, (a.energia || 0) + 30);
+        a.log += ' El rival usa ' + (espRival ? '✨ su Furia de ' + DC_ELEMENTOS[elRival].nombre
+                                              : DC_ELEMENTOS[elRival].emoji + ' ' + DC_ATAQUES[elRival].nombre) +
+          ': ' + contra.dano + ' de daño.' +
+          (contra.mult > 1 ? ' ¡Es súper efectivo!' : contra.mult < 1 ? ' No fue muy efectivo…' : '');
+        a.animando = false;
+        if(a.vida <= 0){ a.terminado = true; alTerminar(false); }
+        a._sucio = true; repintar();
+      }, 420);
+    }, 620);
+  }, 420);
 }
-function dcAtacar(a, elemento, repintar, alTerminar){
-  if(!a || a.terminado) return;
-  var golpe = dcDano(a.mio, a.rival, elemento);
-  a.rival.vida -= golpe.dano;
-  a.log = DC_ELEMENTOS[elemento].emoji + ' ¡' + golpe.dano + ' de daño!' +
-    (golpe.mult > 1 ? ' ¡Súper efectivo!' : golpe.mult < 1 ? ' No fue muy efectivo…' : '');
-  if(a.rival.vida <= 0){ a.terminado = true; alTerminar(true); repintar(); return; }
-  var contra = dcDano(a.rival, a.mio, a.rival.elementos[0]);
-  a.vida -= contra.dano;
-  a.log += ' El rival responde con ' + contra.dano + ' de daño.';
-  if(a.vida <= 0){ a.terminado = true; alTerminar(false); }
-  repintar();
+/* Escenario de batalla dibujado con código (distinto a la ciudad) */
+function dcBatallaLoop(panel, a){
+  if(a._loop) return;
+  a._loop = true;
+  function frame(ts){
+    if(dcArena !== a && dcHistoriaBatalla !== a){ a._loop = false; return; }
+    if(!activo('screenDragonCity')){ a._loop = false; return; }
+    var cv = panel.querySelector('.dc-battle-canvas');
+    if(cv && cv.offsetParent !== null) dcBatallaDibujar(cv, a, ts / 1000);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function dcBatallaDibujar(cv, a, t){
+  var r = cv.getBoundingClientRect();
+  if(r.width < 10) return;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  if(cv.width !== Math.round(r.width * dpr)){ cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
+  var ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var W = r.width, H = r.height, esc = a.escenario || 'coliseo';
+  var cielos = {
+    coliseo:['#5b3a7a','#e8836b','#ffd9a0'], volcan:['#3a1f2e','#a83a2a','#ff9d5c'],
+    bosque:['#7ec8e8','#c9ecff','#eaf9e0'], hielo:['#4a6a9e','#a8d8ea','#eaf7ff'],
+    noche:['#141433','#2e2a5e','#4a3a7a']
+  };
+  var cielo = ctx.createLinearGradient(0, 0, 0, H);
+  cielo.addColorStop(0, cielos[esc][0]); cielo.addColorStop(.6, cielos[esc][1]); cielo.addColorStop(1, cielos[esc][2]);
+  ctx.fillStyle = cielo; ctx.fillRect(0, 0, W, H);
+  var sueloY = H * 0.78;
+  if(esc === 'noche'){
+    ctx.fillStyle = '#fff';
+    for(var i = 0; i < 70; i++){
+      var sx = (i * 137.5) % W, sy = (i * 89.3) % (H * 0.55);
+      ctx.globalAlpha = .5 + .5 * Math.sin(t * 2 + i);
+      ctx.fillRect(sx, sy, 2.4, 2.4);
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#fdf6d8';
+    ctx.beginPath(); ctx.arc(W * 0.85, H * 0.16, 24, 0, 6.29); ctx.fill();
+    ctx.fillStyle = cielos.noche[0];
+    ctx.beginPath(); ctx.arc(W * 0.85 + 12, H * 0.14, 20, 0, 6.29); ctx.fill();
+  } else if(esc === 'coliseo'){
+    // gradas del coliseo con arcos
+    ctx.fillStyle = 'rgba(90,50,60,.55)';
+    ctx.fillRect(0, H * 0.30, W, sueloY - H * 0.30);
+    ctx.fillStyle = 'rgba(255,220,180,.28)';
+    for(var f = 0; f < 3; f++) ctx.fillRect(0, H * (0.36 + f * 0.13), W, 4);
+    ctx.fillStyle = 'rgba(60,30,45,.8)';
+    var arcos = Math.max(5, Math.floor(W / 74));
+    for(var j = 0; j < arcos; j++){
+      var ax = (j + .5) * W / arcos;
+      ctx.beginPath();
+      ctx.moveTo(ax - 20, sueloY); ctx.lineTo(ax - 20, H * 0.52);
+      ctx.quadraticCurveTo(ax, H * 0.40, ax + 20, H * 0.52);
+      ctx.lineTo(ax + 20, sueloY); ctx.closePath(); ctx.fill();
+    }
+    // público (puntitos)
+    for(var k = 0; k < 90; k++){
+      ctx.fillStyle = ['#ffd9a0','#f6b0c2','#a8d8ea','#fff'][k % 4];
+      ctx.beginPath();
+      ctx.arc((k * 61.7) % W, H * (0.34 + (k % 3) * 0.13) + Math.sin(t * 3 + k) * 1.6, 3, 0, 6.29);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#ffdf8a';
+    ctx.beginPath(); ctx.arc(W * 0.5, H * 0.18, 30, 0, 6.29); ctx.fill();
+  } else if(esc === 'volcan'){
+    ctx.fillStyle = '#5a2e35';
+    ctx.beginPath();
+    ctx.moveTo(W * 0.28, sueloY); ctx.lineTo(W * 0.44, H * 0.22); ctx.lineTo(W * 0.56, H * 0.22);
+    ctx.lineTo(W * 0.72, sueloY); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ff7a2f';
+    ctx.beginPath(); ctx.ellipse(W * 0.5, H * 0.22, W * 0.055, 8 + Math.sin(t * 5) * 2, 0, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,140,50,.9)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(W * 0.5, H * 0.24);
+    ctx.quadraticCurveTo(W * 0.46, H * 0.5, W * 0.5, sueloY); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,180,90,.9)';
+    for(var m = 0; m < 26; m++){
+      ctx.beginPath();
+      ctx.arc((m * 83.1 + t * 22) % W, sueloY - ((m * 47 + t * 34) % (H * 0.6)), 2.2, 0, 6.29);
+      ctx.fill();
+    }
+  } else if(esc === 'bosque'){
+    for(var n = 0; n < 9; n++){
+      var tx = (n + .5) * W / 9, th = H * (0.34 + (n % 3) * 0.07);
+      ctx.fillStyle = '#6b4a2e'; ctx.fillRect(tx - 5, sueloY - th * 0.4, 10, th * 0.4);
+      ctx.fillStyle = n % 2 ? '#3f9142' : '#57b25e';
+      ctx.beginPath(); ctx.arc(tx, sueloY - th * 0.62, th * 0.34, 0, 6.29); ctx.fill();
+      ctx.beginPath(); ctx.arc(tx - th * 0.22, sueloY - th * 0.45, th * 0.24, 0, 6.29); ctx.fill();
+      ctx.beginPath(); ctx.arc(tx + th * 0.22, sueloY - th * 0.45, th * 0.24, 0, 6.29); ctx.fill();
+    }
+    ctx.fillStyle = '#fff3b0';
+    ctx.beginPath(); ctx.arc(W * 0.12, H * 0.15, 24, 0, 6.29); ctx.fill();
+  } else if(esc === 'hielo'){
+    ctx.fillStyle = 'rgba(255,255,255,.92)';
+    [[0.08,0.52],[0.3,0.66],[0.55,0.5],[0.78,0.64],[0.95,0.48]].forEach(function(p){
+      ctx.beginPath();
+      ctx.moveTo(W * (p[0] - 0.16), sueloY); ctx.lineTo(W * p[0], sueloY - H * p[1]);
+      ctx.lineTo(W * (p[0] + 0.16), sueloY); ctx.closePath(); ctx.fill();
+    });
+    ctx.fillStyle = '#fff';
+    for(var q = 0; q < 46; q++){
+      ctx.beginPath();
+      ctx.arc((q * 71.3 + Math.sin(t + q) * 8) % W, (q * 53 + t * 42) % sueloY, 2.4, 0, 6.29);
+      ctx.fill();
+    }
+  }
+  // suelo de la arena y plataformas
+  var suelos = { coliseo:['#d9b380','#a37f45'], volcan:['#7a4a3a','#4a2a22'],
+                 bosque:['#8fd07a','#5da34c'], hielo:['#eaf7ff','#b8dcee'], noche:['#4a3a6e','#2e2350'] };
+  ctx.fillStyle = suelos[esc][1];
+  ctx.fillRect(0, sueloY, W, H - sueloY);
+  ctx.fillStyle = suelos[esc][0];
+  ctx.beginPath(); ctx.ellipse(W / 2, sueloY + 8, W * 0.52, (H - sueloY) * 0.62, 0, 0, 6.29); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(W / 2, sueloY + 8, W * 0.40, (H - sueloY) * 0.44, 0, 0, 6.29); ctx.stroke();
+  // antorchas del coliseo / noche
+  if(esc === 'coliseo' || esc === 'noche'){
+    [0.06, 0.94].forEach(function(px){
+      var x = W * px;
+      ctx.fillStyle = '#5a3a1a'; ctx.fillRect(x - 3, sueloY - 52, 6, 56);
+      var fl = 1 + Math.sin(t * 11 + px * 40) * 0.22;
+      ctx.fillStyle = '#ff9d2f';
+      ctx.beginPath(); ctx.ellipse(x, sueloY - 64, 10 * fl, 17 * fl, 0, 0, 6.29); ctx.fill();
+      ctx.fillStyle = '#ffe97a';
+      ctx.beginPath(); ctx.ellipse(x, sueloY - 60, 5.5 * fl, 10 * fl, 0, 0, 6.29); ctx.fill();
+    });
+  }
+  // dragones frente a frente
+  var escala = Math.max(0.6, Math.min(1.55, W / 540, H / 295));
+  var baseY = sueloY - 26 * escala;
+  var pos = { mio:{ x:W * 0.26, face:1, d:a.mio, vida:a.vida },
+              rival:{ x:W * 0.74, face:-1, d:a.rival, vida:a.rival.vida } };
+  var anim = a.anim, progreso = anim ? (performance.now() - anim.t0) / 1000 : 9;
+  ['rival','mio'].forEach(function(quien){
+    var p = pos[quien];
+    var x = p.x, y = baseY + Math.sin(t * 3.4 + (quien === 'mio' ? 0 : 2.1)) * 5;
+    var alfa = 1, giro = 0;
+    if(p.vida <= 0){ alfa = 0.55; giro = -0.35 * p.face; y += 16; }
+    if(anim && progreso < 1.05){
+      var dir = quien === 'mio' ? 1 : -1;
+      if(anim.quien === quien){
+        // se lanza contra el rival y regresa
+        var salto = Math.sin(Math.min(1, progreso / 0.85) * Math.PI);
+        x += dir * salto * W * 0.20;
+        y -= salto * 34;
+      } else if(progreso > 0.42){
+        // recibe el golpe: tiembla y parpadea
+        var golpeT = progreso - 0.42;
+        x += Math.sin(golpeT * 46) * 7 * Math.max(0, 1 - golpeT * 1.8);
+        if(Math.floor(golpeT * 14) % 2 === 0) alfa = 0.45;
+      }
+    }
+    ctx.fillStyle = 'rgba(0,0,0,.22)';
+    ctx.beginPath(); ctx.ellipse(p.x, sueloY + 16, 52 * escala, 11 * escala, 0, 0, 6.29); ctx.fill();
+    ctx.save();
+    ctx.globalAlpha = alfa;
+    ctx.translate(x, y); ctx.rotate(giro); ctx.scale(p.face * escala, escala);
+    dcDragonArte(ctx, p.d, t, { fase: quien === 'mio' ? 0.7 : 2.9, volando:true });
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  });
+  // destello del elemento e impacto con daño flotante
+  if(anim && progreso > 0.34 && progreso < 1.15){
+    var victima = anim.quien === 'mio' ? pos.rival : pos.mio;
+    var it = progreso - 0.34;
+    var col = DC_COLORES[anim.elemento];
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, 1 - it * 1.5);
+    var radio = (anim.especial ? 86 : 58) * escala * (0.5 + it * 1.1);
+    var destello = ctx.createRadialGradient(victima.x, baseY - 30 * escala, 4, victima.x, baseY - 30 * escala, radio);
+    destello.addColorStop(0, '#ffffff'); destello.addColorStop(.35, col[1]); destello.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = destello;
+    ctx.beginPath(); ctx.arc(victima.x, baseY - 30 * escala, radio, 0, 6.29); ctx.fill();
+    ctx.font = Math.round(30 * escala) + 'px system-ui'; ctx.textAlign = 'center';
+    for(var b = 0; b < 6; b++){
+      var ang = b * 1.05 + it * 3;
+      ctx.fillText(DC_ELEMENTOS[anim.elemento].emoji,
+        victima.x + Math.cos(ang) * radio * 0.85,
+        baseY - 30 * escala + Math.sin(ang) * radio * 0.7);
+    }
+    if(anim.dano){
+      ctx.globalAlpha = Math.max(0, 1 - it * 1.25);
+      ctx.font = '900 ' + Math.round((anim.especial ? 40 : 32) * escala) + 'px system-ui';
+      ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(60,20,10,.85)';
+      var dy = baseY - 108 * escala - it * 46;
+      ctx.strokeText('-' + anim.dano, victima.x, dy);
+      ctx.fillStyle = anim.mult > 1 ? '#a8ff9e' : anim.mult < 1 ? '#cfc4d8' : (anim.especial ? '#ffe97a' : '#ffffff');
+      ctx.fillText('-' + anim.dano, victima.x, dy);
+    }
+    ctx.restore();
+  }
+  if(a.terminado){
+    ctx.font = '900 ' + Math.round(Math.min(44, W * 0.11)) + 'px system-ui';
+    ctx.textAlign = 'center';
+    ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(60,20,10,.8)';
+    var txt = a.rival.vida <= 0 ? '🎉 ¡Victoria!' : '💤 Derrota';
+    ctx.strokeText(txt, W / 2, H * 0.24);
+    ctx.fillStyle = '#ffffff'; ctx.fillText(txt, W / 2, H * 0.24);
+  }
 }
 
 /* ---- Modo historia: 60 capítulos x 5 etapas (batallas, cruzas y misiones) ---- */
@@ -20909,14 +21269,15 @@ function dcReclamarHistoria(e){
 }
 function dcPintarHistoria(){
   var panel = $('dcStory'); if(!panel) return;
+  if(dcHistoriaBatalla && dcHistoriaBatalla._domListo && !dcHistoriaBatalla._sucio){
+    dcBatallaLoop(panel, dcHistoriaBatalla); return;
+  }
   if(dcHistoriaBatalla){
     var a = dcHistoriaBatalla;
     panel.innerHTML = dcBatallaHTML(a) +
       (a.terminado
-        ? '<button class="dc-btn oro" id="dcHistoriaFin">Seguir la historia</button>'
-        : a.mio.elementos.map(function(el){
-            return '<button class="dc-btn" data-dc-hataque="' + el + '">' + DC_ELEMENTOS[el].emoji + ' Ataque de ' + DC_ELEMENTOS[el].nombre + '</button>';
-          }).join(''));
+        ? '<div class="dc-battle-btns"><button class="dc-btn oro" id="dcHistoriaFin">Seguir la historia</button></div>'
+        : dcBatallaBotones(a, 'data-dc-hataque'));
     var fin = $('dcHistoriaFin');
     if(fin) fin.addEventListener('click', function(){ dcHistoriaBatalla = null; dcPintar(); });
     Array.prototype.forEach.call(panel.querySelectorAll('[data-dc-hataque]'), function(b){
@@ -20932,28 +21293,23 @@ function dcPintarHistoria(){
               dc.huevo = { elementos: e1 === e2 ? [e1] : [e1,e2], listo: Date.now() + 20000 };
               dcHistoriaBatalla.log += ' 🥚 ¡Y un huevo de recompensa en tu criadero!';
             }
-            dcHistoriaBatalla.premioPendiente = etapa;
+            dc.oro += etapa.premioOro; dc.comida += etapa.premioComida; dc.gemas += etapa.premioGemas;
+            dc.contadores.oro += etapa.premioOro; dcGanarXp(25);
+            dcHistoriaBatalla.log += ' +' + etapa.premioOro + ' 🪙, +' + etapa.premioComida + ' 🍎, +' + etapa.premioGemas + ' 💎';
+            if(dc.historia < DC_HISTORIA_TOTAL) dc.historia++;
+            dc.historiaBase = null;
           } else {
             dcHistoriaBatalla.log += ' 💤 Perdiste esta vez. Alimenta a tus dragones y vuelve.';
           }
           dcGuardar();
         });
-        if(dcHistoriaBatalla && dcHistoriaBatalla.premioPendiente){
-          var etapa2 = dcHistoriaBatalla.premioPendiente;
-          dcHistoriaBatalla.premioPendiente = null;
-          dc.oro += etapa2.premioOro; dc.comida += etapa2.premioComida; dc.gemas += etapa2.premioGemas;
-          dc.contadores.oro += etapa2.premioOro; dcGanarXp(25);
-          dcHistoriaBatalla.log += ' +' + etapa2.premioOro + ' 🪙, +' + etapa2.premioComida + ' 🍎, +' + etapa2.premioGemas + ' 💎';
-          if(dc.historia < DC_HISTORIA_TOTAL) dc.historia++;
-          dc.historiaBase = null;
-          dcGuardar(); dcPintarHistoria();
-        }
       });
     });
+    dcBatallaTrasPintar(panel, a);
     return;
   }
   if(dc.historia >= DC_HISTORIA_TOTAL){
-    panel.innerHTML = '<p class="dc-log">👑 ¡Completaste los 60 capítulos! Eres la Reina de DragonCity. ' +
+    panel.innerHTML = '<p class="dc-log">👑 ¡Completaste los 60 capítulos! Eres una leyenda de DragonCity. ' +
       'Sigue en el modo libre completando tu álbum de 260 especies y subiendo de liga.</p>';
     return;
   }
@@ -20979,8 +21335,9 @@ function dcPintarHistoria(){
         var rival = { elementos:[e.elemento], nivel:e.nivel };
         rival.vida = Math.round(dcVida(rival) * (e.esJefe ? 1.5 : 1)); rival.vidaMax = rival.vida;
         dcHistoriaBatalla = { mio:mio, rival:rival, rivalNombre:'Dragón de ' + e.entrenador,
-          vida:dcVida(mio), vidaMax:dcVida(mio),
-          log:'⚔️ ' + e.entrenador + ' dice: «¡A ver si puedes conmigo!» Elige tu ataque.',
+          vida:dcVida(mio), vidaMax:dcVida(mio), energia:0, energiaRival:0,
+          escenario:dcEscenarioHistoria(e.capitulo, e.esJefe),
+          log:'⚔️ ' + e.entrenador + ' dice: «¡A ver si puedes conmigo!» Elige uno de tus ataques.',
           terminado:false };
         dcPintarHistoria();
       });
@@ -21261,8 +21618,11 @@ function dcConectar(){
       if(!mio) return;
       var nivelMedio = Math.max(1, Math.round(dc.dragones.reduce(function(s,d){ return s+d.nivel; },0) / dc.dragones.length));
       dcArena = { mio:mio, rival:dcEnemigo(nivelMedio), vida:dcVida(mio), vidaMax:dcVida(mio),
-                  log:'⚔️ ¡A pelear! Elige tu ataque.', terminado:false };
+                  energia:0, energiaRival:0, escenario:dcEscenarioArena(),
+                  log:'⚔️ ¡A pelear! Elige uno de tus ataques. La energía carga tu ataque especial ✨.', terminado:false };
       dcPintarArena();
+      var winArena = document.querySelector('.dc-window[data-win="arena"]');
+      if(winArena) winArena.scrollIntoView({ behavior:'smooth', block:'start' });
     });
   });
 }
@@ -21337,7 +21697,7 @@ function dcAbrirVentana(nombre){
     w.hidden = w.getAttribute('data-win') !== nombre;
   });
   var win = document.querySelector('.dc-window[data-win="' + nombre + '"]');
-  if(win) setTimeout(function(){ win.scrollIntoView({ behavior:'smooth', block:'nearest' }); }, 60);
+  if(win) setTimeout(function(){ win.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60);
 }
 function dcEscenaLayout(){
   var habs = [], cols = 4, i;
@@ -21757,39 +22117,25 @@ function dcEscReloj(x, y, txt){
   ctx.fill();
   ctx.fillStyle = '#6b3d12'; ctx.fillText(txt, x, y);
 }
-function dcEscDragon(d, t){
-  var e = dcEsc.ent[d.id]; if(!e) return;
-  var ctx = dcEsc.ctx;
-  var arrastrado = dcEsc.drag && dcEsc.drag.id === d.id;
-  var escala = (0.62 + Math.min(d.nivel, 30) * 0.022) * (arrastrado ? 1.18 : 1);
-  var volando = (e.vuela && e.estado === 'ir') || arrastrado;
-  var bob = volando ? Math.sin(t*7 + e.fase)*7 - 26 : Math.sin(t*3.2 + e.fase)*2.5;
-  var saltoY = e.salto > 0 ? -Math.sin(e.salto*Math.PI)*34 : 0;
-  var x = e.x, y = e.y + bob + saltoY;
-  // sombra
-  ctx.fillStyle = 'rgba(0,0,0,.18)';
-  ctx.beginPath(); ctx.ellipse(e.x, e.y+30*escala, 34*escala, 9*escala, 0, 0, 6.29); ctx.fill();
-  if(dcEsc.sel === d.id){
-    ctx.strokeStyle = '#f6c945'; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.ellipse(e.x, e.y+30*escala, 46*escala, 14*escala, 0, 0, 6.29); ctx.stroke();
-  }
+/* Dibuja un dragón con código en el origen (ctx ya trasladado/escalado);
+   lo usan la ciudad y la batalla. o = {fase, volando, paso, come} */
+function dcDragonArte(ctx, d, t, o){
+  o = o || {}; o.fase = o.fase || 0;
   var c1 = DC_COLORES[d.elementos[0]], c2 = DC_COLORES[d.elementos[1] || d.elementos[0]];
   if(d.legendario) c1 = ['#f2c53d','#ffe97a','#9a7414'];
-  ctx.save();
-  ctx.translate(x, y); ctx.scale(e.face*escala, escala);
-  var flap = Math.sin(t*(volando?16:6) + e.fase);
+  var flap = Math.sin(t*(o.volando?16:6) + o.fase);
   // cola
   ctx.strokeStyle = c1[0]; ctx.lineWidth = 13; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(-30, 8);
-  ctx.quadraticCurveTo(-58, 2+Math.sin(t*4+e.fase)*6, -66, -16+Math.sin(t*4+e.fase)*8);
+  ctx.quadraticCurveTo(-58, 2+Math.sin(t*4+o.fase)*6, -66, -16+Math.sin(t*4+o.fase)*8);
   ctx.stroke();
   ctx.fillStyle = c1[1];
-  ctx.beginPath(); ctx.moveTo(-66,-28+Math.sin(t*4+e.fase)*8); ctx.lineTo(-52,-12); ctx.lineTo(-76,-8);
+  ctx.beginPath(); ctx.moveTo(-66,-28+Math.sin(t*4+o.fase)*8); ctx.lineTo(-52,-12); ctx.lineTo(-76,-8);
   ctx.closePath(); ctx.fill();
   // ala trasera
   dcEscAla(ctx, -6, -18, flap, c2[0], .8);
   // patas
-  var paso = e.estado === 'ir' && !volando ? Math.sin(t*11+e.fase)*7 : 0;
+  var paso = o.paso || 0;
   ctx.fillStyle = c1[2];
   ctx.beginPath(); ctx.ellipse(-16+paso, 30, 10, 13, 0, 0, 6.29); ctx.fill();
   ctx.beginPath(); ctx.ellipse(16-paso, 30, 10, 13, 0, 0, 6.29); ctx.fill();
@@ -21814,7 +22160,7 @@ function dcEscDragon(d, t){
   // ala delantera
   dcEscAla(ctx, 2, -14, flap, c2[0], 1);
   // cabeza
-  var come = e.come > 0 ? Math.abs(Math.sin(t*16))*.5 : 0;
+  var come = o.come || 0;
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(34, -26, 24, 0, 6.29); ctx.fill();
   // hocico
@@ -21838,7 +22184,7 @@ function dcEscDragon(d, t){
   ctx.beginPath(); ctx.moveTo(14,-30); ctx.lineTo(-4,-38); ctx.lineTo(10,-16);
   ctx.closePath(); ctx.fill();
   // ojo (parpadea)
-  var parpadeo = (t + e.fase) % 3.7 < 0.12;
+  var parpadeo = o.parpadeo !== undefined ? o.parpadeo : ((t + o.fase) % 3.7 < 0.12);
   if(parpadeo){
     ctx.strokeStyle = '#33241a'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(36,-30); ctx.lineTo(48,-30); ctx.stroke();
@@ -21856,11 +22202,33 @@ function dcEscDragon(d, t){
   // brazo
   ctx.strokeStyle = c1[0]; ctx.lineWidth = 10;
   ctx.beginPath(); ctx.moveTo(24, 8);
-  ctx.quadraticCurveTo(38, 16+Math.sin(t*5+e.fase)*3, 42, 26); ctx.stroke();
+  ctx.quadraticCurveTo(38, 16+Math.sin(t*5+o.fase)*3, 42, 26); ctx.stroke();
   if(d.legendario){
     ctx.font = '30px system-ui'; ctx.textAlign = 'center';
     ctx.fillText('👑', 30, -62);
   }
+}
+function dcEscDragon(d, t){
+  var e = dcEsc.ent[d.id]; if(!e) return;
+  var ctx = dcEsc.ctx;
+  var arrastrado = dcEsc.drag && dcEsc.drag.id === d.id;
+  var escala = (0.62 + Math.min(d.nivel, 30) * 0.022) * (arrastrado ? 1.18 : 1);
+  var volando = (e.vuela && e.estado === 'ir') || arrastrado;
+  var bob = volando ? Math.sin(t*7 + e.fase)*7 - 26 : Math.sin(t*3.2 + e.fase)*2.5;
+  var saltoY = e.salto > 0 ? -Math.sin(e.salto*Math.PI)*34 : 0;
+  var x = e.x, y = e.y + bob + saltoY;
+  // sombra
+  ctx.fillStyle = 'rgba(0,0,0,.18)';
+  ctx.beginPath(); ctx.ellipse(e.x, e.y+30*escala, 34*escala, 9*escala, 0, 0, 6.29); ctx.fill();
+  if(dcEsc.sel === d.id){
+    ctx.strokeStyle = '#f6c945'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.ellipse(e.x, e.y+30*escala, 46*escala, 14*escala, 0, 0, 6.29); ctx.stroke();
+  }
+  ctx.save();
+  ctx.translate(x, y); ctx.scale(e.face*escala, escala);
+  dcDragonArte(ctx, d, t, { fase:e.fase, volando:volando,
+    paso:(e.estado === 'ir' && !volando ? Math.sin(t*11+e.fase)*7 : 0),
+    come:(e.come > 0 ? Math.abs(Math.sin(t*16))*.5 : 0) });
   ctx.restore();
   // insignia de especie especial/festiva y nivel
   if(d.especial && dcInfoEspecial(d.especial)){

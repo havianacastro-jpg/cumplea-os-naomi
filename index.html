@@ -3195,6 +3195,12 @@
       <p class="game-desc">Todo lo que acaba de llegar a tu página, mi vida, juntito aquí arriba para que no se te pase nada. Cada cosita nueva vive en esta vitrina por una semana; después se muda a su carpeta de siempre y pierde su cartelito, pero esta carpeta se queda aquí para siempre, esperando la próxima sorpresa. ¡A explorar, mi amor!</p>
       <p class="game-desc" id="nuevoEmptyMsg" hidden>Por ahora no hay nada nuevo, mi amor… pero esta carpeta se queda aquí, esperando la próxima sorpresa que te prepare. Vuelve pronto, ¿sí? 💌</p>
       <div class="game-menu menu-grid" id="nuevoGrid">
+        <button class="game-menu-card" type="button" data-open-game="screenMenuReales" data-nuevo-until="2026-12-21">
+          <span class="game-menu-icon" aria-hidden="true">🕹️</span>
+          <span class="game-menu-title">Juegos reales <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Nueva carpeta en Recreación, mi amor: Meowdoku, Coin Bounce, DragonCity, tacos y café, todo juntito.</span>
+          <span class="game-menu-play">Entrar ♥</span>
+        </button>
         <button class="game-menu-card" type="button" data-open-game="screenExplorar" data-nuevo-until="2026-12-21">
           <span class="game-menu-icon" aria-hidden="true">🔎</span>
           <span class="game-menu-title">Explorar por tipo <span class="badge-nuevo">¡NUEVO!</span></span>
@@ -3443,6 +3449,12 @@
           <span class="game-menu-desc">Todos tus jueguitos juntos, mi amor: corazones, preguntas, memorama, sorpresas y un mapa del tesoro.</span>
           <span class="game-menu-play">Entrar ♥</span>
         </button>
+        <button class="game-menu-card" type="button" data-open-game="screenMenuReales">
+          <span class="game-menu-icon" aria-hidden="true">🕹️</span>
+          <span class="game-menu-title">Juegos reales <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Juegos como los de verdad, mi amor: Meowdoku, Coin Bounce, DragonCity y nuestro local de tacos y café.</span>
+          <span class="game-menu-play">Entrar ♥</span>
+        </button>
         <button class="game-menu-card" type="button" data-open-game="screenPlaylist">
           <span class="game-menu-icon" aria-hidden="true">♪</span>
           <span class="game-menu-title">Mi lista de canciones para ti</span>
@@ -3486,18 +3498,6 @@
           <span class="game-menu-title">Decora nuestro pastel <span class="badge-nuevo">¡NUEVO!</span></span>
           <span class="game-menu-desc">Elige la base, el betún, las decoraciones y la vela: ¡arma el pastel más bonito!</span>
           <span class="game-menu-play">Decorar ♥</span>
-        </button>
-        <button class="game-menu-card" type="button" data-open-game="screenTacosCafe">
-          <span class="game-menu-icon" aria-hidden="true">🌮</span>
-          <span class="game-menu-title">Tacos y café: atiende el local <span class="badge-nuevo">¡NUEVO!</span></span>
-          <span class="game-menu-desc">Nuestro local pixel, mi amor: atiende detrás del mostrador con Hagot, sirve tacos y cafés antes de que los clientes se impacienten.</span>
-          <span class="game-menu-play">Servir ♥</span>
-        </button>
-        <button class="game-menu-card" type="button" data-open-game="screenBebidaPerfecta">
-          <span class="game-menu-icon" aria-hidden="true">🥤</span>
-          <span class="game-menu-title">La bebida perfecta para Naomi <span class="badge-nuevo">¡NUEVO!</span></span>
-          <span class="game-menu-desc">Combina ingredientes hasta dar con la bebida que más le gusta a Naomi. ¡Con pistas!</span>
-          <span class="game-menu-play">Preparar ♥</span>
         </button>
         <button class="game-menu-card" type="button" data-open-game="screenMemoriaSabores">
           <span class="game-menu-icon" aria-hidden="true">🍓</span>
@@ -3546,6 +3546,45 @@
           <span class="game-menu-title">El juego de los vasos <span class="badge-nuevo">¡NUEVO!</span></span>
           <span class="game-menu-desc">Escondo un corazoncito bajo un vaso y los mezclo girando: ¿dónde quedó, mi amor?</span>
           <span class="game-menu-play">Buscar ♥</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Submenú: Juegos reales -->
+    <div class="game-card hub-card submenu-screen" id="screenMenuReales">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Juegos reales 🕹️ <span class="badge-nuevo">¡NUEVO!</span></h3>
+      <p class="game-desc">Juegos como los de verdad, mi vida, larguísimos para que te duren más de un año: gatitos, la monedita pixelada, tu ciudad de dragones y nuestro local de tacos y café.</p>
+      <div class="game-menu menu-grid">
+        <button class="game-menu-card" type="button" data-open-game="screenMeowdoku">
+          <span class="game-menu-icon" aria-hidden="true">🐱</span>
+          <span class="game-menu-title">Meowdoku <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">El rompecabezas de gatitos, mi amor: un gato por fila, columna y zona de color, sin que se toquen ni en diagonal. ¡500 niveles con estrellas!</span>
+          <span class="game-menu-play">Jugar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenCoinBounce">
+          <span class="game-menu-icon" aria-hidden="true">🪙</span>
+          <span class="game-menu-title">Coin Bounce <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">La monedita pixelada rebotando en el trampolín rojo, mi vida: muévelo con tu dedo y no dejes que caiga. 30 mundos, 600 niveles y desbloqueables.</span>
+          <span class="game-menu-play">Rebotar ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenDragonCity">
+          <span class="game-menu-icon" aria-hidden="true">🐉</span>
+          <span class="game-menu-title">DragonCity <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Tu ciudad de dragones, mi amor: modo libre y modo historia de 60 capítulos: hábitats, híbridos, granja, ligas y álbum.</span>
+          <span class="game-menu-play">Entrar a mi ciudad ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenTacosCafe">
+          <span class="game-menu-icon" aria-hidden="true">🌮</span>
+          <span class="game-menu-title">Tacos y café: atiende el local <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Nuestro local pixel, mi amor: atiende detrás del mostrador con Hagot, sirve tacos y cafés antes de que los clientes se impacienten.</span>
+          <span class="game-menu-play">Servir ♥</span>
+        </button>
+        <button class="game-menu-card" type="button" data-open-game="screenBebidaPerfecta">
+          <span class="game-menu-icon" aria-hidden="true">🥤</span>
+          <span class="game-menu-title">La bebida perfecta para Naomi <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Combina ingredientes hasta dar con la bebida que más le gusta a Naomi. ¡Con pistas!</span>
+          <span class="game-menu-play">Preparar ♥</span>
         </button>
       </div>
     </div>
@@ -3759,9 +3798,12 @@
       <div class="map-list">
         <button class="map-entry" type="button" data-open-game="screenGames"><span><span class="map-entry-name">Juegos</span><span class="map-entry-desc">La carpeta con todos tus jueguitos juntos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenAventuraPixel"><span><span class="map-entry-name">La aventura de Naomi y Hagot</span><span class="map-entry-desc">Nuestro videojuego pixel: historia, 100 niveles del Evangelio y el matrimonio hasta la exaltación, niveles especiales y modo libre de vida normal.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenMenuReales"><span><span class="map-entry-name">Juegos reales</span><span class="map-entry-desc">Carpeta nueva en Recreación: Meowdoku, Coin Bounce, DragonCity, tacos y café.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenMeowdoku"><span><span class="map-entry-name">Meowdoku</span><span class="map-entry-desc">Rompecabezas de gatitos: un gato por fila, columna y zona de color, sin tocarse ni en diagonal.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenCoinBounce"><span><span class="map-entry-name">Coin Bounce</span><span class="map-entry-desc">La moneda pixelada rebota en el trampolín rojo: muévelo con tu dedo y atrapa estrellitas.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenDragonCity"><span><span class="map-entry-name">DragonCity</span><span class="map-entry-desc">Tu ciudad de dragones: hábitats con oro, criadero de híbridos, granja, tienda y arena.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenTacosCafe"><span><span class="map-entry-name">Tacos y café: atiende el local</span><span class="map-entry-desc">Nuestro local pixel: atiende detrás del mostrador y sirve tacos y cafés.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+        <button class="map-entry sub" type="button" data-open-game="screenBebidaPerfecta"><span><span class="map-entry-name">La bebida perfecta para Naomi</span><span class="map-entry-desc">Combina ingredientes hasta dar con su favorita.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenCatch"><span><span class="map-entry-name">Atrapa corazones</span><span class="map-entry-desc">Corazones que caen por 30 segundos: atrapa todos los que puedas.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenQuiz"><span><span class="map-entry-name">Preguntas sobre nosotros</span><span class="map-entry-desc">Cinco preguntitas de nuestra historia.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenConoces"><span><span class="map-entry-name">¿Cuánto me conoces?</span><span class="map-entry-desc">Preguntitas sobre mí: mis gustos, mis sueños y lo que más amo de ti.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
@@ -3815,8 +3857,6 @@
         <button class="map-entry sub" type="button" data-open-game="screenAdvMini24"><span><span class="map-entry-name">Día 24 · ¡Nochebuena!</span><span class="map-entry-desc">Hoy se completa todo en tu calendario.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenDinoAmor"><span><span class="map-entry-name">El reno enamorado</span><span class="map-entry-desc">Corre y salta los regalos y los pinos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenPastel"><span><span class="map-entry-name">Decora nuestro pastel</span><span class="map-entry-desc">Elige base, betún, decoraciones y vela.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
-        <button class="map-entry sub" type="button" data-open-game="screenTacosCafe"><span><span class="map-entry-name">Tacos y café: atiende el local</span><span class="map-entry-desc">Nuestro local pixel: atiende detrás del mostrador y sirve tacos y cafés.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
-        <button class="map-entry sub" type="button" data-open-game="screenBebidaPerfecta"><span><span class="map-entry-name">La bebida perfecta para Naomi</span><span class="map-entry-desc">Combina ingredientes hasta dar con su favorita.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenMemoriaSabores"><span><span class="map-entry-name">Memoria de sabores</span><span class="map-entry-desc">Encuentra las 8 parejitas de sabores.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenAtrapaEstrella"><span><span class="map-entry-name">Fruta ninja</span><span class="map-entry-desc">Rebana las frutas que vuelan y esquiva las bombas: 30 segundos.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
         <button class="map-entry sub" type="button" data-open-game="screenRompeRapido"><span><span class="map-entry-name">Rompecabezas rápido</span><span class="map-entry-desc">Un cuadrito navideño revuelto, contra el reloj.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
@@ -3927,24 +3967,6 @@
           <span class="game-menu-title">La aventura de Naomi y Hagot <span class="badge-nuevo badge-nuevo-1212">¡NUEVO!</span></span>
           <span class="game-menu-desc">Nuestro videojuego pixel, mi amor: nuestra historia, 100 niveles exactos luchando contra el mal hasta la exaltación niveles especiales y modo libre para trabajar, comer, comprar, ir al cine y vivir juntitos.</span>
           <span class="game-menu-play">Jugar la aventura ♥</span>
-        </button>
-        <button class="game-menu-card" type="button" data-open-game="screenMeowdoku">
-          <span class="game-menu-icon" aria-hidden="true">🐱</span>
-          <span class="game-menu-title">Meowdoku <span class="badge-nuevo">¡NUEVO!</span></span>
-          <span class="game-menu-desc">El rompecabezas de gatitos, mi amor: un gato por fila, columna y zona de color, sin que se toquen ni en diagonal. ¡500 niveles con estrellas!</span>
-          <span class="game-menu-play">Jugar ♥</span>
-        </button>
-        <button class="game-menu-card" type="button" data-open-game="screenCoinBounce">
-          <span class="game-menu-icon" aria-hidden="true">🪙</span>
-          <span class="game-menu-title">Coin Bounce <span class="badge-nuevo">¡NUEVO!</span></span>
-          <span class="game-menu-desc">La monedita pixelada rebotando en el trampolín rojo, mi vida: muévelo con tu dedo y no dejes que caiga. 30 mundos, 600 niveles y desbloqueables.</span>
-          <span class="game-menu-play">Rebotar ♥</span>
-        </button>
-        <button class="game-menu-card" type="button" data-open-game="screenDragonCity">
-          <span class="game-menu-icon" aria-hidden="true">🐉</span>
-          <span class="game-menu-title">DragonCity <span class="badge-nuevo">¡NUEVO!</span></span>
-          <span class="game-menu-desc">Tu ciudad de dragones, mi amor: modo libre y modo historia de 60 capítulos: hábitats, híbridos, granja, ligas y álbum.</span>
-          <span class="game-menu-play">Entrar a mi ciudad ♥</span>
         </button>
         <button class="game-menu-card" type="button" data-open-game="screenCatch">
           <span class="game-menu-icon" aria-hidden="true">♥</span>
@@ -8215,7 +8237,7 @@
   // ===== Juegos para Naomi =====
   // --- Navegación: cada juego vive en su propia pantalla ---
   var gamesSection = document.getElementById('juegos');
-  var gameCardIds = ['screenMenu', 'screenMenuNuevo', 'screenMenuJuegos', 'screenMenuHistoria', 'screenMenuDetallitos', 'screenMenuNavidad', 'screenMenuSueltos', 'screenMapa', 'screenGames', 'screenCatch', 'screenQuiz', 'screenMemo', 'screenWheel', 'screenChest', 'screenPuzzle', 'screenWords', 'screenCapsule', 'screenTreasure', 'screenFaith', 'screenAdvent', 'screenArbolito', 'screenCartitaNavidad', 'screenTriviaNavidad', 'screenDeseosAnio', 'screenNacimiento', 'screenEscriturasNavidad', 'screenDetallitos', 'screenIdiomas', 'screenPensamiento', 'screenCitas', 'screenPacto', 'screenAdivina', 'screenDiario', 'screenCancion', 'screenSuenos', 'screenOracion', 'screenArbol', 'screenVerdadReto', 'screenCartita', 'screenRetoSemana', 'screenCuento', 'screenBingo', 'screenConversemos', 'screenDiaPerfecto', 'screenRazones', 'screenAhorcado', 'screenAniversario', 'screenQueAmo', 'screenCupones', 'screenBuenasNoches', 'screenPoema', 'screenEnojada', 'screenCaiga', 'screenTriste', 'screenExtranes', 'screenDormir', 'screenHistoria', 'screenEnamora', 'screenArbolFamiliar', 'screenConoces', 'screenPlaylist', 'screenSegundaMilla', 'screenPrimerBaile', 'screenArbolDeseos', 'screenKaraoke', 'screenMenuDomingo', 'screenTriviaMormon', 'screenAdivinaProfeta', 'screenEstudioFamiliar', 'screenAdivinaHimno', 'screenRetoGratitud', 'screenGuerrera', 'screenJardin', 'screenRespira', 'screenHistoriaInv', 'screenMimicas', 'screenRimasAmor', 'screenCompletaFrase', 'screenCazaBesos', 'screenAbecedarioAmor', 'screenQuienMas', 'screenDadoAmor', 'screenCancionPalabra', 'screenTriviaDyC', 'screenEscrituraRelampago', 'screenAdivinaPersonaje', 'screenQuienLoDijo', 'screenOrdenaEscritura', 'screenDecisiones', 'screenMenuNormales', 'screenDinoAmor', 'screenPastel', 'screenTacosCafe', 'screenBebidaPerfecta', 'screenMemoriaSabores', 'screenAtrapaEstrella', 'screenRompeRapido', 'screenMenuAdvientoJuegos', 'screenAdvMini01', 'screenAdvMini02', 'screenAdvMini03', 'screenAdvMini04', 'screenAdvMini05', 'screenAdvMini06', 'screenAdvMini07', 'screenAdvMini08', 'screenAdvMini09', 'screenAdvMini10', 'screenAdvMini11', 'screenAdvMini12', 'screenAdvMini13', 'screenAdvMini14', 'screenAdvMini15', 'screenAdvMini16', 'screenAdvMini17', 'screenAdvMini18', 'screenAdvMini19', 'screenAdvMini20', 'screenAdvMini21', 'screenAdvMini22', 'screenAdvMini23', 'screenAdvMini24', 'screenDecisionesMatrimonio', 'screenMenuDiario', 'screenDiarioAmor', 'screenMetasJuntos', 'screenLeamosJuntos', 'screenNuestrasOraciones', 'screenRegistroDiario', 'screenSimonAmor', 'screenMomentoExacto', 'screenReflejosAmor', 'screenLineaTiempo', 'screenVerdadTradicion', 'screenUneEscritura', 'screenCuentaEstrellas', 'screenSemaforo', 'screenGlobos', 'screenAdivinaNumero', 'screenVasos', 'screenAventuraPixel', 'screenExplorar', 'screenMeowdoku', 'screenCoinBounce', 'screenDragonCity'];
+  var gameCardIds = ['screenMenu', 'screenMenuNuevo', 'screenMenuJuegos', 'screenMenuHistoria', 'screenMenuDetallitos', 'screenMenuNavidad', 'screenMenuSueltos', 'screenMapa', 'screenGames', 'screenCatch', 'screenQuiz', 'screenMemo', 'screenWheel', 'screenChest', 'screenPuzzle', 'screenWords', 'screenCapsule', 'screenTreasure', 'screenFaith', 'screenAdvent', 'screenArbolito', 'screenCartitaNavidad', 'screenTriviaNavidad', 'screenDeseosAnio', 'screenNacimiento', 'screenEscriturasNavidad', 'screenDetallitos', 'screenIdiomas', 'screenPensamiento', 'screenCitas', 'screenPacto', 'screenAdivina', 'screenDiario', 'screenCancion', 'screenSuenos', 'screenOracion', 'screenArbol', 'screenVerdadReto', 'screenCartita', 'screenRetoSemana', 'screenCuento', 'screenBingo', 'screenConversemos', 'screenDiaPerfecto', 'screenRazones', 'screenAhorcado', 'screenAniversario', 'screenQueAmo', 'screenCupones', 'screenBuenasNoches', 'screenPoema', 'screenEnojada', 'screenCaiga', 'screenTriste', 'screenExtranes', 'screenDormir', 'screenHistoria', 'screenEnamora', 'screenArbolFamiliar', 'screenConoces', 'screenPlaylist', 'screenSegundaMilla', 'screenPrimerBaile', 'screenArbolDeseos', 'screenKaraoke', 'screenMenuDomingo', 'screenTriviaMormon', 'screenAdivinaProfeta', 'screenEstudioFamiliar', 'screenAdivinaHimno', 'screenRetoGratitud', 'screenGuerrera', 'screenJardin', 'screenRespira', 'screenHistoriaInv', 'screenMimicas', 'screenRimasAmor', 'screenCompletaFrase', 'screenCazaBesos', 'screenAbecedarioAmor', 'screenQuienMas', 'screenDadoAmor', 'screenCancionPalabra', 'screenTriviaDyC', 'screenEscrituraRelampago', 'screenAdivinaPersonaje', 'screenQuienLoDijo', 'screenOrdenaEscritura', 'screenDecisiones', 'screenMenuNormales', 'screenDinoAmor', 'screenPastel', 'screenTacosCafe', 'screenBebidaPerfecta', 'screenMemoriaSabores', 'screenAtrapaEstrella', 'screenRompeRapido', 'screenMenuAdvientoJuegos', 'screenAdvMini01', 'screenAdvMini02', 'screenAdvMini03', 'screenAdvMini04', 'screenAdvMini05', 'screenAdvMini06', 'screenAdvMini07', 'screenAdvMini08', 'screenAdvMini09', 'screenAdvMini10', 'screenAdvMini11', 'screenAdvMini12', 'screenAdvMini13', 'screenAdvMini14', 'screenAdvMini15', 'screenAdvMini16', 'screenAdvMini17', 'screenAdvMini18', 'screenAdvMini19', 'screenAdvMini20', 'screenAdvMini21', 'screenAdvMini22', 'screenAdvMini23', 'screenAdvMini24', 'screenDecisionesMatrimonio', 'screenMenuDiario', 'screenDiarioAmor', 'screenMetasJuntos', 'screenLeamosJuntos', 'screenNuestrasOraciones', 'screenRegistroDiario', 'screenSimonAmor', 'screenMomentoExacto', 'screenReflejosAmor', 'screenLineaTiempo', 'screenVerdadTradicion', 'screenUneEscritura', 'screenCuentaEstrellas', 'screenSemaforo', 'screenGlobos', 'screenAdivinaNumero', 'screenVasos', 'screenAventuraPixel', 'screenExplorar', 'screenMeowdoku', 'screenCoinBounce', 'screenDragonCity', 'screenMenuReales'];
   // --- Regreso paso a paso: cada pantalla vuelve a su apartado, cada apartado
   // --- vuelve al menú de secciones y el menú vuelve a la página principal ---
   var NAV_PARENT = {
@@ -8273,7 +8295,8 @@
     screenVerdadTradicion: 'screenMenuDomingo', screenUneEscritura: 'screenMenuDomingo',
     screenSimonAmor: 'screenGames', screenMomentoExacto: 'screenGames', screenReflejosAmor: 'screenGames',
     screenAventuraPixel: 'screenGames',
-    screenMeowdoku: 'screenGames', screenCoinBounce: 'screenGames', screenDragonCity: 'screenGames',
+    screenMeowdoku: 'screenMenuReales', screenCoinBounce: 'screenMenuReales', screenDragonCity: 'screenMenuReales',
+    screenMenuReales: 'screenMenuJuegos',
     screenCuentaEstrellas: 'screenMenuNormales', screenSemaforo: 'screenMenuNormales',
     screenGlobos: 'screenMenuNormales', screenAdivinaNumero: 'screenMenuNormales', screenVasos: 'screenMenuNormales',
     screenMenuDiario: 'screenMenu',
@@ -8295,7 +8318,7 @@
     screenAdvMini21: 'screenMenuAdvientoJuegos', screenAdvMini22: 'screenMenuAdvientoJuegos',
     screenAdvMini23: 'screenMenuAdvientoJuegos', screenAdvMini24: 'screenMenuAdvientoJuegos',
     screenDinoAmor: 'screenMenuAdvientoJuegos', screenPastel: 'screenMenuNormales',
-    screenTacosCafe: 'screenMenuNormales', screenBebidaPerfecta: 'screenMenuNormales',
+    screenTacosCafe: 'screenMenuReales', screenBebidaPerfecta: 'screenMenuReales',
     screenMemoriaSabores: 'screenMenuNormales', screenAtrapaEstrella: 'screenMenuNormales',
     screenRompeRapido: 'screenMenuNormales',
     screenMenu: null
@@ -13880,13 +13903,14 @@ advMiniMarkAllHub();
     screenMenuNormales: 'screenMenuNormales',
     screenDinoAmor: 'screenMenuAdvientoJuegos',
     screenPastel: 'screenMenuNormales',
-    screenTacosCafe: 'screenMenuNormales',
-    screenBebidaPerfecta: 'screenMenuNormales',
+    screenTacosCafe: 'screenMenuReales',
+    screenBebidaPerfecta: 'screenMenuReales',
     screenMemoriaSabores: 'screenMenuNormales',
     screenAtrapaEstrella: 'screenMenuNormales',
     screenRompeRapido: 'screenMenuNormales',
     screenAventuraPixel: 'screenGames',
-    screenMeowdoku: 'screenGames', screenCoinBounce: 'screenGames', screenDragonCity: 'screenGames',
+    screenMeowdoku: 'screenMenuReales', screenCoinBounce: 'screenMenuReales', screenDragonCity: 'screenMenuReales',
+    screenMenuReales: 'screenMenuJuegos',
     screenSimonAmor: 'screenGames', screenMomentoExacto: 'screenGames', screenReflejosAmor: 'screenGames',
     screenCuentaEstrellas: 'screenMenuNormales', screenSemaforo: 'screenMenuNormales',
     screenGlobos: 'screenMenuNormales', screenAdivinaNumero: 'screenMenuNormales', screenVasos: 'screenMenuNormales',
@@ -15664,9 +15688,10 @@ advMiniMarkAllHub();
     { n:'La sorpresa final: que lluevan corazones', w:'Página principal', h:'sorpresa-title' },
     { n:'Mapa de la página', w:'Menú', s:'screenMapa' },
     { n:'Explorar por tipo', w:'Menú', s:'screenExplorar' },
-    { n:'Meowdoku', w:'Recreación · Juegos', s:'screenMeowdoku' },
-    { n:'Coin Bounce', w:'Recreación · Juegos', s:'screenCoinBounce' },
-    { n:'DragonCity', w:'Recreación · Juegos', s:'screenDragonCity' },
+    { n:'Juegos reales', w:'Recreación', s:'screenMenuReales' },
+    { n:'Meowdoku', w:'Recreación · Juegos reales', s:'screenMeowdoku' },
+    { n:'Coin Bounce', w:'Recreación · Juegos reales', s:'screenCoinBounce' },
+    { n:'DragonCity', w:'Recreación · Juegos reales', s:'screenDragonCity' },
     { n:'Juegos', w:'Recreación', s:'screenGames' },
     { n:'Atrapa corazones', w:'Recreación · Juegos', s:'screenCatch' },
     { n:'Preguntas sobre nosotros', w:'Recreación · Juegos', s:'screenQuiz' },
@@ -15689,8 +15714,8 @@ advMiniMarkAllHub();
     { n:'Nuestra canción, palabra por palabra', w:'Recreación · Juegos', s:'screenCancionPalabra' },
     { n:'Juegos normales', w:'Recreación', s:'screenMenuNormales' },
     { n:'Decora nuestro pastel', w:'Recreación · Juegos normales', s:'screenPastel' },
-    { n:'Tacos y café: atiende el local', w:'Recreación · Juegos normales', s:'screenTacosCafe' },
-    { n:'La bebida perfecta para Naomi', w:'Recreación · Juegos normales', s:'screenBebidaPerfecta' },
+    { n:'Tacos y café: atiende el local', w:'Recreación · Juegos reales', s:'screenTacosCafe' },
+    { n:'La bebida perfecta para Naomi', w:'Recreación · Juegos reales', s:'screenBebidaPerfecta' },
     { n:'Memoria de sabores', w:'Recreación · Juegos normales', s:'screenMemoriaSabores' },
     { n:'Fruta ninja', w:'Recreación · Juegos normales', s:'screenAtrapaEstrella' },
     { n:'Rompecabezas rápido', w:'Recreación · Juegos normales', s:'screenRompeRapido' },
@@ -15890,7 +15915,7 @@ advMiniMarkAllHub();
     { id:'musica',   etiqueta:'🎵 Música' }
   ];
   var EXP_FECHAS = { // fecha en que cada cosa llegó a la página (para ordenar por tiempo)
-    screenExplorar:'2026-12-14', screenMeowdoku:'2026-12-14', screenCoinBounce:'2026-12-14', screenDragonCity:'2026-12-14', screenAventuraPixel:'2026-12-05',
+    screenExplorar:'2026-12-14', screenMenuReales:'2026-12-14', screenMeowdoku:'2026-12-14', screenCoinBounce:'2026-12-14', screenDragonCity:'2026-12-14', screenAventuraPixel:'2026-12-05',
     screenGuerrera:'2026-11-27', screenJardin:'2026-11-27', screenRespira:'2026-11-27',
     screenHistoriaInv:'2026-11-27', screenMimicas:'2026-11-27'
   };

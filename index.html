@@ -1245,6 +1245,15 @@
 
   /* Ordena la escritura: fichas de palabras */
   .nj-chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:12px 0; }
+  .exp-chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:12px 0 4px; }
+  .exp-chip{ border:2px solid var(--rose-light,#e8a7b8); background:#fff; color:var(--ink,#5b2333);
+    border-radius:999px; padding:7px 14px; font:inherit; font-size:.92rem; cursor:pointer;
+    touch-action:manipulation; }
+  .exp-chip.activo{ background:var(--rose,#d94f70); border-color:var(--rose,#d94f70); color:#fff; font-weight:700; }
+  .exp-sort .exp-chip{ border-color:var(--gold,#c9a227); font-size:.85rem; padding:5px 12px; }
+  .exp-sort .exp-chip.activo{ background:var(--gold,#c9a227); border-color:var(--gold,#c9a227); }
+  .exp-count{ text-align:center; margin:8px 0 4px; }
+  .exp-fecha{ font-size:.8rem; opacity:.75; }
   .nj-chip{ border:2px solid var(--rose-light,#e8a7b8); background:#fff; border-radius:999px;
     padding:8px 14px; font-size:1rem; cursor:pointer; }
   .nj-chip:disabled{ opacity:.45; cursor:default; }
@@ -3151,7 +3160,32 @@
           <span class="game-menu-desc">Todo lo que hay en tu paginita, mi amor, juntito y ordenado por carpetas: toca cualquier renglón de la lista y te llevo directo.</span>
           <span class="game-menu-play">Ver todo ♥</span>
         </button>
+        <button class="game-menu-card cat-card" type="button" data-open-game="screenExplorar">
+          <span class="game-menu-icon" aria-hidden="true">🔎</span>
+          <span class="game-menu-title">Explorar por tipo <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Todo clasificado para ti, mi amor: filtra por tipo (amor, aventura, diario y notas, fe, Navidad…), busca por palabra y ordénalo de lo más nuevo a lo más viejo.</span>
+          <span class="game-menu-play">Explorar ♥</span>
+        </button>
       </div>
+    </div>
+
+    <!-- Apartado: Explorar por tipo (clasificación con filtro de búsqueda y orden por tiempo) -->
+    <div class="game-card hub-card submenu-screen" id="screenExplorar">
+      <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
+      <h3 class="game-title">Explorar por tipo 🔎</h3>
+      <p class="game-desc">Todo lo de tu paginita clasificado, mi vida. Toca un tipo para filtrar, escribe para buscar, y elige si lo quieres de lo más nuevo a lo más viejo o al revés.</p>
+      <div class="page-search">
+        <label class="search-label" for="expSearch">Buscar en todo ♥</label>
+        <div class="search-field">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input class="search-input" id="expSearch" type="search" placeholder="Escribe por ejemplo: diario, aventura, corazones…" autocomplete="off" />
+        </div>
+      </div>
+      <div class="exp-chips" id="expTipos" role="group" aria-label="Filtrar por tipo"></div>
+      <div class="exp-chips exp-sort" id="expOrden" role="group" aria-label="Ordenar"></div>
+      <p class="game-desc exp-count" id="expCount"></p>
+      <div id="expLista"></div>
+      <p class="search-empty" id="expEmpty" hidden>Uy, con ese filtro no encontré nada, mi amor. Prueba con otro tipo u otra palabra. ♥</p>
     </div>
 
     <!-- Apartado temporal: ¡Nuevo! (solo una semana: se va el 10 de diciembre de 2026, igual que las pastillitas) -->
@@ -3161,6 +3195,12 @@
       <p class="game-desc">Todo lo que acaba de llegar a tu página, mi vida, juntito aquí arriba para que no se te pase nada. Cada cosita nueva vive en esta vitrina por una semana; después se muda a su carpeta de siempre y pierde su cartelito, pero esta carpeta se queda aquí para siempre, esperando la próxima sorpresa. ¡A explorar, mi amor!</p>
       <p class="game-desc" id="nuevoEmptyMsg" hidden>Por ahora no hay nada nuevo, mi amor… pero esta carpeta se queda aquí, esperando la próxima sorpresa que te prepare. Vuelve pronto, ¿sí? 💌</p>
       <div class="game-menu menu-grid" id="nuevoGrid">
+        <button class="game-menu-card" type="button" data-open-game="screenExplorar" data-nuevo-until="2026-12-21">
+          <span class="game-menu-icon" aria-hidden="true">🔎</span>
+          <span class="game-menu-title">Explorar por tipo <span class="badge-nuevo">¡NUEVO!</span></span>
+          <span class="game-menu-desc">Todo clasificado, mi amor: amor, aventura, diario y notas, fe, Navidad e historia, con buscador y orden de lo más nuevo a lo más viejo.</span>
+          <span class="game-menu-play">Explorar ♥</span>
+        </button>
         <button class="game-menu-card" type="button" data-open-game="screenAventuraPixel" data-nuevo-until="2026-12-12">
           <span class="game-menu-icon" aria-hidden="true">🎮</span>
           <span class="game-menu-title">La aventura de Naomi y Hagot <span class="badge-nuevo badge-nuevo-1212">¡NUEVO!</span></span>
@@ -3673,6 +3713,11 @@
       <div class="game-topbar"><button class="game-back" type="button" data-close-game>← Volver</button></div>
       <h3 class="game-title">Mapa de la página ♥</h3>
       <p class="game-desc">Todo lo que hay en tu paginita, mi amor, juntito y en orden. Toca cualquier renglón y te llevo directo a ese lugar.</p>
+
+      <h4 class="menu-group-title">Explorar</h4>
+      <div class="map-list">
+        <button class="map-entry" type="button" data-open-game="screenExplorar"><span><span class="map-entry-name">Explorar por tipo</span><span class="map-entry-desc">Todo clasificado por tipo (amor, aventura, diario y notas, fe, Navidad, historia y música), con buscador y orden de lo más nuevo a lo más viejo.</span></span><span class="map-entry-arrow" aria-hidden="true">→</span></button>
+      </div>
 
       <h4 class="menu-group-title">En la página principal</h4>
       <div class="map-list">
@@ -8043,7 +8088,7 @@
   // ===== Juegos para Naomi =====
   // --- Navegación: cada juego vive en su propia pantalla ---
   var gamesSection = document.getElementById('juegos');
-  var gameCardIds = ['screenMenu', 'screenMenuNuevo', 'screenMenuJuegos', 'screenMenuHistoria', 'screenMenuDetallitos', 'screenMenuNavidad', 'screenMenuSueltos', 'screenMapa', 'screenGames', 'screenCatch', 'screenQuiz', 'screenMemo', 'screenWheel', 'screenChest', 'screenPuzzle', 'screenWords', 'screenCapsule', 'screenTreasure', 'screenFaith', 'screenAdvent', 'screenArbolito', 'screenCartitaNavidad', 'screenTriviaNavidad', 'screenDeseosAnio', 'screenNacimiento', 'screenEscriturasNavidad', 'screenDetallitos', 'screenIdiomas', 'screenPensamiento', 'screenCitas', 'screenPacto', 'screenAdivina', 'screenDiario', 'screenCancion', 'screenSuenos', 'screenOracion', 'screenArbol', 'screenVerdadReto', 'screenCartita', 'screenRetoSemana', 'screenCuento', 'screenBingo', 'screenConversemos', 'screenDiaPerfecto', 'screenRazones', 'screenAhorcado', 'screenAniversario', 'screenQueAmo', 'screenCupones', 'screenBuenasNoches', 'screenPoema', 'screenEnojada', 'screenCaiga', 'screenTriste', 'screenExtranes', 'screenDormir', 'screenHistoria', 'screenEnamora', 'screenArbolFamiliar', 'screenConoces', 'screenPlaylist', 'screenSegundaMilla', 'screenPrimerBaile', 'screenArbolDeseos', 'screenKaraoke', 'screenMenuDomingo', 'screenTriviaMormon', 'screenAdivinaProfeta', 'screenEstudioFamiliar', 'screenAdivinaHimno', 'screenRetoGratitud', 'screenGuerrera', 'screenJardin', 'screenRespira', 'screenHistoriaInv', 'screenMimicas', 'screenRimasAmor', 'screenCompletaFrase', 'screenCazaBesos', 'screenAbecedarioAmor', 'screenQuienMas', 'screenDadoAmor', 'screenCancionPalabra', 'screenTriviaDyC', 'screenEscrituraRelampago', 'screenAdivinaPersonaje', 'screenQuienLoDijo', 'screenOrdenaEscritura', 'screenDecisiones', 'screenMenuNormales', 'screenDinoAmor', 'screenPastel', 'screenTacosCafe', 'screenBebidaPerfecta', 'screenMemoriaSabores', 'screenAtrapaEstrella', 'screenRompeRapido', 'screenMenuAdvientoJuegos', 'screenAdvMini01', 'screenAdvMini02', 'screenAdvMini03', 'screenAdvMini04', 'screenAdvMini05', 'screenAdvMini06', 'screenAdvMini07', 'screenAdvMini08', 'screenAdvMini09', 'screenAdvMini10', 'screenAdvMini11', 'screenAdvMini12', 'screenAdvMini13', 'screenAdvMini14', 'screenAdvMini15', 'screenAdvMini16', 'screenAdvMini17', 'screenAdvMini18', 'screenAdvMini19', 'screenAdvMini20', 'screenAdvMini21', 'screenAdvMini22', 'screenAdvMini23', 'screenAdvMini24', 'screenDecisionesMatrimonio', 'screenMenuDiario', 'screenDiarioAmor', 'screenMetasJuntos', 'screenLeamosJuntos', 'screenNuestrasOraciones', 'screenRegistroDiario', 'screenSimonAmor', 'screenMomentoExacto', 'screenReflejosAmor', 'screenLineaTiempo', 'screenVerdadTradicion', 'screenUneEscritura', 'screenCuentaEstrellas', 'screenSemaforo', 'screenGlobos', 'screenAdivinaNumero', 'screenVasos', 'screenAventuraPixel'];
+  var gameCardIds = ['screenMenu', 'screenMenuNuevo', 'screenMenuJuegos', 'screenMenuHistoria', 'screenMenuDetallitos', 'screenMenuNavidad', 'screenMenuSueltos', 'screenMapa', 'screenGames', 'screenCatch', 'screenQuiz', 'screenMemo', 'screenWheel', 'screenChest', 'screenPuzzle', 'screenWords', 'screenCapsule', 'screenTreasure', 'screenFaith', 'screenAdvent', 'screenArbolito', 'screenCartitaNavidad', 'screenTriviaNavidad', 'screenDeseosAnio', 'screenNacimiento', 'screenEscriturasNavidad', 'screenDetallitos', 'screenIdiomas', 'screenPensamiento', 'screenCitas', 'screenPacto', 'screenAdivina', 'screenDiario', 'screenCancion', 'screenSuenos', 'screenOracion', 'screenArbol', 'screenVerdadReto', 'screenCartita', 'screenRetoSemana', 'screenCuento', 'screenBingo', 'screenConversemos', 'screenDiaPerfecto', 'screenRazones', 'screenAhorcado', 'screenAniversario', 'screenQueAmo', 'screenCupones', 'screenBuenasNoches', 'screenPoema', 'screenEnojada', 'screenCaiga', 'screenTriste', 'screenExtranes', 'screenDormir', 'screenHistoria', 'screenEnamora', 'screenArbolFamiliar', 'screenConoces', 'screenPlaylist', 'screenSegundaMilla', 'screenPrimerBaile', 'screenArbolDeseos', 'screenKaraoke', 'screenMenuDomingo', 'screenTriviaMormon', 'screenAdivinaProfeta', 'screenEstudioFamiliar', 'screenAdivinaHimno', 'screenRetoGratitud', 'screenGuerrera', 'screenJardin', 'screenRespira', 'screenHistoriaInv', 'screenMimicas', 'screenRimasAmor', 'screenCompletaFrase', 'screenCazaBesos', 'screenAbecedarioAmor', 'screenQuienMas', 'screenDadoAmor', 'screenCancionPalabra', 'screenTriviaDyC', 'screenEscrituraRelampago', 'screenAdivinaPersonaje', 'screenQuienLoDijo', 'screenOrdenaEscritura', 'screenDecisiones', 'screenMenuNormales', 'screenDinoAmor', 'screenPastel', 'screenTacosCafe', 'screenBebidaPerfecta', 'screenMemoriaSabores', 'screenAtrapaEstrella', 'screenRompeRapido', 'screenMenuAdvientoJuegos', 'screenAdvMini01', 'screenAdvMini02', 'screenAdvMini03', 'screenAdvMini04', 'screenAdvMini05', 'screenAdvMini06', 'screenAdvMini07', 'screenAdvMini08', 'screenAdvMini09', 'screenAdvMini10', 'screenAdvMini11', 'screenAdvMini12', 'screenAdvMini13', 'screenAdvMini14', 'screenAdvMini15', 'screenAdvMini16', 'screenAdvMini17', 'screenAdvMini18', 'screenAdvMini19', 'screenAdvMini20', 'screenAdvMini21', 'screenAdvMini22', 'screenAdvMini23', 'screenAdvMini24', 'screenDecisionesMatrimonio', 'screenMenuDiario', 'screenDiarioAmor', 'screenMetasJuntos', 'screenLeamosJuntos', 'screenNuestrasOraciones', 'screenRegistroDiario', 'screenSimonAmor', 'screenMomentoExacto', 'screenReflejosAmor', 'screenLineaTiempo', 'screenVerdadTradicion', 'screenUneEscritura', 'screenCuentaEstrellas', 'screenSemaforo', 'screenGlobos', 'screenAdivinaNumero', 'screenVasos', 'screenAventuraPixel', 'screenExplorar'];
   // --- Regreso paso a paso: cada pantalla vuelve a su apartado, cada apartado
   // --- vuelve al menú de secciones y el menú vuelve a la página principal ---
   var NAV_PARENT = {
@@ -8088,6 +8133,7 @@
     screenMenuDetallitos: 'screenMenu', screenMenuNavidad: 'screenMenu',
     screenMenuSueltos: 'screenMenu',
     screenMapa: 'screenMenu',
+    screenExplorar: 'screenMenu',
     screenMenuNuevo: 'screenMenu',
     screenRimasAmor: 'screenGames', screenCompletaFrase: 'screenGames',
     screenCazaBesos: 'screenGames', screenAbecedarioAmor: 'screenGames',
@@ -15487,6 +15533,7 @@ advMiniMarkAllHub();
     { n:'Nuestra flor', w:'Página principal', h:'flor-title' },
     { n:'La sorpresa final: que lluevan corazones', w:'Página principal', h:'sorpresa-title' },
     { n:'Mapa de la página', w:'Menú', s:'screenMapa' },
+    { n:'Explorar por tipo', w:'Menú', s:'screenExplorar' },
     { n:'Juegos', w:'Recreación', s:'screenGames' },
     { n:'Atrapa corazones', w:'Recreación · Juegos', s:'screenCatch' },
     { n:'Preguntas sobre nosotros', w:'Recreación · Juegos', s:'screenQuiz' },
@@ -15694,6 +15741,162 @@ advMiniMarkAllHub();
       if(ev.key === 'Escape'){ input.value = ''; limpiar(); }
     });
   }
+
+  // ===== Explorar por tipo: clasificación, filtro de búsqueda y orden por tiempo =====
+  // Cada apartado se clasifica por tipo según su carpeta y su nombre (puede tener
+  // varios tipos: por ejemplo, un juego de Adviento es aventura y Navidad), y se
+  // ordena por la fecha en que llegó a la página, de lo más nuevo a lo más viejo.
+  var EXP_TIPOS = [
+    { id:'todo',     etiqueta:'✨ Todo' },
+    { id:'amor',     etiqueta:'💗 Amor' },
+    { id:'aventura', etiqueta:'⚔️ Aventura y juegos' },
+    { id:'diario',   etiqueta:'✍️ Diario y notas' },
+    { id:'fe',       etiqueta:'🙏 Fe' },
+    { id:'navidad',  etiqueta:'🎄 Navidad' },
+    { id:'historia', etiqueta:'📖 Nuestra historia' },
+    { id:'musica',   etiqueta:'🎵 Música' }
+  ];
+  var EXP_FECHAS = { // fecha en que cada cosa llegó a la página (para ordenar por tiempo)
+    screenExplorar:'2026-12-14', screenAventuraPixel:'2026-12-05',
+    screenGuerrera:'2026-11-27', screenJardin:'2026-11-27', screenRespira:'2026-11-27',
+    screenHistoriaInv:'2026-11-27', screenMimicas:'2026-11-27'
+  };
+  var EXP_DIC3 = ['screenMenuNuevo','screenCaiga','screenMenuDiario','screenDiarioAmor','screenMetasJuntos',
+    'screenLeamosJuntos','screenNuestrasOraciones','screenRegistroDiario','screenMenuNormales','screenPastel',
+    'screenTacosCafe','screenBebidaPerfecta','screenMemoriaSabores','screenAtrapaEstrella','screenRompeRapido',
+    'screenMenuAdvientoJuegos','screenDinoAmor','screenRimasAmor','screenCompletaFrase','screenCazaBesos',
+    'screenAbecedarioAmor','screenQuienMas','screenDadoAmor','screenCancionPalabra','screenTriviaDyC',
+    'screenEscrituraRelampago','screenAdivinaPersonaje','screenQuienLoDijo','screenOrdenaEscritura',
+    'screenDecisiones','screenDecisionesMatrimonio','screenLineaTiempo','screenVerdadTradicion',
+    'screenUneEscritura','screenSimonAmor','screenMomentoExacto','screenReflejosAmor','screenCuentaEstrellas',
+    'screenSemaforo','screenGlobos','screenAdivinaNumero','screenVasos'];
+  function expFecha(e){
+    if(e.s && EXP_FECHAS[e.s]) return EXP_FECHAS[e.s];
+    if(e.s && (EXP_DIC3.indexOf(e.s) !== -1 || e.s.indexOf('screenAdvMini') === 0)) return '2026-12-03';
+    return '2026-11-26';
+  }
+  function expTiposDe(e){
+    var w = e._w, n = e._n, s = e.s || '', t = [];
+    function tiene(x){ return w.indexOf(x) !== -1 || n.indexOf(x) !== -1; }
+    if(tiene('diario') || ['screenMetasJuntos','screenRegistroDiario','screenArbolDeseos','screenDeseosAnio','screenCartitaNavidad'].indexOf(s) !== -1) t.push('diario');
+    if(tiene('navidad') || tiene('adviento')) t.push('navidad');
+    if(tiene('domingo') || ['screenFaith','screenEstudioFamiliar','screenLeamosJuntos','screenNuestrasOraciones','screenCaiga'].indexOf(s) !== -1) t.push('fe');
+    if(tiene('juegos') || ['screenAventuraPixel','screenGuerrera','screenTreasure','screenGames'].indexOf(s) !== -1) t.push('aventura');
+    if(tiene('historia') || tiene('familia') || ['screenCapsule','screenConoces','screenQuiz','screenArbolFamiliar'].indexOf(s) !== -1) t.push('historia');
+    if(['screenPlaylist','screenKaraoke','screenCancion','screenAdivinaHimno'].indexOf(s) !== -1 || e.h === 'musica-title') t.push('musica');
+    if(tiene('detallitos') || tiene('apartados sueltos') || tiene('pagina principal') ||
+       tiene('amor') || tiene('corazon') || tiene('beso') || tiene('abrazo') || tiene('cartita') ||
+       ['screenCupones','screenPoema','screenRazones','screenQueAmo','screenBuenasNoches'].indexOf(s) !== -1) t.push('amor');
+    if(!t.length) t.push('amor');
+    return t;
+  }
+  CATALOGO.forEach(function(e){ e._tipos = expTiposDe(e); e._fecha = expFecha(e); });
+  var EXP_PERIODOS = [
+    { desde:'2026-12-14', titulo:'Lo más nuevo ✨' },
+    { desde:'2026-12-01', titulo:'Diciembre 🎄' },
+    { desde:'2026-11-27', titulo:'Finales de noviembre 💛' },
+    { desde:'0000-01-01', titulo:'El comienzo · noviembre 🌸' }
+  ];
+  function expPeriodo(fecha){
+    for(var i = 0; i < EXP_PERIODOS.length; i++){
+      if(fecha >= EXP_PERIODOS[i].desde) return EXP_PERIODOS[i].titulo;
+    }
+    return EXP_PERIODOS[EXP_PERIODOS.length - 1].titulo;
+  }
+  var expTipoActivo = 'todo', expOrdenActivo = 'nuevo';
+  function expRender(){
+    var lista = document.getElementById('expLista');
+    var vacio = document.getElementById('expEmpty');
+    var conteo = document.getElementById('expCount');
+    var input = document.getElementById('expSearch');
+    if(!lista) return;
+    var q = normalizar(input ? input.value : '');
+    var items = CATALOGO.filter(function(e){
+      if(expTipoActivo !== 'todo' && e._tipos.indexOf(expTipoActivo) === -1) return false;
+      if(q && e._n.indexOf(q) === -1 && e._w.indexOf(q) === -1) return false;
+      return true;
+    });
+    if(expOrdenActivo === 'az'){
+      items.sort(function(a, b){ return a._n < b._n ? -1 : (a._n > b._n ? 1 : 0); });
+    } else {
+      var dir = expOrdenActivo === 'nuevo' ? -1 : 1;
+      items.sort(function(a, b){
+        if(a._fecha !== b._fecha) return (a._fecha < b._fecha ? -1 : 1) * dir;
+        return a._n < b._n ? -1 : (a._n > b._n ? 1 : 0);
+      });
+    }
+    lista.innerHTML = '';
+    var periodoActual = null, grupo = null;
+    items.forEach(function(e){
+      if(expOrdenActivo !== 'az'){
+        var per = expPeriodo(e._fecha);
+        if(per !== periodoActual){
+          periodoActual = per;
+          var h = document.createElement('h4');
+          h.className = 'menu-group-title'; h.textContent = per;
+          lista.appendChild(h);
+          grupo = document.createElement('div');
+          grupo.className = 'map-list';
+          lista.appendChild(grupo);
+        }
+      } else if(!grupo){
+        grupo = document.createElement('div');
+        grupo.className = 'map-list';
+        lista.appendChild(grupo);
+      }
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'map-entry';
+      var txt = document.createElement('span');
+      var nm = document.createElement('span');
+      nm.className = 'map-entry-name'; nm.textContent = e.n;
+      var ds = document.createElement('span');
+      ds.className = 'map-entry-desc';
+      var etiquetas = e._tipos.map(function(tid){
+        for(var i = 0; i < EXP_TIPOS.length; i++) if(EXP_TIPOS[i].id === tid) return EXP_TIPOS[i].etiqueta;
+        return tid;
+      }).join(' · ');
+      ds.textContent = etiquetas + ' — En: ' + e.w;
+      txt.appendChild(nm); txt.appendChild(ds);
+      var ar = document.createElement('span');
+      ar.className = 'map-entry-arrow'; ar.setAttribute('aria-hidden', 'true'); ar.textContent = '→';
+      b.appendChild(txt); b.appendChild(ar);
+      b.addEventListener('click', function(){ abrirDestino(e); });
+      grupo.appendChild(b);
+    });
+    if(vacio) vacio.hidden = items.length !== 0;
+    if(conteo) conteo.textContent = items.length === 1 ? '1 apartado para ti, mi amor ♥' : items.length + ' apartados para ti, mi amor ♥';
+  }
+  function expChips(contId, opciones, activo, alElegir){
+    var cont = document.getElementById(contId);
+    if(!cont) return;
+    cont.innerHTML = '';
+    opciones.forEach(function(op){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'exp-chip' + (op.id === activo ? ' activo' : '');
+      b.textContent = op.etiqueta;
+      b.setAttribute('aria-pressed', op.id === activo ? 'true' : 'false');
+      b.addEventListener('click', function(){ alElegir(op.id); });
+      cont.appendChild(b);
+    });
+  }
+  function expPintarChips(){
+    expChips('expTipos', EXP_TIPOS.map(function(t){
+      var c = t.id === 'todo' ? CATALOGO.length :
+        CATALOGO.filter(function(e){ return e._tipos.indexOf(t.id) !== -1; }).length;
+      return { id:t.id, etiqueta:t.etiqueta + ' (' + c + ')' };
+    }), expTipoActivo, function(id){ expTipoActivo = id; expPintarChips(); expRender(); });
+    expChips('expOrden', [
+      { id:'nuevo', etiqueta:'🕐 Más nuevo primero' },
+      { id:'viejo', etiqueta:'🕐 Más viejo primero' },
+      { id:'az', etiqueta:'🔤 A–Z' }
+    ], expOrdenActivo, function(id){ expOrdenActivo = id; expPintarChips(); expRender(); });
+  }
+  var expInput = document.getElementById('expSearch');
+  if(expInput) expInput.addEventListener('input', expRender);
+  expPintarChips();
+  expRender();
+
   conectarBuscador('searchInputHome', 'searchResultsHome', 'searchEmptyHome');
   conectarBuscador('searchInputMenu', 'searchResultsMenu', 'searchEmptyMenu');
 })();
